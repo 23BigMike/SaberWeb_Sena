@@ -1,0 +1,55 @@
+// Revisa que todas las preguntas del banco estén bien construidas.
+// Uso: npm run validar
+
+import questions from '../src/data/questions.js'
+import { PRUEBAS, PREGUNTAS_POR_SIMULACRO } from '../src/data/pruebas.js'
+
+const DIFICULTADES = ['Baja', 'Media', 'Alta']
+const MINIMO_PREGUNTAS = 100
+const errores = []
+const ids = new Set()
+
+for (const q of questions) {
+  const ref = `Pregunta ${q.id ?? '(sin id)'}`
+
+  if (typeof q.id !== 'number') errores.push(`${ref}: falta un id numérico`)
+  else if (ids.has(q.id)) errores.push(`${ref}: id repetido`)
+  ids.add(q.id)
+
+  if (!PRUEBAS[q.prueba]) errores.push(`${ref}: prueba desconocida "${q.prueba}"`)
+  if (!DIFICULTADES.includes(q.dificultad)) errores.push(`${ref}: dificultad inválida "${q.dificultad}"`)
+  if (!q.enunciado?.trim()) errores.push(`${ref}: falta el enunciado`)
+  if (!q.explicacion?.trim()) errores.push(`${ref}: falta la explicación`)
+
+  const letras = (q.opciones ?? []).map(o => o.letra)
+  if (letras.length < 3) errores.push(`${ref}: debe tener al menos 3 opciones`)
+  if (new Set(letras).size !== letras.length) errores.push(`${ref}: hay letras de opción repetidas`)
+  if ((q.opciones ?? []).some(o => !o.texto?.trim())) errores.push(`${ref}: hay una opción sin texto`)
+  if (!letras.includes(q.respuestaCorrecta)) errores.push(`${ref}: la respuesta correcta "${q.respuestaCorrecta}" no está entre las opciones`)
+
+  for (const letra of Object.keys(q.explicacionOpciones ?? {})) {
+    if (!letras.includes(letra)) errores.push(`${ref}: explicacionOpciones tiene la letra "${letra}", que no es una opción`)
+    if (letra === q.respuestaCorrecta) errores.push(`${ref}: explicacionOpciones explica la respuesta correcta "${letra}" como incorrecta`)
+  }
+}
+
+if (questions.length < MINIMO_PREGUNTAS) {
+  errores.push(`El banco tiene ${questions.length} preguntas; el mínimo es ${MINIMO_PREGUNTAS}`)
+}
+
+// Resumen por prueba
+const cupo = Math.floor(PREGUNTAS_POR_SIMULACRO / Object.keys(PRUEBAS).length)
+console.log(`Banco de preguntas: ${questions.length} en total\n`)
+for (const prueba of Object.keys(PRUEBAS)) {
+  const delaPrueba = questions.filter(q => q.prueba === prueba)
+  const porDif = DIFICULTADES.map(d => `${d}: ${delaPrueba.filter(q => q.dificultad === d).length}`).join(', ')
+  console.log(`  ${prueba.padEnd(24)} ${String(delaPrueba.length).padStart(3)}  (${porDif})`)
+  if (delaPrueba.length < cupo) errores.push(`${prueba}: tiene menos de ${cupo} preguntas`)
+}
+
+if (errores.length) {
+  console.error(`\n✗ Se encontraron ${errores.length} problema(s):`)
+  errores.forEach(e => console.error(`  - ${e}`))
+  process.exit(1)
+}
+console.log('\n✓ Todas las preguntas son válidas.')

@@ -1,14 +1,13 @@
 // questions.js - Banco de preguntas Pruebas Saber 11
-// Basado en los ejemplos explicados del ICFES
+// Las 16 preguntas iniciales están basadas en los ejemplos explicados del ICFES.
+// Las demás (src/data/banco/) son originales, con el formato y las competencias del examen.
 
-const questions = [
+const preguntasIniciales = [
   // ========== LECTURA CRÍTICA ==========
   {
     id: 1,
     prueba: "Lectura Crítica",
     dificultad: "Alta",
-    color: "#e74c3c",
-    icono: "📚",
     contexto: `Uno de los escenarios donde empezó a codearse el vallenato con la música que escuchaba y bailaba la burguesía —valses, mazurcas, canciones napolitanas— fue el de las colitas. Era este el nombre que recibían las 'colas' o finales de fiesta de la clase adinerada: bodas, bautizos, cumpleaños, festejos religiosos… Durante el sarao, mientras los señores se divertían con la música europea que interpretaba una precaria orquesta provinciana, los trabajadores pasaban la fiesta en la cocina y los galpones a punta de acordeón, guacharaca y caja. Despachada la orquesta, los de atrás eran invitados a pasar adelante, y patrones y vaqueros se sentaban a tomar y cantar juntos. Se ha discutido acerca del papel que cumplieron las colitas en esta historia. Algunos dicen que estos remates de fiesta fueron el pabellón de maternidad del vallenato, pues combinaron ritmos europeos y nativos: entre ambos dieron a luz los aires vallenatos. "Las colitas son el ancestro directo del vallenato moderno", afirma López Michelsen.
 
 Pero parece más acertado pensar que las colitas no ayudaron a formar el género, sino a divulgarlo. Para empezar, esta clase de fiestas improvisadas no se conocieron en toda la región, sino tan sólo en la zona del Valle de Upar. En El Paso no hubo colitas. En muchos lugares del río tampoco. Y, por otra parte, los historiadores indican que las colitas surgieron a comienzos del siglo XX, cuando ya el vallenato había empezado a coger ritmo con el trío del instrumental clásico.`,
@@ -33,8 +32,6 @@ Pero parece más acertado pensar que las colitas no ayudaron a formar el género
     id: 2,
     prueba: "Lectura Crítica",
     dificultad: "Media",
-    color: "#f39c12",
-    icono: "📚",
     contexto: `Si las fotografías permiten la posesión imaginaria de un pasado irreal, también ayudan a tomar posesión de un espacio donde la gente está insegura. Así, la fotografía se desarrolla en conjunción con una de las actividades modernas más características: el turismo. Por primera vez en la historia, grupos numerosos de gente abandonan sus entornos habituales por breves periodos. Parece decididamente anormal viajar por placer sin llevar una cámara. Las fotografías son la prueba irrecusable de que se hizo la excursión, se cumplió el programa, se gozó del viaje.
 
 El acto fotográfico, un modo de certificar la experiencia, es también un modo de rechazarla: cuando se confina a la búsqueda de lo fotogénico, cuando se convierte la experiencia en una imagen, un recuerdo. El viaje se transforma en una estrategia para acumular fotos. La propia actividad fotográfica es tranquilizadora, y mitiga esa desorientación general que se suele agudizar con los viajes. El método seduce sobre todo a gente subyugada a una ética de trabajo implacable: alemanes, japoneses y estadounidenses.`,
@@ -59,8 +56,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 3,
     prueba: "Lectura Crítica",
     dificultad: "Baja",
-    color: "#27ae60",
-    icono: "📚",
     contexto: `"Las fotografías son la prueba irrecusable de que se hizo la excursión, se cumplió el programa, se gozó del viaje. Las fotografías documentan secuencias de consumo realizadas en ausencia de la familia, los amigos, los vecinos."`,
     fuente: "Sontag, S. (2009). Sobre la fotografía. Barcelona: Debolsillo.",
     enunciado: "En la frase 'Las fotografías son la prueba irrecusable de que se hizo la excursión, se cumplió el programa, se gozó del viaje', ¿cuál de las siguientes palabras es un sinónimo de la palabra 'irrecusable'?",
@@ -85,8 +80,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 4,
     prueba: "Matemáticas",
     dificultad: "Media",
-    color: "#8e44ad",
-    icono: "🔢",
     contexto: `Un colegio necesita enviar 5 estudiantes como representantes a un foro sobre la contaminación del medio ambiente. Se decidió que 2 estudiantes sean de grado décimo y 3 de grado undécimo. En décimo hay 5 estudiantes preparados para el foro y en undécimo hay 4.`,
     enunciado: "¿Cuántos grupos diferentes pueden formarse para enviar al foro?",
     opciones: [
@@ -108,8 +101,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 5,
     prueba: "Matemáticas",
     dificultad: "Alta",
-    color: "#e74c3c",
-    icono: "🔢",
     contexto: `Entre los 16 estudiantes de un salón de clases se va a rifar una boleta para ingresar a un parque de diversiones. Cada estudiante debe escoger un número del 3 al 18. El sorteo se efectúa de la siguiente manera: se depositan 6 balotas en una urna, cada una numerada del 1 al 6; se extrae una balota, se mira el número y se vuelve a depositar en la urna. El experimento se repite dos veces más. La suma de los tres puntajes obtenidos determina el número ganador de la rifa.`,
     enunciado: "Si en la primera extracción del sorteo se obtuvo 2, es más probable que el estudiante que escogió el número 10 gane la rifa a que la gane el estudiante con el número 7, porque",
     opciones: [
@@ -131,8 +122,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 6,
     prueba: "Matemáticas",
     dificultad: "Media",
-    color: "#f39c12",
-    icono: "🔢",
     contexto: `Un octágono regular es un polígono de ocho lados y ocho ángulos internos congruentes. Se tiene un octágono regular inscrito en una circunferencia de radio 2. El octágono está compuesto por 8 triángulos congruentes isósceles, donde los segmentos OQ y OP miden 2 (son radios). Los ángulos <OQP y <OPQ miden 67,5° cada uno, y el ángulo <QOP mide 45° (porque 180° - 67,5° - 67,5° = 45°).`,
     enunciado: "Con la expresión x = (2 × sen 45°) / sen 67,5° se puede calcular en el octágono la medida del",
     opciones: [
@@ -156,8 +145,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 7,
     prueba: "Sociales y Ciudadanas",
     dificultad: "Alta",
-    color: "#e74c3c",
-    icono: "🌍",
     contexto: `Como argumento a favor del vegetarianismo, una persona afirma que consumir carne es nocivo para los humanos porque el animal, del cual se obtiene esta, sufre en el proceso, y esto produce energías negativas que se transmiten al consumidor y perjudican su salud. Otra persona, igualmente a favor del vegetarianismo, sostiene que el consumo de productos de origen animal es un acto amoral, en la medida en que resulta del abuso e insensibilidad del ser humano ante los demás seres vivos.`,
     enunciado: "¿Cuál de las siguientes afirmaciones sobre la relación entre las opiniones presentadas NO es correcta?",
     opciones: [
@@ -179,8 +166,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 8,
     prueba: "Sociales y Ciudadanas",
     dificultad: "Media",
-    color: "#f39c12",
-    icono: "🌍",
     contexto: `"Es posible y conveniente para la nación y para el conservatismo buscar un entendimiento claro y firme con el Partido Liberal sobre la única base que éste somete a su consideración y a la discusión de todos los colombianos: la de que se regrese a la normalidad institucional mediante un acuerdo de los dos partidos tradicionales, que agrupan a la casi totalidad de colombianos en sus filas, por el cual se haga imposible que el gobierno civil y nacional que haya de suceder al de las Fuerzas Armadas se convierta en una hegemonía de partido, y recaiga la nación en los peligros y las tragedias anteriores".`,
     fuente: "Biblioteca Luis Ángel Arango - Documentos históricos colombianos.",
     enunciado: "De acuerdo al texto anterior, ¿cuál de las siguientes razones explicaría que este fragmento pertenece al periodo del Frente Nacional?",
@@ -203,8 +188,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 9,
     prueba: "Sociales y Ciudadanas",
     dificultad: "Media",
-    color: "#f39c12",
-    icono: "🌍",
     contexto: `El gobierno decidió construir una represa que es indispensable para generar electricidad para todo el país. La represa solo puede construirse en un sitio en el que hay un asentamiento indígena. En principio, al hacer las consultas respectivas con esta comunidad, ellos se negaban a la construcción de la represa. Sin embargo, después de un largo proceso de conciliación con la comunidad, se acordó la construcción de la represa y que los indígenas se asentaran en otro territorio.`,
     enunciado: "Según la Constitución política de Colombia, ¿cómo procedió el Gobierno en esta situación?",
     opciones: [
@@ -228,8 +211,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 10,
     prueba: "Ciencias Naturales",
     dificultad: "Media",
-    color: "#27ae60",
-    icono: "🔬",
     contexto: `En un metal que pierde electrones, la cantidad de protones es mayor que la de electrones y, por tanto, la carga total es positiva. Se tienen dos esferas metálicas idénticas: una esfera (1) inicialmente con carga +Q y otra esfera (2) inicialmente neutra. Al ponerlas en contacto y luego separarlas, se observa que las dos esferas quedan con cargas iguales +Q/2.`,
     enunciado: "Con base en la información anterior, ¿qué sucedió al poner las esferas en contacto?",
     opciones: [
@@ -251,8 +232,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 11,
     prueba: "Ciencias Naturales",
     dificultad: "Alta",
-    color: "#e74c3c",
-    icono: "🔬",
     contexto: `Un estudiante desea comparar los valores de las densidades de tres líquidos (agua, etanol y aceite) y para ello hace tres mediciones de una misma masa de líquido (100 g) a tres temperaturas. Los resultados del Agua: 6°C→0.99999 g/cm³, 17°C→0.99886 g/cm³, 22°C→0.99786 g/cm³. Del Etanol: 3°C→0.80374 g/cm³, 8°C→0.79956 g/cm³, 34°C→0.77756 g/cm³. Del Aceite: 10°C→0.92252 g/cm³, 20°C→0.91553 g/cm³, 30°C→0.90852 g/cm³.`,
     enunciado: "Con base en la información anterior, ¿por qué el experimento está mal planteado?",
     opciones: [
@@ -274,8 +253,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 12,
     prueba: "Ciencias Naturales",
     dificultad: "Baja",
-    color: "#27ae60",
-    icono: "🔬",
     contexto: `Los ecosistemas se consideran sistemas abiertos porque en su mantenimiento es fundamental el flujo de materia y energía que intercambian de manera constante con su medio externo. Para que un ecosistema sea abierto necesita TANTO entradas como salidas de energía o materia.`,
     enunciado: "De acuerdo con la información anterior, ¿cuál modelo representa precisamente un ecosistema abierto?",
     opciones: [
@@ -299,8 +276,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 13,
     prueba: "Inglés",
     dificultad: "Baja",
-    color: "#3498db",
-    icono: "🇬🇧",
     contexto: `Match the descriptions with the correct word from the list:\nA. glasses | B. handbags | C. pajamas | D. scarf | E. skirt | F. socks | G. watch | H. hat\n\nTopic: Clothes and accessories`,
     enunciado: "A woman carries her things in one of these.",
     opciones: [
@@ -322,8 +297,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 14,
     prueba: "Inglés",
     dificultad: "Baja",
-    color: "#3498db",
-    icono: "🇬🇧",
     contexto: `Clothes and accessories vocabulary match:\nA. glasses | B. handbags | C. pajamas | D. scarf | E. skirt | F. socks | G. watch`,
     enunciado: "With this, your neck won't be cold.",
     opciones: [
@@ -345,8 +318,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 15,
     prueba: "Inglés",
     dificultad: "Media",
-    color: "#f39c12",
-    icono: "🇬🇧",
     contexto: `Complete the conversation (shopping context):\nSeller and customer are in a store.`,
     enunciado: "How much is that umbrella?",
     opciones: [
@@ -368,8 +339,6 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     id: 16,
     prueba: "Inglés",
     dificultad: "Media",
-    color: "#f39c12",
-    icono: "🇬🇧",
     contexto: `Jonathan's Trip to Colombia:\n"I went to Colombia last summer. My journey began on the Caribbean coast and ended on the border with Ecuador. Colombia is a splendid country, extremely diverse and full of wonderful people... In South Colombia there is a city called Pereira; just outside you can find Villa Maria - a hidden paradise that takes a long time to get to... This is just one attraction of many in Colombia. I could write pages on the country and not get bored. Some of those reading may be stimulated to do the same."`,
     enunciado: "What is the writer trying to do in this article?",
     opciones: [
@@ -387,6 +356,23 @@ El acto fotográfico, un modo de certificar la experiencia, es también un modo 
     },
     evalua: "Comprender la idea general e intención del autor en un texto en inglés (comprensión lectora inferencial).",
   },
+];
+
+
+// Preguntas adicionales por prueba (src/data/banco/)
+import lecturaCritica from './banco/lecturaCritica.js';
+import matematicas from './banco/matematicas.js';
+import sociales from './banco/sociales.js';
+import cienciasNaturales from './banco/cienciasNaturales.js';
+import ingles from './banco/ingles.js';
+
+const questions = [
+  ...preguntasIniciales,
+  ...lecturaCritica,
+  ...matematicas,
+  ...sociales,
+  ...cienciasNaturales,
+  ...ingles,
 ];
 
 export default questions;

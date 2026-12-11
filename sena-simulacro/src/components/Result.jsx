@@ -5,6 +5,7 @@ import Recursos from './Recursos.jsx'
 import HabilidadesReforzar from './HabilidadesReforzar.jsx'
 import { aciertosPorHabilidad, habilidadesAReforzar } from '../data/habilidades.js'
 import '../styles/Result.css'
+import '../styles/Docente.css'
 
 function getMedalla(pct) {
   if (pct >= 90) return { emoji: '🏆', titulo: '¡Excelente!',    bg: 'linear-gradient(135deg,#f59e0b,#d97706)', sub: 'Rendimiento sobresaliente' }
@@ -51,7 +52,14 @@ function RevisionPregunta({ pregunta, seleccionada }) {
   )
 }
 
-export default function Result({ estadisticas, onReintentar, onRepasar, onPracticar, onInicio }) {
+const MENSAJES_ENVIO = {
+  enviando: '📤 Enviando tu resultado a tu docente…',
+  enviado: '✅ Resultado enviado a tu docente',
+  pendiente: '⏳ Sin conexión: tu resultado se enviará a tu docente la próxima vez que abras la app',
+  'grupo-invalido': '⚠️ No se pudo enviar: el grupo ya no existe. Revisa el código con tu docente',
+}
+
+export default function Result({ estadisticas, envio, onReintentar, onRepasar, onPracticar, onInicio }) {
   const [animated, setAnimated] = useState(false)
   const [abiertas, setAbiertas] = useState(() => new Set())
   const { total, correctas, incorrectas, porcentaje, respuestas, preguntas, esRepaso, config } = estadisticas
@@ -99,6 +107,9 @@ export default function Result({ estadisticas, onReintentar, onRepasar, onPracti
               {modoExamen && '📝 Modo examen · '}
               {esRepaso ? '🔁 Repaso de errores · no se guarda en tu historial' : '💾 Resultado guardado en tu historial'}
             </div>
+            {envio && MENSAJES_ENVIO[envio] && (
+              <div className="result-modo result-envio" role="status">{MENSAJES_ENVIO[envio]}</div>
+            )}
           </div>
 
           {/* Círculo de puntuación */}

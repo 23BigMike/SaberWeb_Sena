@@ -30,6 +30,7 @@ npm run dev      # 2. Iniciar en http://localhost:5173
 - 📝 **Modo examen**: como en el ICFES, sin ver si acertaste hasta el final (puedes cambiar tu respuesta antes de continuar)
 - 🧭 **Habilidades a reforzar**: muestra en qué competencias fallas más, con un consejo y un botón para practicarlas
 - ⏸️ **Pausar y continuar**: si sales o cierras la página, el simulacro se retoma donde ibas
+- 👩‍🏫 **Panel docente** (opcional, con Supabase): el docente crea grupos con un código; los estudiantes se unen con el código y su nombre, y el docente ve sus resultados, las habilidades que más le cuestan al grupo y puede descargarlos para Excel
 - 🔀 **Opciones en orden aleatorio** en cada intento
 - ⏱️ **Temporizador de 60 s** por pregunta (se detiene al responder)
 - 🏅 **Puntaje global estimado de 0 a 500** con la ponderación del ICFES
@@ -139,3 +140,23 @@ npm run validar
 ```
 
 > En las explicaciones, evita escribir "la opción B": las opciones se muestran en orden aleatorio. Si una explicación menciona una letra, esa pregunta se muestra sin mezclar.
+
+## 👩‍🏫 Panel docente (Supabase)
+
+El panel es opcional: sin configurarlo, la app funciona igual y guarda todo solo en el navegador.
+
+**Cómo funciona**
+- El **docente** crea una cuenta (correo y contraseña), crea un grupo y comparte el código o el enlace (`...vercel.app/?grupo=CODIGO`).
+- El **estudiante** se une desde la portada con el código y su nombre, **sin contraseña**, y acepta la autorización de tratamiento de datos (Ley 1581 de 2012).
+- Al terminar cada simulacro (no los repasos), el resultado se envía al grupo. Si no hay internet, se envía después.
+- Solo se envían el nombre y los resultados. Cada docente solo ve sus grupos (Row Level Security).
+
+**Configuración**
+1. En Supabase, abrir **SQL Editor** y ejecutar [`supabase/esquema.sql`](supabase/esquema.sql).
+2. En **Authentication → URL Configuration**: Site URL con la dirección publicada y, en Redirect URLs, `https://TU-APP.vercel.app/**` y `http://localhost:5173/**`.
+3. Crear `.env.local` (no se sube a GitHub) con la **Publishable key**, nunca la Secret key:
+   ```
+   VITE_SUPABASE_URL=https://TU-PROYECTO.supabase.co
+   VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+   ```
+4. En Vercel, agregar esas dos mismas variables en **Settings → Environment Variables** y volver a publicar.

@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import './utils/instalacion.js' // escucha desde el inicio el aviso de "se puede instalar"
 import App from './App.jsx'
 import './styles/Global.css'
 import './styles/index.css'

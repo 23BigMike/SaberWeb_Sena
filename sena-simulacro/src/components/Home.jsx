@@ -3,6 +3,7 @@ import { TIEMPO_POR_PREGUNTA, MODOS, CONFIG_ESTANDAR } from '../data/pruebas.js'
 import Progreso from './Progreso.jsx'
 import Configurador from './Configurador.jsx'
 import UnirseGrupo from './UnirseGrupo.jsx'
+import InstalarApp from './InstalarApp.jsx'
 import { HAY_SUPABASE } from '../utils/conexion.js'
 import '../styles/Home.css'
 
@@ -59,6 +60,8 @@ export default function Home({ onIniciar, enCurso, onContinuar, onDescartar, onP
             <span aria-hidden="true">🚀</span>
             Comenzar Simulacro
           </button>
+
+          <InstalarApp />
         </div>
       </section>
 

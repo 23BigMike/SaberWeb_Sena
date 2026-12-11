@@ -30,8 +30,9 @@ function seleccionarPreguntas() {
   return mezclar(elegidas)
 }
 
-export default function Quiz({ onFinalizar, onSalir }) {
-  const [preguntas] = useState(seleccionarPreguntas)
+export default function Quiz({ preguntasFijas, onFinalizar, onSalir }) {
+  // Si llegan preguntas fijas (modo repaso), se usan esas en otro orden
+  const [preguntas] = useState(() => preguntasFijas?.length ? mezclar(preguntasFijas) : seleccionarPreguntas())
   const [indice, setIndice]         = useState(0)
   const [tiempo, setTiempo]         = useState(TIEMPO_POR_PREGUNTA)
   const [respondida, setRespondida] = useState(false)
@@ -94,6 +95,7 @@ export default function Quiz({ onFinalizar, onSalir }) {
         {/* Header con progreso y timer */}
         <div className="quiz-header">
           <div className="quiz-pregunta-num">
+            {preguntasFijas?.length > 0 && <span className="quiz-modo-repaso">🔁 Repaso</span>}
             {indice + 1} / {preguntas.length}
           </div>
 

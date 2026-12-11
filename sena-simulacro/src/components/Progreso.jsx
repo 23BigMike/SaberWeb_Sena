@@ -1,0 +1,108 @@
+import { useState } from 'react'
+import { obtenerHistorial, borrarHistorial, resumirHistorial } from '../utils/historial.js'
+import { PRUEBAS, getPrueba } from '../data/pruebas.js'
+import '../styles/Progreso.css'
+
+const formatoFecha = new Intl.DateTimeFormat('es-CO', {
+  day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+})
+
+function colorPorcentaje(pct) {
+  return pct >= 70 ? '#22c55e' : pct >= 50 ? '#3b82f6' : '#f59e0b'
+}
+
+// Sección "Tu progreso" de la portada. Solo aparece si hay intentos guardados.
+export default function Progreso() {
+  const [historial, setHistorial] = useState(obtenerHistorial)
+  const [confirmando, setConfirmando] = useState(false)
+  const resumen = resumirHistorial(historial)
+
+  if (!resumen) return null
+
+  const borrar = () => {
+    borrarHistorial()
+    setHistorial([])
+    setConfirmando(false)
+  }
+
+  // Del más antiguo al más reciente para la mini gráfica
+  const recientes = [...resumen.ultimos].reverse()
+
+  return (
+    <section className="home-progreso">
+      <div className="container-simulacro">
+        <h2 className="section-title">Tu progreso</h2>
+        <p className="section-subtitle">Se guarda solo en este navegador</p>
+
+        <div className="progreso-card animate-fade">
+          <div className="progreso-stats">
+            <div className="progreso-stat">
+              <div className="progreso-num">{resumen.intentos}</div>
+              <div className="progreso-label">Simulacros</div>
+            </div>
+            <div className="progreso-stat">
+              <div className="progreso-num" style={{ color: colorPorcentaje(resumen.mejor) }}>{resumen.mejor}%</div>
+              <div className="progreso-label">Mejor puntaje</div>
+            </div>
+            <div className="progreso-stat">
+              <div className="progreso-num" style={{ color: colorPorcentaje(resumen.promedio) }}>{resumen.promedio}%</div>
+              <div className="progreso-label">Promedio</div>
+            </div>
+          </div>
+
+          <div className="progreso-columnas">
+            {/* Últimos intentos */}
+            <div>
+              <div className="progreso-subtitulo">Últimos simulacros</div>
+              <div className="progreso-barras" role="list">
+                {recientes.map(i => (
+                  <div className="progreso-barra" role="listitem" key={i.fecha} title={`${i.porcentaje}% · ${formatoFecha.format(new Date(i.fecha))}`}>
+                    <div className="progreso-barra-pct">{i.porcentaje}%</div>
+                    <div className="progreso-barra-track">
+                      <div
+                        className="progreso-barra-fill"
+                        style={{ height: `${Math.max(i.porcentaje, 4)}%`, background: colorPorcentaje(i.porcentaje) }}
+                      />
+                    </div>
+                    <div className="progreso-barra-fecha">{formatoFecha.format(new Date(i.fecha))}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Acumulado por prueba */}
+            <div>
+              <div className="progreso-subtitulo">Aciertos por prueba (acumulado)</div>
+              {Object.keys(PRUEBAS).map(nombre => {
+                const s = resumen.porPrueba[nombre]
+                const cfg = getPrueba(nombre)
+                const pct = s?.total ? Math.round((s.correctas / s.total) * 100) : null
+                return (
+                  <div className="progreso-prueba" key={nombre}>
+                    <span className="progreso-prueba-nombre">{cfg.icono} {nombre}</span>
+                    <div className="progreso-prueba-track">
+                      <div className="progreso-prueba-fill" style={{ width: `${pct ?? 0}%`, background: cfg.color }} />
+                    </div>
+                    <span className="progreso-prueba-pct">{pct === null ? '—' : `${pct}%`}</span>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="progreso-borrar">
+            {confirmando ? (
+              <>
+                <span>¿Borrar todo tu historial? No se puede deshacer.</span>
+                <button className="btn-borrar confirmar" onClick={borrar}>Sí, borrar</button>
+                <button className="btn-borrar" onClick={() => setConfirmando(false)}>Cancelar</button>
+              </>
+            ) : (
+              <button className="btn-borrar" onClick={() => setConfirmando(true)}>🗑 Borrar historial</button>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

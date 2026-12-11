@@ -8,7 +8,7 @@ export default function Navbar() {
         <div className="navbar-logo">🎓</div>
         <div>
           <div className="navbar-title">Simulacro Saber 11°</div>
-          <div className="navbar-subtitle">ICFES · Preparación Oficial</div>
+          <div className="navbar-subtitle">Preparación ICFES</div>
         </div>
       </div>
 

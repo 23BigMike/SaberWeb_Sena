@@ -1,12 +1,13 @@
 import { RESUMEN_PRUEBAS as pruebas, TOTAL_PREGUNTAS, TOTAL_PRUEBAS, PREGUNTAS_EN_SIMULACRO } from '../data/resumen.js'
 import { TIEMPO_POR_PREGUNTA } from '../data/pruebas.js'
+import Progreso from './Progreso.jsx'
 import '../styles/Home.css'
 
 const features = [
   { icono: '🎲', bg: 'rgba(245,166,35,.12)', color: '#d4891a',   titulo: 'Preguntas Aleatorias',   desc: `Cada simulacro selecciona ${PREGUNTAS_EN_SIMULACRO} preguntas al azar de un banco de ${TOTAL_PREGUNTAS}, con el mismo número de cada prueba.` },
   { icono: '⏱️', bg: 'rgba(239,68,68,.1)',  color: '#dc2626',   titulo: 'Temporizador',            desc: `${TIEMPO_POR_PREGUNTA} segundos por pregunta para simular las condiciones reales del ICFES.` },
   { icono: '📊', bg: 'rgba(59,130,246,.1)', color: '#2563eb',   titulo: 'Dashboard',              desc: 'Estadísticas detalladas por prueba y nivel de dificultad al finalizar.' },
-  { icono: '💡', bg: 'rgba(34,197,94,.1)',  color: '#16a34a',   titulo: 'Retroalimentación',      desc: 'Explicación completa de cada respuesta correcta e incorrecta.' },
+  { icono: '💡', bg: 'rgba(34,197,94,.1)',  color: '#16a34a',   titulo: 'Retroalimentación',      desc: 'Explicación de cada respuesta, revisión al final y repaso de las preguntas que fallaste.' },
 ]
 
 export default function Home({ onIniciar }) {
@@ -18,13 +19,13 @@ export default function Home({ onIniciar }) {
         <div className="hero-content">
           <div className="hero-badge">
             <span>🏆</span>
-            Preparación Oficial Pruebas Saber 11°
+            Preparación Pruebas Saber 11°
           </div>
           <h1 className="hero-title">
             Domina tu <span>Saber 11°</span><br />con práctica real
           </h1>
           <p className="hero-desc">
-            Simulacros interactivos con preguntas explicadas del ICFES. 
+            Simulacros interactivos con preguntas explicadas al estilo del ICFES.
             Practica las 5 pruebas, analiza tus resultados y mejora tu puntaje.
           </p>
 
@@ -53,6 +54,9 @@ export default function Home({ onIniciar }) {
           </button>
         </div>
       </section>
+
+      {/* Progreso (solo si hay intentos guardados) */}
+      <Progreso />
 
       {/* Features */}
       <section className="home-features">

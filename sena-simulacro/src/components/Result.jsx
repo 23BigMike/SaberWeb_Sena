@@ -9,9 +9,57 @@ function getMedalla(pct) {
   return         { emoji: '📖', titulo: '¡Sigue adelante!', bg: 'linear-gradient(135deg,#64748b,#475569)', sub: 'Más práctica, mejores resultados' }
 }
 
-export default function Result({ estadisticas, onReintentar, onInicio }) {
+// Muestra la pregunta completa con la respuesta marcada, la correcta y la explicación
+function RevisionPregunta({ pregunta, seleccionada }) {
+  return (
+    <div className="revision">
+      {pregunta.contexto && (
+        <div className="revision-contexto">{pregunta.contexto}</div>
+      )}
+      <div className="revision-enunciado">{pregunta.enunciado}</div>
+      <ul className="revision-opciones">
+        {pregunta.opciones.map(op => {
+          const esCorrecta = op.letra === pregunta.respuestaCorrecta
+          const esElegida = op.letra === seleccionada
+          const clase = esCorrecta ? 'correcta' : esElegida ? 'incorrecta' : ''
+          return (
+            <li key={op.letra} className={clase}>
+              <strong>{op.letra}.</strong> {op.texto}
+              {esCorrecta && <span className="revision-tag">Correcta</span>}
+              {esElegida && !esCorrecta && <span className="revision-tag">Tu respuesta</span>}
+            </li>
+          )
+        })}
+      </ul>
+      {seleccionada && seleccionada !== pregunta.respuestaCorrecta && pregunta.explicacionOpciones?.[seleccionada] && (
+        <div className="revision-explicacion incorrecta">
+          <strong>¿Por qué no la {seleccionada}?</strong> {pregunta.explicacionOpciones[seleccionada]}
+        </div>
+      )}
+      <div className="revision-explicacion">
+        <strong>Explicación:</strong> {pregunta.explicacion}
+      </div>
+      {pregunta.evalua && (
+        <div className="revision-evalua">🎯 <strong>¿Qué evalúa?</strong> {pregunta.evalua}</div>
+      )}
+    </div>
+  )
+}
+
+export default function Result({ estadisticas, onReintentar, onRepasar, onInicio }) {
   const [animated, setAnimated] = useState(false)
-  const { total, correctas, incorrectas, porcentaje, respuestas } = estadisticas
+  const [abiertas, setAbiertas] = useState(() => new Set())
+  const { total, correctas, incorrectas, porcentaje, respuestas, preguntas, esRepaso } = estadisticas
+
+  const preguntasPorId = Object.fromEntries(preguntas.map(p => [p.id, p]))
+  const preguntasFalladas = respuestas.filter(r => !r.correcta).map(r => preguntasPorId[r.preguntaId]).filter(Boolean)
+
+  const alternar = (i) => setAbiertas(prev => {
+    const nuevo = new Set(prev)
+    if (nuevo.has(i)) nuevo.delete(i)
+    else nuevo.add(i)
+    return nuevo
+  })
 
   useEffect(() => {
     const t = setTimeout(() => setAnimated(true), 100)
@@ -44,6 +92,9 @@ export default function Result({ estadisticas, onReintentar, onInicio }) {
             <span className="result-emoji">{medalla.emoji}</span>
             <div className="result-titulo">{medalla.titulo}</div>
             <div className="result-subtitulo">{medalla.sub}</div>
+            <div className="result-modo">
+              {esRepaso ? '🔁 Repaso de errores · no se guarda en tu historial' : '💾 Resultado guardado en tu historial'}
+            </div>
           </div>
 
           {/* Círculo de puntuación */}
@@ -120,32 +171,43 @@ export default function Result({ estadisticas, onReintentar, onInicio }) {
           })}
         </div>
 
-        {/* Detalle respuestas */}
+        {/* Detalle respuestas: cada pregunta se puede abrir para revisarla */}
         <div className="result-detail animate-fade" style={{ animationDelay: '.2s' }}>
-          <div className="dashboard-title" style={{ marginBottom: '.75rem' }}>
-            <span>📋</span> Detalle de respuestas
+          <div className="dashboard-title" style={{ marginBottom: '.25rem' }}>
+            <span>📋</span> Revisa tus respuestas
           </div>
+          <p className="detail-ayuda">Toca una pregunta para ver el enunciado completo y la explicación.</p>
           {respuestas.map((r, i) => {
             const cfg = getPrueba(r.prueba)
+            const abierta = abiertas.has(i)
+            const pregunta = preguntasPorId[r.preguntaId]
             return (
-              <div className="detail-item" key={i}>
-                <div
-                  className="detail-num"
-                  style={{ background: cfg.bg, color: cfg.color }}
+              <div className={`detail-item ${abierta ? 'abierta' : ''}`} key={r.preguntaId}>
+                <button
+                  className="detail-toggle"
+                  onClick={() => alternar(i)}
+                  aria-expanded={abierta}
                 >
-                  {i + 1}
-                </div>
-                <div className="detail-info">
-                  <div className="detail-enunciado">{r.enunciado}</div>
-                  <div className="detail-respuestas">
-                    {r.seleccionada
-                      ? `Tu respuesta: ${r.seleccionada} · Correcta: ${r.respuestaCorrecta}`
-                      : `Sin responder · Correcta: ${r.respuestaCorrecta}`
-                    }
-                    {' · '}{r.prueba} · {r.dificultad}
+                  <div
+                    className="detail-num"
+                    style={{ background: cfg.bg, color: cfg.color }}
+                  >
+                    {i + 1}
                   </div>
-                </div>
-                <div className="detail-check">{r.correcta ? '✅' : '❌'}</div>
+                  <div className="detail-info">
+                    <div className="detail-enunciado">{r.enunciado}</div>
+                    <div className="detail-respuestas">
+                      {r.seleccionada
+                        ? `Tu respuesta: ${r.seleccionada} · Correcta: ${r.respuestaCorrecta}`
+                        : `Sin responder · Correcta: ${r.respuestaCorrecta}`
+                      }
+                      {' · '}{r.prueba} · {r.dificultad}
+                    </div>
+                  </div>
+                  <div className="detail-check">{r.correcta ? '✅' : '❌'}</div>
+                  <div className="detail-flecha">{abierta ? '▲' : '▼'}</div>
+                </button>
+                {abierta && pregunta && <RevisionPregunta pregunta={pregunta} seleccionada={r.seleccionada} />}
               </div>
             )
           })}
@@ -153,6 +215,11 @@ export default function Result({ estadisticas, onReintentar, onInicio }) {
 
         {/* Acciones */}
         <div className="result-actions animate-fade" style={{ animationDelay: '.3s' }}>
+          {preguntasFalladas.length > 0 && (
+            <button className="btn-repasar" onClick={() => onRepasar(preguntasFalladas)}>
+              <span>🎯</span> Repasar mis errores ({preguntasFalladas.length})
+            </button>
+          )}
           <button className="btn-reintentar" onClick={onReintentar}>
             <span>🔄</span> Nuevo simulacro
           </button>

@@ -56,4 +56,54 @@ describe('App completa', () => {
     expect(document.documentElement.dataset.tema).toBe('oscuro')
     expect(localStorage.getItem('saber11.tema')).toBe('oscuro')
   })
+
+  it('si sale a mitad del simulacro, puede continuarlo desde la portada', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Comenzar Simulacro/ }))
+    responderYContinuar()
+    responderYContinuar()
+    responderYContinuar()
+    const enunciado = screen.getByRole('heading', { level: 2 }).textContent
+
+    fireEvent.click(screen.getByRole('button', { name: /^Salir/ }))
+    expect(screen.getByText('Tienes un simulacro sin terminar')).toBeInTheDocument()
+    expect(screen.getByText(/Vas en la pregunta 4 de 10/)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /Continuar/ }))
+    expect(screen.getByText('4 / 10')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(enunciado)
+  })
+
+  it('se puede descartar el simulacro sin terminar', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Comenzar Simulacro/ }))
+    responderYContinuar()
+    fireEvent.click(screen.getByRole('button', { name: /^Salir/ }))
+
+    fireEvent.click(screen.getByRole('button', { name: 'Descartar' }))
+    expect(screen.queryByText('Tienes un simulacro sin terminar')).not.toBeInTheDocument()
+    expect(localStorage.getItem('saber11.enCurso.v1')).toBeNull()
+  })
+
+  it('en modo examen, al final muestra las habilidades a reforzar y permite practicarlas', () => {
+    render(<App />)
+    const panel = screen.getByRole('region', { name: 'Practica a tu manera' })
+    fireEvent.click(within(panel).getByRole('button', { name: /Examen/ }))
+    fireEvent.click(within(panel).getByRole('button', { name: /Empezar práctica/ }))
+
+    // Responde siempre una opción que no es la correcta en lo posible: la última
+    for (let i = 0; i < 10; i++) {
+      expect(screen.queryByText(/Respuesta correcta|Respuesta incorrecta/)).not.toBeInTheDocument()
+      const opciones = screen.getAllByRole('button', { name: /^Opción [A-D]/ })
+      fireEvent.click(opciones[opciones.length - 1])
+      fireEvent.click(screen.getByRole('button', { name: /Siguiente pregunta|Ver resultados/ }))
+    }
+
+    expect(screen.getByText(/Modo examen/)).toBeInTheDocument()
+    const practicar = screen.getAllByRole('button', { name: /Practicar esta habilidad/ })
+    expect(practicar.length).toBeGreaterThan(0)
+
+    fireEvent.click(practicar[0])
+    expect(screen.getByText(/^1 \/ \d+$/)).toBeInTheDocument()
+  })
 })

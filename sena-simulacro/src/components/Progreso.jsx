@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { obtenerHistorial, borrarHistorial, resumirHistorial } from '../utils/historial.js'
 import { PRUEBAS, getPrueba } from '../data/pruebas.js'
+import { habilidadesAReforzar } from '../data/habilidades.js'
+import HabilidadesReforzar from './HabilidadesReforzar.jsx'
 import '../styles/Progreso.css'
 
 const formatoFecha = new Intl.DateTimeFormat('es-CO', {
@@ -12,12 +14,15 @@ function colorPorcentaje(pct) {
 }
 
 // Sección "Tu progreso" de la portada. Solo aparece si hay intentos guardados.
-export default function Progreso() {
+export default function Progreso({ onPracticar }) {
   const [historial, setHistorial] = useState(obtenerHistorial)
   const [confirmando, setConfirmando] = useState(false)
   const resumen = resumirHistorial(historial)
 
   if (!resumen) return null
+
+  // Con al menos 3 preguntas respondidas por habilidad, para que el dato sea útil
+  const aReforzar = habilidadesAReforzar(resumen.porHabilidad, { minimo: 3, limite: 3 })
 
   const borrar = () => {
     borrarHistorial()
@@ -95,6 +100,16 @@ export default function Progreso() {
               })}
             </div>
           </div>
+
+          {aReforzar.length > 0 && (
+            <div className="progreso-habilidades">
+              <HabilidadesReforzar
+                items={aReforzar}
+                onPracticar={onPracticar}
+                descripcion="Según todos tus simulacros, estas son las habilidades en las que más fallas."
+              />
+            </div>
+          )}
 
           <div className="progreso-borrar">
             {confirmando ? (

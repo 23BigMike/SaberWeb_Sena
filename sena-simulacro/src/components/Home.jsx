@@ -1,5 +1,5 @@
 import { RESUMEN_PRUEBAS as pruebas, TOTAL_PREGUNTAS, TOTAL_PRUEBAS, PREGUNTAS_EN_SIMULACRO } from '../data/resumen.js'
-import { TIEMPO_POR_PREGUNTA } from '../data/pruebas.js'
+import { TIEMPO_POR_PREGUNTA, MODOS, CONFIG_ESTANDAR } from '../data/pruebas.js'
 import Progreso from './Progreso.jsx'
 import Configurador from './Configurador.jsx'
 import '../styles/Home.css'
@@ -9,9 +9,13 @@ const features = [
   { icono: '⏱️', bg: 'rgba(239,68,68,.1)',  color: '#dc2626',   titulo: 'Temporizador',            desc: `${TIEMPO_POR_PREGUNTA} segundos por pregunta para simular las condiciones reales del ICFES.` },
   { icono: '📊', bg: 'rgba(59,130,246,.1)', color: '#2563eb',   titulo: 'Puntaje estimado',       desc: 'Puntaje de 0 a 500 al estilo del ICFES y estadísticas por prueba al finalizar.' },
   { icono: '💡', bg: 'rgba(34,197,94,.1)',  color: '#16a34a',   titulo: 'Retroalimentación',      desc: 'Explicación de cada respuesta, revisión al final y repaso de las preguntas que fallaste.' },
+  { icono: '📝', bg: 'rgba(37,99,235,.1)',  color: '#1d4ed8',   titulo: 'Modo examen',            desc: 'Responde como en el ICFES, sin ver si acertaste, y revisa todo al final.' },
+  { icono: '🧭', bg: 'rgba(142,68,173,.1)', color: '#8e44ad',   titulo: 'Habilidades a reforzar', desc: 'Descubre en qué habilidades fallas más y practícalas con un clic.' },
 ]
 
-export default function Home({ onIniciar }) {
+const formatoFecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+
+export default function Home({ onIniciar, enCurso, onContinuar, onDescartar, onPracticar }) {
   return (
     <div className="home-page">
       {/* Hero */}
@@ -49,15 +53,41 @@ export default function Home({ onIniciar }) {
             </div>
           </div>
 
-          <button className="btn-start-main" onClick={() => onIniciar()}>
+          <button className="btn-start-main" onClick={() => onIniciar(CONFIG_ESTANDAR)}>
             <span aria-hidden="true">🚀</span>
             Comenzar Simulacro
           </button>
         </div>
       </section>
 
+      {/* Simulacro sin terminar */}
+      {enCurso && (
+        <section className="home-continuar" aria-labelledby="titulo-continuar">
+          <div className="container-simulacro">
+            <div className="continuar-card animate-fade">
+              <div className="continuar-icono" aria-hidden="true">⏸️</div>
+              <div className="continuar-info">
+                <h2 id="titulo-continuar">Tienes un simulacro sin terminar</h2>
+                <p>
+                  Vas en la pregunta {enCurso.indice + 1} de {enCurso.preguntas.length}
+                  {enCurso.esRepaso && ' · Repaso de errores'}
+                  {' · '}Modo {MODOS[enCurso.config?.modo ?? 'estudio']?.nombre.toLowerCase()}
+                  {' · '}{formatoFecha.format(new Date(enCurso.fecha))}
+                </p>
+              </div>
+              <div className="continuar-acciones">
+                <button className="btn-continuar" onClick={onContinuar}>
+                  <span aria-hidden="true">▶</span> Continuar
+                </button>
+                <button className="btn-descartar" onClick={onDescartar}>Descartar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Progreso (solo si hay intentos guardados) */}
-      <Progreso />
+      <Progreso onPracticar={onPracticar} />
 
       {/* Elegir cómo practicar */}
       <Configurador onIniciar={onIniciar} />

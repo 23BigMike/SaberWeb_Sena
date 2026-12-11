@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import questions from '../data/questions.js'
-import { PRUEBAS, CANTIDADES, DIFICULTADES, CONFIG_ESTANDAR } from '../data/pruebas.js'
+import { PRUEBAS, CANTIDADES, DIFICULTADES, MODOS, CONFIG_ESTANDAR } from '../data/pruebas.js'
 import { filtrarBanco } from '../utils/seleccion.js'
 import '../styles/Configurador.css'
 
@@ -111,6 +111,25 @@ export default function Configurador({ onIniciar }) {
                   ∞ Sin tiempo
                 </button>
               </div>
+            </fieldset>
+
+            <fieldset className="config-grupo">
+              <legend>Modo</legend>
+              <div className="config-segmentos">
+                {Object.entries(MODOS).map(([clave, m]) => (
+                  <button
+                    type="button"
+                    key={clave}
+                    className={`config-segmento ${config.modo === clave ? 'activo' : ''}`}
+                    aria-pressed={config.modo === clave}
+                    aria-describedby="ayuda-modo"
+                    onClick={() => cambiar('modo', clave)}
+                  >
+                    <span aria-hidden="true">{m.icono}</span> {m.nombre}
+                  </button>
+                ))}
+              </div>
+              <p className="config-ayuda" id="ayuda-modo">{MODOS[config.modo]?.descripcion}</p>
             </fieldset>
           </div>
 

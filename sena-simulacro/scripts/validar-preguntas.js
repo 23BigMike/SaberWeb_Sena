@@ -3,6 +3,7 @@
 
 import questions from '../src/data/questions.js'
 import { PRUEBAS, PREGUNTAS_POR_SIMULACRO } from '../src/data/pruebas.js'
+import { HABILIDADES, habilidadDe, getHabilidad } from '../src/data/habilidades.js'
 
 const DIFICULTADES = ['Baja', 'Media', 'Alta']
 const MINIMO_PREGUNTAS = 100
@@ -47,6 +48,22 @@ for (const q of questions) {
   for (const letra of Object.keys(q.explicacionOpciones ?? {})) {
     if (!letras.includes(letra)) errores.push(`${ref}: explicacionOpciones tiene la letra "${letra}", que no es una opción`)
     if (letra === q.respuestaCorrecta) errores.push(`${ref}: explicacionOpciones explica la respuesta correcta "${letra}" como incorrecta`)
+  }
+
+  // Habilidad (src/data/habilidades.js)
+  const habilidad = getHabilidad(habilidadDe(q.id))
+  if (!habilidad) errores.push(`${ref}: no tiene habilidad asignada en src/data/habilidades.js`)
+  else if (habilidad.prueba !== q.prueba) errores.push(`${ref}: su habilidad es de ${habilidad.prueba}, no de ${q.prueba}`)
+}
+
+// Cada id de habilidades.js debe existir y aparecer una sola vez
+const idsBanco = new Set(questions.map(q => q.id))
+const idsVistos = new Set()
+for (const [clave, h] of Object.entries(HABILIDADES)) {
+  for (const id of h.ids) {
+    if (!idsBanco.has(id)) errores.push(`habilidades.js: "${clave}" incluye el id ${id}, que no existe en el banco`)
+    if (idsVistos.has(id)) errores.push(`habilidades.js: el id ${id} está en más de una habilidad`)
+    idsVistos.add(id)
   }
 }
 

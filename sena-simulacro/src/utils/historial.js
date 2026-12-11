@@ -1,6 +1,7 @@
 // historial.js — Guarda los resultados de los simulacros en el navegador (localStorage).
 // No se envía nada a ningún servidor: los datos se quedan en el equipo del estudiante.
 import { aciertosPorPrueba, puntajeGlobal } from './puntaje.js'
+import { aciertosPorHabilidad } from '../data/habilidades.js'
 
 const CLAVE = 'saber11.historial.v1'
 const MAXIMO_INTENTOS = 50
@@ -24,6 +25,8 @@ export function guardarIntento(estadisticas) {
     porcentaje: estadisticas.porcentaje,
     global: puntajeGlobal(porPrueba), // null si no estaban las 5 pruebas
     porPrueba,
+    porHabilidad: aciertosPorHabilidad(estadisticas.respuestas),
+    modo: estadisticas.config?.modo ?? 'estudio',
   }
 
   const historial = [intento, ...obtenerHistorial()].slice(0, MAXIMO_INTENTOS)
@@ -50,11 +53,17 @@ export function resumirHistorial(historial) {
   const porcentajes = historial.map(i => i.porcentaje)
   const globales = historial.map(i => i.global).filter(g => typeof g === 'number')
   const porPrueba = {}
+  const porHabilidad = {} // los intentos antiguos no tienen este dato
   for (const intento of historial) {
     for (const [prueba, s] of Object.entries(intento.porPrueba)) {
       porPrueba[prueba] ??= { correctas: 0, total: 0 }
       porPrueba[prueba].correctas += s.correctas
       porPrueba[prueba].total += s.total
+    }
+    for (const [clave, s] of Object.entries(intento.porHabilidad ?? {})) {
+      porHabilidad[clave] ??= { correctas: 0, total: 0 }
+      porHabilidad[clave].correctas += s.correctas
+      porHabilidad[clave].total += s.total
     }
   }
 
@@ -65,5 +74,6 @@ export function resumirHistorial(historial) {
     mejorGlobal: globales.length ? Math.max(...globales) : null,
     ultimos: historial.slice(0, 5),
     porPrueba,
+    porHabilidad,
   }
 }

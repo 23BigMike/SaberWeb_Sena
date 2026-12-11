@@ -1,22 +1,19 @@
-# Publica la app en GitHub Pages cada vez que se suben cambios a main.
-name: Publicar en GitHub Pages
+# Revisión automática en cada push y pull request.
+# La publicación la hace Vercel (https://saber-web-sena.vercel.app);
+# este proceso comprueba que el código, las preguntas y las pruebas estén bien.
+name: Revisión
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  build:
+  revisar:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -33,25 +30,14 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Revisar código
+      - name: Revisar código (ESLint)
         run: npm run lint
 
       - name: Validar banco de preguntas
         run: npm run validar
 
+      - name: Pruebas automáticas
+        run: npm test
+
       - name: Compilar
         run: npm run build
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: sena-simulacro/dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

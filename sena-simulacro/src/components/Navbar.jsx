@@ -1,4 +1,4 @@
-import React from 'react'
+import { TOTAL_PRUEBAS, TOTAL_PREGUNTAS } from '../data/resumen.js'
 import '../styles/Navbar.css'
 
 export default function Navbar() {
@@ -14,10 +14,10 @@ export default function Navbar() {
 
       <div className="navbar-badges">
         <div className="navbar-badge hide-mobile">
-          <span>📚</span> 4 Pruebas
+          <span>📚</span> {TOTAL_PRUEBAS} Pruebas
         </div>
         <div className="navbar-badge hide-mobile">
-          <span>❓</span> 16 Preguntas
+          <span>❓</span> {TOTAL_PREGUNTAS} Preguntas
         </div>
         <div className="navbar-badge navbar-icfes-badge">
           SENA

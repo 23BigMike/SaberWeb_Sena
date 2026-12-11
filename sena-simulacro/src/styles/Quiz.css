@@ -146,3 +146,24 @@
   }
   .quiz-score-live, .btn-salir { font-size: .78rem; padding: .35rem .65rem; }
 }
+
+/* Temporizador pausado (pregunta ya respondida) */
+.quiz-timer.pausado {
+  background: var(--text-muted);
+  opacity: .75;
+}
+
+/* Aviso de tiempo agotado */
+.aviso-tiempo {
+  background: rgba(239,68,68,.1);
+  border: 1.5px solid rgba(239,68,68,.3);
+  border-radius: var(--radius-md);
+  padding: .75rem 1.1rem;
+  margin-bottom: 1rem;
+  color: #dc2626;
+  font-weight: 700;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}

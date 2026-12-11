@@ -1,11 +1,5 @@
 /* index.css — Utilidades globales adicionales */
 
-/* Bootstrap overrides */
-.btn { border-radius: var(--radius-md) !important; font-weight: 600 !important; transition: var(--trans-normal) !important; }
-.btn:active { transform: scale(.97) !important; }
-
-.badge { border-radius: 6px !important; font-weight: 600 !important; }
-
 /* Contenedor principal */
 .container-simulacro {
   max-width: 900px;

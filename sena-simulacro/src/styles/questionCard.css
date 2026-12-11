@@ -43,6 +43,7 @@
   max-height: 220px;
   overflow-y: auto;
   padding-right: .5rem;
+  white-space: pre-line;
 }
 
 .context-text::-webkit-scrollbar { width: 4px; }
@@ -222,6 +223,7 @@
   font-size: .88rem;
   color: var(--text-main);
   line-height: 1.6;
+  white-space: pre-line;
 }
 
 .feedback-evalua {
@@ -268,4 +270,13 @@
   .feedback-panel { margin: 0 1rem 1rem; }
   .btn-siguiente { width: calc(100% - 2rem); margin: 0 1rem 1rem; }
   .context-text { max-height: 160px; }
+}
+
+/* Etiquetas de prueba y dificultad */
+.question-badges {
+  padding: 1rem 1.5rem .3rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
 }

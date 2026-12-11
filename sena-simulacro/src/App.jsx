@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Home from './components/Home.jsx'
 import Quiz from './components/Quiz.jsx'

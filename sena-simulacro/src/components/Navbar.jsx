@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { TOTAL_PRUEBAS, TOTAL_PREGUNTAS } from '../data/resumen.js'
 import '../styles/Navbar.css'
+import '../styles/Docente.css'
 
 const CLAVE_TEMA = 'saber11.tema'
 
@@ -8,7 +9,7 @@ function temaActual() {
   return document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro'
 }
 
-export default function Navbar() {
+export default function Navbar({ onDocente }) {
   const [tema, setTema] = useState(temaActual)
 
   const alternarTema = () => {
@@ -43,6 +44,11 @@ export default function Navbar() {
         >
           <span aria-hidden="true">{tema === 'oscuro' ? '☀️' : '🌙'}</span>
         </button>
+        {onDocente && (
+          <button className="navbar-badge navbar-docente" onClick={onDocente} title="Panel para docentes" aria-label="Panel para docentes">
+            <span aria-hidden="true">👩‍🏫</span> <span className="hide-mobile" aria-hidden="true">Docentes</span>
+          </button>
+        )}
         <div className="navbar-badge navbar-icfes-badge">
           SENA
         </div>

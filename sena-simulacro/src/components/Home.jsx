@@ -2,6 +2,8 @@ import { RESUMEN_PRUEBAS as pruebas, TOTAL_PREGUNTAS, TOTAL_PRUEBAS, PREGUNTAS_E
 import { TIEMPO_POR_PREGUNTA, MODOS, CONFIG_ESTANDAR } from '../data/pruebas.js'
 import Progreso from './Progreso.jsx'
 import Configurador from './Configurador.jsx'
+import UnirseGrupo from './UnirseGrupo.jsx'
+import { HAY_SUPABASE } from '../utils/conexion.js'
 import '../styles/Home.css'
 
 const features = [
@@ -59,6 +61,9 @@ export default function Home({ onIniciar, enCurso, onContinuar, onDescartar, onP
           </button>
         </div>
       </section>
+
+      {/* Unirse al grupo del docente (solo si la app tiene conexión configurada) */}
+      {HAY_SUPABASE && <UnirseGrupo />}
 
       {/* Simulacro sin terminar */}
       {enCurso && (

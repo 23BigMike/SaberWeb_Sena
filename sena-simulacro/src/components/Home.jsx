@@ -1,12 +1,13 @@
 import { RESUMEN_PRUEBAS as pruebas, TOTAL_PREGUNTAS, TOTAL_PRUEBAS, PREGUNTAS_EN_SIMULACRO } from '../data/resumen.js'
 import { TIEMPO_POR_PREGUNTA } from '../data/pruebas.js'
 import Progreso from './Progreso.jsx'
+import Configurador from './Configurador.jsx'
 import '../styles/Home.css'
 
 const features = [
   { icono: '🎲', bg: 'rgba(245,166,35,.12)', color: '#d4891a',   titulo: 'Preguntas Aleatorias',   desc: `Cada simulacro selecciona ${PREGUNTAS_EN_SIMULACRO} preguntas al azar de un banco de ${TOTAL_PREGUNTAS}, con el mismo número de cada prueba.` },
   { icono: '⏱️', bg: 'rgba(239,68,68,.1)',  color: '#dc2626',   titulo: 'Temporizador',            desc: `${TIEMPO_POR_PREGUNTA} segundos por pregunta para simular las condiciones reales del ICFES.` },
-  { icono: '📊', bg: 'rgba(59,130,246,.1)', color: '#2563eb',   titulo: 'Dashboard',              desc: 'Estadísticas detalladas por prueba y nivel de dificultad al finalizar.' },
+  { icono: '📊', bg: 'rgba(59,130,246,.1)', color: '#2563eb',   titulo: 'Puntaje estimado',       desc: 'Puntaje de 0 a 500 al estilo del ICFES y estadísticas por prueba al finalizar.' },
   { icono: '💡', bg: 'rgba(34,197,94,.1)',  color: '#16a34a',   titulo: 'Retroalimentación',      desc: 'Explicación de cada respuesta, revisión al final y repaso de las preguntas que fallaste.' },
 ]
 
@@ -18,7 +19,7 @@ export default function Home({ onIniciar }) {
         <div className="hero-pattern" />
         <div className="hero-content">
           <div className="hero-badge">
-            <span>🏆</span>
+            <span aria-hidden="true">🏆</span>
             Preparación Pruebas Saber 11°
           </div>
           <h1 className="hero-title">
@@ -48,8 +49,8 @@ export default function Home({ onIniciar }) {
             </div>
           </div>
 
-          <button className="btn-start-main" onClick={onIniciar}>
-            <span>🚀</span>
+          <button className="btn-start-main" onClick={() => onIniciar()}>
+            <span aria-hidden="true">🚀</span>
             Comenzar Simulacro
           </button>
         </div>
@@ -57,6 +58,9 @@ export default function Home({ onIniciar }) {
 
       {/* Progreso (solo si hay intentos guardados) */}
       <Progreso />
+
+      {/* Elegir cómo practicar */}
+      <Configurador onIniciar={onIniciar} />
 
       {/* Features */}
       <section className="home-features">

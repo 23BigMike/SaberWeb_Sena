@@ -1,0 +1,120 @@
+/* ========================
+   CONFIGURADOR.CSS — Elegir cómo practicar
+   ======================== */
+
+.configurador {
+  padding: 3rem 0 1rem;
+}
+
+.config-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
+  border: 1px solid var(--borde);
+}
+
+.config-grupo {
+  border: none;
+  margin-bottom: 1.25rem;
+  min-width: 0;
+}
+
+.config-grupo legend {
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--titulo);
+  margin-bottom: .55rem;
+}
+
+.config-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.config-chip {
+  padding: .45rem .85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--borde);
+  background: var(--bg-light);
+  color: var(--text-main);
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--trans-fast);
+}
+.config-chip:hover { border-color: var(--primary-light); }
+.config-chip.activo {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.config-fila {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 2rem;
+}
+
+.config-segmentos {
+  display: inline-flex;
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.config-segmento {
+  padding: .45rem .8rem;
+  background: var(--bg-light);
+  border: none;
+  border-right: 1.5px solid var(--borde);
+  color: var(--text-main);
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.config-segmento:last-child { border-right: none; }
+.config-segmento:hover { background: var(--borde-suave); }
+.config-segmento.activo {
+  background: var(--primary);
+  color: #fff;
+}
+
+.config-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde-suave);
+}
+
+.config-resumen {
+  font-size: .82rem;
+  color: var(--text-muted);
+  flex: 1;
+  min-width: 200px;
+}
+
+.btn-config-iniciar {
+  padding: .75rem 1.5rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: .92rem;
+  cursor: pointer;
+  transition: var(--trans-normal);
+  box-shadow: 0 4px 16px rgba(26,60,110,.3);
+}
+.btn-config-iniciar:hover:not(:disabled) { transform: translateY(-2px); }
+.btn-config-iniciar:disabled { opacity: .5; cursor: not-allowed; }
+
+@media (max-width: 760px) {
+  .config-fila { grid-template-columns: 1fr; }
+}

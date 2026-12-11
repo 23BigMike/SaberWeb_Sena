@@ -2,75 +2,96 @@
 
 Aplicación web interactiva para preparación de las Pruebas Saber 11° (ICFES).
 
+### 🌐 Pruébala en línea: **https://saber-web-sena.vercel.app**
+
 ## 🚀 Instalación y ejecución
 
-### 1. Instalar dependencias
 ```bash
-npm install
+npm install      # 1. Instalar dependencias
+npm run dev      # 2. Iniciar en http://localhost:5173
 ```
 
-### 2. Iniciar servidor de desarrollo
-```bash
-npm run dev
-```
+### Comandos disponibles
 
-### 3. Abrir en el navegador
-```
-http://localhost:5173
-```
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Inicia la app en modo desarrollo |
+| `npm run build` | Genera la versión para publicar (carpeta `dist/`) |
+| `npm run preview` | Muestra la versión de `dist/` en el navegador |
+| `npm run lint` | Revisa el código con ESLint |
+| `npm run validar` | Revisa que todas las preguntas estén bien construidas |
+| `npm test` | Ejecuta las pruebas automáticas (Vitest) |
+
+## ✨ Características
+
+- 📝 **Banco de 200 preguntas** explicadas (40 por prueba), algunas con **tablas y gráficas**
+- 🎲 **Simulacro estándar**: 10 preguntas aleatorias, **2 de cada prueba**
+- 🎛️ **Practica a tu manera**: elige pruebas, dificultad, 10/20/30 preguntas y con o sin tiempo
+- 🔀 **Opciones en orden aleatorio** en cada intento
+- ⏱️ **Temporizador de 60 s** por pregunta (se detiene al responder)
+- 🏅 **Puntaje global estimado de 0 a 500** con la ponderación del ICFES
+- 💡 **Retroalimentación inmediata** y **revisión al final** de cada pregunta
+- 🎯 **Repasar mis errores**: practica solo las preguntas que fallaste
+- 📈 **Tu progreso**: historial guardado en el navegador
+- ⌨️ **Atajos de teclado**: A–D para responder, Enter para continuar
+- 🌙 **Modo oscuro** (recuerda tu preferencia)
+- 📲 **Instalable en el celular** y funciona **sin internet** (PWA)
+- ♿ **Accesible**: navegación con teclado, lectores de pantalla y buen contraste
+- 🔗 **Vista previa al compartir** el enlace (WhatsApp, Facebook, X…)
+- 🎨 **React 19 + Vite 8**, CSS propio, pruebas con Vitest
+
+## 📚 Pruebas incluidas
+
+| Prueba | Preguntas | Baja | Media | Alta |
+|--------|-----------|------|-------|------|
+| Lectura Crítica | 40 | 7 | 19 | 14 |
+| Matemáticas | 40 | 7 | 19 | 14 |
+| Sociales y Ciudadanas | 40 | 8 | 22 | 10 |
+| Ciencias Naturales | 40 | 9 | 21 | 10 |
+| Inglés | 40 | 12 | 19 | 9 |
+
+Las 16 preguntas iniciales están basadas en los ejemplos explicados del ICFES. Las demás son **originales**, escritas con el formato y las competencias que describe la guía de orientación Saber 11 del ICFES.
+
+### Sobre el puntaje estimado
+
+En el examen real cada prueba se califica de 0 a 100 y el puntaje global (0 a 500) es un promedio ponderado: Lectura Crítica, Matemáticas, Sociales y Ciencias pesan 3, e Inglés pesa 1. La app aplica esa fórmula sobre el porcentaje de aciertos. El ICFES usa un modelo estadístico más complejo, así que el resultado es **una referencia, no una predicción exacta**.
 
 ## 📁 Estructura del proyecto
 
 ```
 src/
 ├── components/
-│   ├── Navbar.jsx        ← Barra de navegación profesional
-│   ├── Home.jsx          ← Página de inicio con hero y features
-│   ├── Quiz.jsx          ← Lógica del simulacro (timer, progreso, puntaje)
-│   ├── QuestionCard.jsx  ← Tarjeta de pregunta con feedback
-│   └── Result.jsx        ← Resultados con dashboard de estadísticas
-├── styles/
-│   ├── Global.css        ← Variables CSS y estilos base
-│   ├── index.css         ← Utilidades globales
-│   ├── Navbar.css
-│   ├── Home.css
-│   ├── Quiz.css
-│   ├── questionCard.css
-│   └── Result.css
+│   ├── Navbar.jsx        ← Barra superior y botón de modo oscuro
+│   ├── Home.jsx          ← Portada
+│   ├── Configurador.jsx  ← "Practica a tu manera"
+│   ├── Progreso.jsx      ← "Tu progreso" (historial)
+│   ├── Quiz.jsx          ← Simulacro (temporizador, progreso)
+│   ├── QuestionCard.jsx  ← Pregunta, opciones, atajos y explicación
+│   ├── Recursos.jsx      ← Tablas y gráficas de las preguntas
+│   └── Result.jsx        ← Resultados, puntaje estimado y revisión
 ├── data/
-│   ├── questions.js      ← Une todas las preguntas (16 iniciales + banco/)
-│   ├── banco/            ← Preguntas por prueba (lecturaCritica.js, matematicas.js, ...)
-│   ├── pruebas.js        ← Colores, iconos y configuración (tiempo, cantidad)
+│   ├── questions.js      ← Une todas las preguntas
+│   ├── banco/            ← Preguntas por prueba
+│   ├── pruebas.js        ← Colores, iconos y opciones de práctica
 │   └── resumen.js        ← Totales calculados a partir del banco
-├── App.jsx               ← Enrutador principal
-└── main.jsx              ← Punto de entrada
+├── utils/
+│   ├── seleccion.js      ← Cómo se eligen y mezclan las preguntas
+│   ├── puntaje.js        ← Puntaje estimado al estilo ICFES
+│   └── historial.js      ← Historial en el navegador
+├── styles/               ← Estilos por componente (Global.css tiene el tema)
+├── test/                 ← Configuración de las pruebas
+├── App.jsx
+└── main.jsx
+public/
+├── manifest.webmanifest  ← App instalable
+├── sw.js                 ← Uso sin internet
+├── og-image.png          ← Imagen al compartir el enlace
+└── icons/
 ```
-
-## ✨ Características
-
-- 📝 **Banco de 105 preguntas** explicadas (21 por prueba)
-- 🎲 **10 preguntas aleatorias** por simulacro, **2 de cada prueba**
-- ⏱️ **Temporizador de 60s** por pregunta
-- 📊 **Dashboard de estadísticas** por prueba al finalizar
-- 💡 **Retroalimentación inmediata** con explicación completa
-- 📱 **Diseño responsive** para móvil y escritorio
-- 🎨 **React 19 + Vite** con CSS propio (sin Bootstrap)
-
-## 📚 Pruebas incluidas
-
-| Prueba | Preguntas | Baja | Media | Alta |
-|--------|-----------|------|-------|------|
-| Lectura Crítica | 21 | 4 | 10 | 7 |
-| Matemáticas | 21 | 4 | 10 | 7 |
-| Sociales y Ciudadanas | 21 | 4 | 12 | 5 |
-| Ciencias Naturales | 21 | 4 | 12 | 5 |
-| Inglés | 21 | 8 | 10 | 3 |
-
-Las 16 preguntas iniciales están basadas en los ejemplos explicados del ICFES. Las demás son **originales**, escritas con el formato y las competencias que describe la guía de orientación Saber 11 del ICFES.
 
 ## ➕ Agregar más preguntas
 
-Agrega la pregunta en el archivo de su prueba dentro de `src/data/banco/` siguiendo la estructura (el color y el icono se toman de `src/data/pruebas.js` según la prueba). Luego verifica que esté bien construida:
+Agrega la pregunta en el archivo de su prueba dentro de `src/data/banco/` (el color y el icono se toman de `src/data/pruebas.js`). Luego verifica que esté bien construida:
 
 ```bash
 npm run validar
@@ -78,25 +99,37 @@ npm run validar
 
 ```js
 {
-  id: 17,                          // Único
-  prueba: "Lectura Crítica",       // Nombre de la prueba
-  dificultad: "Media",             // "Baja" | "Media" | "Alta"
-  contexto: "Texto de contexto...",
-  fuente: "Fuente bibliográfica",  // Opcional
-  enunciado: "¿Pregunta?",
-  opciones: [
-    { letra: "A", texto: "Opción A" },
-    { letra: "B", texto: "Opción B" },
-    { letra: "C", texto: "Opción C" },
-    { letra: "D", texto: "Opción D" },
-  ],
-  respuestaCorrecta: "B",
-  explicacion: "Explicación de por qué B es correcta...",
-  explicacionOpciones: {
-    A: "Por qué A es incorrecta...",
-    C: "Por qué C es incorrecta...",
-    D: "Por qué D es incorrecta...",
+  id: 538,                          // Único
+  prueba: 'Matemáticas',            // Nombre exacto de la prueba
+  dificultad: 'Media',              // 'Baja' | 'Media' | 'Alta'
+  contexto: 'Texto de contexto...', // Opcional
+  fuente: 'Fuente del texto',       // Opcional
+  tabla: {                          // Opcional
+    titulo: 'Ventas por mes',
+    encabezados: ['Mes', 'Ventas'],
+    filas: [['Enero', 120], ['Febrero', 150]],
   },
-  evalua: "¿Qué habilidad evalúa esta pregunta?",
+  grafica: {                        // Opcional: 'barras' o 'lineas'
+    tipo: 'barras',
+    titulo: 'Ventas por mes',
+    etiquetas: ['Enero', 'Febrero'],
+    series: [{ nombre: 'Ventas', valores: [120, 150] }],
+    unidad: '%',                    // Opcional
+  },
+  enunciado: '¿Pregunta?',
+  opciones: [
+    { letra: 'A', texto: 'Opción A' },
+    { letra: 'B', texto: 'Opción B' },
+    { letra: 'C', texto: 'Opción C' },
+    { letra: 'D', texto: 'Opción D' },
+  ],
+  respuestaCorrecta: 'B',
+  explicacion: 'Por qué la respuesta es correcta...',
+  explicacionOpciones: {            // Por qué cada opción incorrecta no lo es
+    A: '...', C: '...', D: '...',
+  },
+  evalua: '¿Qué habilidad evalúa esta pregunta?',
 }
 ```
+
+> En las explicaciones, evita escribir "la opción B": las opciones se muestran en orden aleatorio. Si una explicación menciona una letra, esa pregunta se muestra sin mezclar.

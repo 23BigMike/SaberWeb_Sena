@@ -1,26 +1,56 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { getPrueba } from '../data/pruebas.js'
+import Recursos from './Recursos.jsx'
 import '../styles/questionCard.css'
 
 const DIFICULTAD_CONFIG = {
-  Alta:  { color: '#ef4444', bg: 'rgba(239,68,68,.1)',   label: '🔴 Alta' },
-  Media: { color: '#f59e0b', bg: 'rgba(245,158,11,.1)', label: '🟡 Media' },
-  Baja:  { color: '#22c55e', bg: 'rgba(34,197,94,.1)',   label: '🟢 Baja' },
+  Alta:  { color: '#dc2626', bg: 'rgba(239,68,68,.1)',   label: 'Alta',  punto: '🔴' },
+  Media: { color: '#b45309', bg: 'rgba(245,158,11,.12)', label: 'Media', punto: '🟡' },
+  Baja:  { color: '#15803d', bg: 'rgba(34,197,94,.1)',   label: 'Baja',  punto: '🟢' },
 }
 
 export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas, bloqueada, onResponder, onSiguiente }) {
   const [seleccionada, setSeleccionada] = useState(null)
   const respondida = seleccionada !== null
+  const tituloRef = useRef(null)
+  const siguienteRef = useRef(null)
 
   const prueba = getPrueba(pregunta.prueba)
   const dif = DIFICULTAD_CONFIG[pregunta.dificultad] || DIFICULTAD_CONFIG.Media
   const esCorrecta = seleccionada === pregunta.respuestaCorrecta
+  const esUltima = numeroPregunta >= totalPreguntas
 
   const handleOpcion = (letra) => {
     if (respondida || bloqueada) return
     setSeleccionada(letra)
     onResponder?.(letra)
   }
+
+  // Al llegar una pregunta nueva: subir al inicio y poner el foco en el enunciado
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+    tituloRef.current?.focus({ preventScroll: true })
+  }, [])
+
+  // Al responder, el foco pasa al botón "Siguiente" (Enter o Espacio para continuar)
+  useEffect(() => {
+    if (respondida) siguienteRef.current?.focus({ preventScroll: true })
+  }, [respondida])
+
+  // Atajos de teclado: A, B, C, D para responder
+  useEffect(() => {
+    const alPresionar = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return
+      const letra = e.key.toUpperCase()
+      if (pregunta.opciones.some(o => o.letra === letra)) {
+        e.preventDefault()
+        handleOpcion(letra)
+      }
+    }
+    window.addEventListener('keydown', alPresionar)
+    return () => window.removeEventListener('keydown', alPresionar)
+  })
 
   const getClaseOpcion = (letra) => {
     if (!respondida) return ''
@@ -29,40 +59,48 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
     return ''
   }
 
+  const getEstadoOpcion = (letra) => {
+    if (!respondida) return ''
+    if (letra === pregunta.respuestaCorrecta) return ' (respuesta correcta)'
+    if (letra === seleccionada) return ' (tu respuesta, incorrecta)'
+    return ''
+  }
+
   const getIconoOpcion = (letra) => {
     if (!respondida) return null
-    if (letra === pregunta.respuestaCorrecta) return <span className="check-icon">✅</span>
-    if (letra === seleccionada) return <span className="check-icon">❌</span>
+    if (letra === pregunta.respuestaCorrecta) return <span className="check-icon" aria-hidden="true">✅</span>
+    if (letra === seleccionada) return <span className="check-icon" aria-hidden="true">❌</span>
     return null
   }
 
   return (
-    <div className="question-card">
+    <article className="question-card" aria-labelledby={`enunciado-${pregunta.id}`}>
       {/* Badges */}
       <div className="question-badges">
         <span className="prueba-badge" style={{ background: prueba.color }}>
-          {prueba.icono} {pregunta.prueba}
+          <span aria-hidden="true">{prueba.icono}</span> {pregunta.prueba}
         </span>
         <span
           className="dificultad-badge"
           style={{ background: dif.bg, color: dif.color, border: `1px solid ${dif.color}40` }}
         >
-          {dif.label}
+          <span aria-hidden="true">{dif.punto}</span> Dificultad {dif.label.toLowerCase()}
         </span>
       </div>
 
       {/* Contexto */}
-      {pregunta.contexto && (
+      {(pregunta.contexto || pregunta.tabla || pregunta.grafica) && (
         <div className="context-section">
           <div className="context-header">
-            <span>📄</span>
+            <span aria-hidden="true">📄</span>
             <span>Texto de contexto</span>
             <div className="context-divider" />
           </div>
-          <div className="context-text">{pregunta.contexto}</div>
+          {pregunta.contexto && <div className="context-text" tabIndex={0}>{pregunta.contexto}</div>}
+          <Recursos pregunta={pregunta} />
           {pregunta.fuente && (
             <div className="context-fuente">
-              📌 {pregunta.fuente}
+              <span aria-hidden="true">📌</span> {pregunta.fuente}
             </div>
           )}
         </div>
@@ -71,30 +109,40 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
       {/* Enunciado */}
       <div className="enunciado-section">
         <div className="enunciado-label">
-          <span>❓</span> Pregunta {numeroPregunta} de {totalPreguntas}
+          <span aria-hidden="true">❓</span> Pregunta {numeroPregunta} de {totalPreguntas}
         </div>
-        <div className="enunciado-text">{pregunta.enunciado}</div>
+        <h2 className="enunciado-text" id={`enunciado-${pregunta.id}`} tabIndex={-1} ref={tituloRef}>
+          {pregunta.enunciado}
+        </h2>
       </div>
 
       {/* Opciones */}
-      <div className="opciones-section">
+      <div className="opciones-section" role="group" aria-labelledby={`enunciado-${pregunta.id}`}>
         {pregunta.opciones.map((op) => (
           <button
             key={op.letra}
             className={`opcion-btn ${getClaseOpcion(op.letra)}`}
             onClick={() => handleOpcion(op.letra)}
             disabled={respondida || bloqueada}
+            aria-label={`Opción ${op.letra}: ${op.texto}${getEstadoOpcion(op.letra)}`}
           >
-            <div className="opcion-letra">{op.letra}</div>
+            <div className="opcion-letra" aria-hidden="true">{op.letra}</div>
             <div className="opcion-texto">{op.texto}</div>
             {getIconoOpcion(op.letra)}
           </button>
         ))}
       </div>
 
+      {!respondida && !bloqueada && (
+        <p className="atajos-ayuda">
+          <span aria-hidden="true">⌨️</span> Puedes responder con las teclas{' '}
+          {pregunta.opciones.map(o => <kbd key={o.letra}>{o.letra}</kbd>)}
+        </p>
+      )}
+
       {/* Feedback */}
-      {respondida && (
-        <>
+      <div aria-live="polite">
+        {respondida && (
           <div className={`feedback-panel ${esCorrecta ? 'correcto' : 'incorrecto'}`}>
             <div className={`feedback-header ${esCorrecta ? 'correcto' : 'incorrecto'}`}>
               {esCorrecta ? '✅ ¡Respuesta correcta!' : `❌ Respuesta incorrecta — La correcta era: ${pregunta.respuestaCorrecta}`}
@@ -109,21 +157,27 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
             </div>
             {pregunta.evalua && (
               <div className="feedback-evalua">
-                <span>🎯</span>
+                <span aria-hidden="true">🎯</span>
                 <span><strong>¿Qué evalúa?</strong> {pregunta.evalua}</span>
               </div>
             )}
           </div>
+        )}
+      </div>
 
-          <button className="btn-siguiente" onClick={() => onSiguiente(esCorrecta, seleccionada)}>
-            {numeroPregunta < totalPreguntas ? (
-              <><span>Siguiente pregunta</span><span>→</span></>
-            ) : (
-              <><span>🏁</span><span>Ver resultados</span></>
-            )}
-          </button>
-        </>
+      {respondida && (
+        <button
+          ref={siguienteRef}
+          className="btn-siguiente"
+          onClick={() => onSiguiente(esCorrecta, seleccionada)}
+        >
+          {esUltima
+            ? <><span aria-hidden="true">🏁</span><span>Ver resultados</span></>
+            : <><span>Siguiente pregunta</span><span aria-hidden="true">→</span></>
+          }
+          <kbd className="kbd-enter" aria-hidden="true">Enter</kbd>
+        </button>
       )}
-    </div>
+    </article>
   )
 }

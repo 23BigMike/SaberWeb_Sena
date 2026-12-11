@@ -30,8 +30,15 @@
 
   /* Texto */
   --text-main:  #1e293b;
-  --text-muted: #64748b;
-  --text-light: #94a3b8;
+  --text-muted: #5b6b80;
+  --text-light: #64748b;
+  --titulo:     #0f2447;
+
+  /* Líneas y bordes */
+  --borde:       #e2e8f0;
+  --borde-suave: #f1f5f9;
+
+  color-scheme: light;
 
   /* Sombras */
   --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
@@ -108,3 +115,76 @@ h1, h2, h3, h4, h5 {
 .animate-fade  { animation: fadeIn .5s ease both; }
 .animate-slide { animation: slideInLeft .4s ease both; }
 .animate-bounce-in { animation: bounceIn .4s ease both; }
+
+/* ============================
+   MODO OSCURO
+   Se activa con data-tema="oscuro" en <html> (ver index.html y Navbar.jsx)
+   ============================ */
+:root[data-tema="oscuro"] {
+  --bg-main:   #0b1220;
+  --bg-card:   #131c2e;
+  --bg-light:  #1a2438;
+
+  --text-main:  #e2e8f0;
+  --text-muted: #a3b1c6;
+  --text-light: #8796ab;
+  --titulo:     #e8eefc;
+
+  --borde:       #2a3650;
+  --borde-suave: #1f2a40;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.4);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.45);
+  --shadow-lg:  0 10px 40px rgba(0,0,0,.5);
+  --shadow-xl:  0 20px 60px rgba(0,0,0,.55);
+
+  color-scheme: dark;
+}
+
+/* ============================
+   ACCESIBILIDAD
+   ============================ */
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Enlace para saltar al contenido */
+.saltar-contenido {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: .6rem 1rem;
+  background: var(--accent);
+  color: var(--primary-dark);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.saltar-contenido:focus { top: 1rem; }
+
+/* Contorno visible al navegar con teclado */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Respetar a quienes prefieren menos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

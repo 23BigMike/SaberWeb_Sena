@@ -48,6 +48,12 @@ export default function Progreso() {
               <div className="progreso-num" style={{ color: colorPorcentaje(resumen.promedio) }}>{resumen.promedio}%</div>
               <div className="progreso-label">Promedio</div>
             </div>
+            {resumen.mejorGlobal !== null && (
+              <div className="progreso-stat">
+                <div className="progreso-num">{resumen.mejorGlobal}<small>/500</small></div>
+                <div className="progreso-label">Mejor puntaje ICFES (estimado)</div>
+              </div>
+            )}
           </div>
 
           <div className="progreso-columnas">

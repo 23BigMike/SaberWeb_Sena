@@ -60,7 +60,7 @@
   display: flex;
   justify-content: center;
   padding: 1.5rem 2rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--borde-suave);
 }
 
 .score-circle {
@@ -77,7 +77,7 @@
 
 .score-bg-circle {
   fill: none;
-  stroke: #e2e8f0;
+  stroke: var(--borde);
   stroke-width: 10;
 }
 
@@ -117,13 +117,13 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--borde-suave);
 }
 
 .stat-item {
   padding: 1.1rem;
   text-align: center;
-  border-right: 1px solid #f1f5f9;
+  border-right: 1px solid var(--borde-suave);
 }
 .stat-item:last-child { border-right: none; }
 
@@ -156,7 +156,7 @@
 .dashboard-title {
   font-size: 1rem;
   font-weight: 800;
-  color: var(--primary-dark);
+  color: var(--titulo);
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -196,7 +196,7 @@
 
 .prueba-stat-bar-track {
   height: 6px;
-  background: #e2e8f0;
+  background: var(--borde);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -229,7 +229,7 @@
   align-items: flex-start;
   gap: .75rem;
   padding: .75rem 0;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--borde-suave);
   font-size: .88rem;
 }
 .detail-item:last-child { border-bottom: none; }
@@ -305,7 +305,7 @@
   padding: .9rem 1.5rem;
   background: var(--bg-card);
   color: var(--text-main);
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--borde);
   border-radius: var(--radius-md);
   font-weight: 700;
   font-size: .95rem;
@@ -417,7 +417,7 @@
   padding: .5rem .7rem;
   border-radius: 8px;
   background: var(--bg-card);
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--borde);
   line-height: 1.45;
 }
 .revision-opciones li.correcta { border-color: var(--success); background: rgba(34,197,94,.08); }
@@ -448,7 +448,7 @@
   font-size: .78rem;
   color: var(--text-muted);
   padding-top: .5rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--borde);
 }
 
 /* Botón repasar errores */
@@ -473,4 +473,57 @@
 
 @media (max-width: 576px) {
   .revision { margin-left: 0; }
+}
+
+/* Puntaje estimado ICFES (0 a 500) */
+.puntaje-icfes {
+  margin: 0 1.5rem 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-light);
+  border: 1px solid var(--borde);
+  text-align: center;
+}
+
+.puntaje-icfes-label {
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--text-muted);
+}
+
+.puntaje-icfes-valor {
+  font-family: var(--font-display);
+  color: var(--titulo);
+  margin: .2rem 0 .5rem;
+}
+.puntaje-icfes-valor strong { font-size: 2.4rem; font-weight: 800; }
+.puntaje-icfes-valor span { font-size: 1rem; color: var(--text-muted); font-weight: 600; }
+
+.puntaje-icfes-barra {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--borde);
+  overflow: hidden;
+  margin-bottom: .6rem;
+}
+.puntaje-icfes-barra div {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary-light), var(--accent));
+  transition: width 1.2s cubic-bezier(.4,0,.2,1) .3s;
+}
+
+.puntaje-icfes-nota {
+  font-size: .75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.prueba-stat-pct { min-width: 56px; }
+.prueba-stat-escala {
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }

@@ -1,0 +1,47 @@
+/* Botón "Instalar app" (portada) */
+.instalar-app {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+}
+
+.btn-instalar {
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.45);
+  padding: .65rem 1.4rem;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: .95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  transition: var(--trans-fast);
+}
+
+.btn-instalar:hover {
+  background: rgba(255,255,255,.22);
+  border-color: #fff;
+}
+
+.instalar-ayuda {
+  max-width: 460px;
+  text-align: left;
+  background: rgba(255,255,255,.95);
+  color: #1e293b;
+  border-radius: var(--radius-md);
+  padding: .9rem 1.1rem;
+  font-size: .86rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow-md);
+}
+
+.instalar-ayuda ol {
+  margin: .4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.instalar-ayuda li + li { margin-top: .3rem; }

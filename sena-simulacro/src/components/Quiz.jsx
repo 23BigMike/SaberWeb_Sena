@@ -2,7 +2,9 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import QuestionCard from './QuestionCard.jsx'
 import questions from '../data/questions.js'
 import { TIEMPO_POR_PREGUNTA, CONFIG_ESTANDAR } from '../data/pruebas.js'
+import { habilidadDe } from '../data/habilidades.js'
 import { mezclar, seleccionarPreguntas, mezclarOpciones } from '../utils/seleccion.js'
+import { guardarEnCurso, borrarEnCurso } from '../utils/enCurso.js'
 import '../styles/Quiz.css'
 
 function prepararPreguntas(config, preguntasFijas) {
@@ -12,22 +14,53 @@ function prepararPreguntas(config, preguntasFijas) {
   return base.map(mezclarOpciones)
 }
 
-export default function Quiz({ config = CONFIG_ESTANDAR, preguntasFijas, onFinalizar, onSalir }) {
-  const [preguntas] = useState(() => prepararPreguntas(config, preguntasFijas))
-  const [indice, setIndice]         = useState(0)
+// Estado inicial: un simulacro nuevo, o el que quedó guardado sin terminar
+function estadoInicial(config, preguntasFijas, guardado) {
+  if (guardado) {
+    return {
+      config: guardado.config,
+      esRepaso: Boolean(guardado.esRepaso),
+      preguntas: guardado.preguntas,
+      indice: guardado.indice,
+      respuestas: guardado.respuestas,
+      seleccion: guardado.seleccion ?? null,
+    }
+  }
+  return {
+    config,
+    esRepaso: preguntasFijas?.length > 0,
+    preguntas: prepararPreguntas(config, preguntasFijas),
+    indice: 0,
+    respuestas: [],
+    seleccion: null,
+  }
+}
+
+export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFijas, guardado, onFinalizar, onSalir }) {
+  const [inicial] = useState(() => estadoInicial(configProp, preguntasFijas, guardado))
+  const { config, esRepaso, preguntas } = inicial
+  const [indice, setIndice]         = useState(inicial.indice)
+  const [respuestas, setRespuestas] = useState(inicial.respuestas) // {preguntaId, correcta, seleccionada, ...}
+  const [seleccion, setSeleccion]   = useState(inicial.seleccion)  // letra elegida en la pregunta actual
   const [tiempo, setTiempo]         = useState(TIEMPO_POR_PREGUNTA)
-  const [respondida, setRespondida] = useState(false)
-  const [respuestas, setRespuestas] = useState([]) // {preguntaId, correcta, seleccionada, ...}
   const avanzando = useRef(false) // evita saltar dos preguntas con un doble clic
 
   const conTiempo = config.conTiempo !== false
-  const esRepaso = preguntasFijas?.length > 0
+  const modoExamen = config.modo === 'examen'
   const preguntaActual = preguntas[indice]
+  // En modo estudio la pregunta queda cerrada al elegir; en modo examen se puede cambiar hasta continuar
+  const respondida = !modoExamen && seleccion !== null
   const progreso = (indice / preguntas.length) * 100
   const correctas = respuestas.filter(r => r.correcta).length
   const tiempoAgotado = conTiempo && tiempo <= 0 && !respondida
 
-  const handleSiguiente = useCallback((esCorrecta, seleccionada) => {
+  // Guarda el avance para poder continuar después
+  useEffect(() => {
+    if (!preguntas.length) return
+    guardarEnCurso({ config, esRepaso, preguntas, indice, respuestas, seleccion })
+  }, [config, esRepaso, preguntas, indice, respuestas, seleccion])
+
+  const handleSiguiente = useCallback((seleccionada) => {
     if (avanzando.current) return
     avanzando.current = true
 
@@ -36,12 +69,14 @@ export default function Quiz({ config = CONFIG_ESTANDAR, preguntasFijas, onFinal
       enunciado: preguntaActual.enunciado,
       prueba: preguntaActual.prueba,
       dificultad: preguntaActual.dificultad,
-      correcta: esCorrecta,
+      habilidad: habilidadDe(preguntaActual.id),
+      correcta: seleccionada === preguntaActual.respuestaCorrecta,
       seleccionada,
       respuestaCorrecta: preguntaActual.respuestaCorrecta,
     }]
 
     if (indice + 1 >= preguntas.length) {
+      borrarEnCurso()
       const totalCorrectas = nuevasRespuestas.filter(r => r.correcta).length
       onFinalizar({
         total: preguntas.length,
@@ -51,32 +86,34 @@ export default function Quiz({ config = CONFIG_ESTANDAR, preguntasFijas, onFinal
         preguntas,
         porcentaje: Math.round((totalCorrectas / preguntas.length) * 100),
         config,
+        esRepaso,
       })
       return
     }
 
     setRespuestas(nuevasRespuestas)
     setIndice(i => i + 1)
+    setSeleccion(null)
     setTiempo(TIEMPO_POR_PREGUNTA)
-    setRespondida(false)
-  }, [indice, preguntas, preguntaActual, respuestas, onFinalizar, config])
+  }, [indice, preguntas, preguntaActual, respuestas, onFinalizar, config, esRepaso])
 
   // Al cambiar de pregunta se permite avanzar de nuevo
   useEffect(() => { avanzando.current = false }, [indice])
 
-  // Temporizador: se detiene cuando la pregunta ya fue respondida
+  // Temporizador: en modo estudio se detiene al responder
   useEffect(() => {
     if (!conTiempo || respondida || tiempo <= 0) return
     const id = setTimeout(() => setTiempo(t => t - 1), 1000)
     return () => clearTimeout(id)
   }, [tiempo, respondida, conTiempo])
 
-  // Si el tiempo se agota sin responder, pasar como incorrecta
+  // Si el tiempo se agota: en modo estudio cuenta como incorrecta;
+  // en modo examen se guarda la opción que estuviera marcada (si hay)
   useEffect(() => {
     if (!tiempoAgotado) return
-    const id = setTimeout(() => handleSiguiente(false, null), 1800)
+    const id = setTimeout(() => handleSiguiente(modoExamen ? seleccion : null), 1800)
     return () => clearTimeout(id)
-  }, [tiempoAgotado, handleSiguiente])
+  }, [tiempoAgotado, handleSiguiente, modoExamen, seleccion])
 
   if (!preguntaActual) {
     return (
@@ -100,6 +137,7 @@ export default function Quiz({ config = CONFIG_ESTANDAR, preguntasFijas, onFinal
         <div className="quiz-header">
           <div className="quiz-pregunta-num">
             {esRepaso && <span className="quiz-modo-repaso">🔁 Repaso</span>}
+            {modoExamen && <span className="quiz-modo-repaso quiz-modo-examen">📝 Examen</span>}
             <span className="sr-only">Pregunta </span>{indice + 1} / {preguntas.length}
           </div>
 
@@ -127,11 +165,19 @@ export default function Quiz({ config = CONFIG_ESTANDAR, preguntasFijas, onFinal
             </div>
           )}
 
-          <div className="quiz-score-live" aria-label={`${correctas} respuestas correctas`}>
-            <span aria-hidden="true">✅</span> {correctas}
-          </div>
+          {/* En modo examen no se muestran los aciertos hasta el final */}
+          {!modoExamen && (
+            <div className="quiz-score-live" aria-label={`${correctas} respuestas correctas`}>
+              <span aria-hidden="true">✅</span> {correctas}
+            </div>
+          )}
 
-          <button className="btn-salir" onClick={onSalir}>
+          <button
+            className="btn-salir"
+            onClick={onSalir}
+            title="Tu avance queda guardado para continuar después"
+            aria-label="Salir. Tu avance queda guardado para continuar después"
+          >
             <span aria-hidden="true">✕</span> Salir
           </button>
         </div>
@@ -141,7 +187,8 @@ export default function Quiz({ config = CONFIG_ESTANDAR, preguntasFijas, onFinal
         {/* Aviso tiempo agotado */}
         {tiempoAgotado && (
           <div className="aviso-tiempo animate-fade">
-            <span aria-hidden="true">⏰</span> ¡Tiempo agotado! Pasando a la siguiente pregunta...
+            <span aria-hidden="true">⏰</span> ¡Tiempo agotado!{' '}
+            {modoExamen && seleccion ? 'Se guarda la opción que marcaste.' : 'Pasando a la siguiente pregunta...'}
           </div>
         )}
 
@@ -151,9 +198,11 @@ export default function Quiz({ config = CONFIG_ESTANDAR, preguntasFijas, onFinal
           pregunta={preguntaActual}
           numeroPregunta={indice + 1}
           totalPreguntas={preguntas.length}
+          modoExamen={modoExamen}
+          seleccionada={seleccion}
           bloqueada={tiempoAgotado}
-          onResponder={() => setRespondida(true)}
-          onSiguiente={handleSiguiente}
+          onSeleccionar={setSeleccion}
+          onSiguiente={() => handleSiguiente(seleccion)}
         />
       </div>
     </div>

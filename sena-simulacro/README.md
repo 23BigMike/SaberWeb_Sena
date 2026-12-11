@@ -27,6 +27,9 @@ npm run dev      # 2. Iniciar en http://localhost:5173
 - 📝 **Banco de 200 preguntas** explicadas (40 por prueba), algunas con **tablas y gráficas**
 - 🎲 **Simulacro estándar**: 10 preguntas aleatorias, **2 de cada prueba**
 - 🎛️ **Practica a tu manera**: elige pruebas, dificultad, 10/20/30 preguntas y con o sin tiempo
+- 📝 **Modo examen**: como en el ICFES, sin ver si acertaste hasta el final (puedes cambiar tu respuesta antes de continuar)
+- 🧭 **Habilidades a reforzar**: muestra en qué competencias fallas más, con un consejo y un botón para practicarlas
+- ⏸️ **Pausar y continuar**: si sales o cierras la página, el simulacro se retoma donde ibas
 - 🔀 **Opciones en orden aleatorio** en cada intento
 - ⏱️ **Temporizador de 60 s** por pregunta (se detiene al responder)
 - 🏅 **Puntaje global estimado de 0 a 500** con la ponderación del ICFES
@@ -68,16 +71,19 @@ src/
 │   ├── Quiz.jsx          ← Simulacro (temporizador, progreso)
 │   ├── QuestionCard.jsx  ← Pregunta, opciones, atajos y explicación
 │   ├── Recursos.jsx      ← Tablas y gráficas de las preguntas
-│   └── Result.jsx        ← Resultados, puntaje estimado y revisión
+│   ├── Result.jsx        ← Resultados, puntaje estimado y revisión
+│   └── HabilidadesReforzar.jsx ← Habilidades con más errores y consejos
 ├── data/
 │   ├── questions.js      ← Une todas las preguntas
 │   ├── banco/            ← Preguntas por prueba
 │   ├── pruebas.js        ← Colores, iconos y opciones de práctica
+│   ├── habilidades.js    ← Habilidades de cada prueba y a cuál pertenece cada pregunta
 │   └── resumen.js        ← Totales calculados a partir del banco
 ├── utils/
 │   ├── seleccion.js      ← Cómo se eligen y mezclan las preguntas
 │   ├── puntaje.js        ← Puntaje estimado al estilo ICFES
-│   └── historial.js      ← Historial en el navegador
+│   ├── historial.js      ← Historial en el navegador
+│   └── enCurso.js        ← Simulacro sin terminar (para continuar después)
 ├── styles/               ← Estilos por componente (Global.css tiene el tema)
 ├── test/                 ← Configuración de las pruebas
 ├── App.jsx
@@ -91,7 +97,7 @@ public/
 
 ## ➕ Agregar más preguntas
 
-Agrega la pregunta en el archivo de su prueba dentro de `src/data/banco/` (el color y el icono se toman de `src/data/pruebas.js`). Luego verifica que esté bien construida:
+Agrega la pregunta en el archivo de su prueba dentro de `src/data/banco/` (el color y el icono se toman de `src/data/pruebas.js`) y añade su `id` a la habilidad que corresponda en `src/data/habilidades.js`. Luego verifica que esté bien construida:
 
 ```bash
 npm run validar

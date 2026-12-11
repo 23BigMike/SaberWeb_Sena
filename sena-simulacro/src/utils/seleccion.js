@@ -1,4 +1,5 @@
 // seleccion.js — Cómo se eligen y preparan las preguntas de cada simulacro.
+import { habilidadDe } from '../data/habilidades.js'
 
 export function mezclar(arr) {
   const a = [...arr]
@@ -10,10 +11,11 @@ export function mezclar(arr) {
 }
 
 // Filtra el banco según la configuración elegida
-export function filtrarBanco(banco, { pruebas, dificultad }) {
+export function filtrarBanco(banco, { pruebas, dificultad, habilidad }) {
   return banco.filter(q =>
     (!pruebas?.length || pruebas.includes(q.prueba)) &&
-    (!dificultad || dificultad === 'Todas' || q.dificultad === dificultad)
+    (!dificultad || dificultad === 'Todas' || q.dificultad === dificultad) &&
+    (!habilidad || habilidadDe(q.id) === habilidad)
   )
 }
 

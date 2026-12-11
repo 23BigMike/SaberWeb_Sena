@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { getPrueba } from '../data/pruebas.js'
 import Recursos from './Recursos.jsx'
 import '../styles/questionCard.css'
@@ -9,9 +9,15 @@ const DIFICULTAD_CONFIG = {
   Baja:  { color: '#15803d', bg: 'rgba(34,197,94,.1)',   label: 'Baja',  punto: '🟢' },
 }
 
-export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas, bloqueada, onResponder, onSiguiente }) {
-  const [seleccionada, setSeleccionada] = useState(null)
-  const respondida = seleccionada !== null
+// La opción elegida la guarda el simulacro (Quiz), para poder continuar después.
+// modoExamen: se puede cambiar la opción hasta continuar y no se muestra si es correcta.
+export default function QuestionCard({
+  pregunta, numeroPregunta, totalPreguntas, modoExamen = false,
+  seleccionada = null, bloqueada, onSeleccionar, onSiguiente,
+}) {
+  const elegida = seleccionada !== null
+  // En modo estudio, al elegir se muestra la respuesta y ya no se puede cambiar
+  const respondida = elegida && !modoExamen
   const tituloRef = useRef(null)
   const siguienteRef = useRef(null)
 
@@ -22,8 +28,7 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
 
   const handleOpcion = (letra) => {
     if (respondida || bloqueada) return
-    setSeleccionada(letra)
-    onResponder?.(letra)
+    onSeleccionar?.(letra)
   }
 
   // Al llegar una pregunta nueva: subir al inicio y poner el foco en el enunciado
@@ -32,10 +37,10 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
     tituloRef.current?.focus({ preventScroll: true })
   }, [])
 
-  // Al responder, el foco pasa al botón "Siguiente" (Enter o Espacio para continuar)
+  // Al elegir, el foco pasa al botón "Siguiente" (Enter o Espacio para continuar)
   useEffect(() => {
-    if (respondida) siguienteRef.current?.focus({ preventScroll: true })
-  }, [respondida])
+    if (elegida) siguienteRef.current?.focus({ preventScroll: true })
+  }, [elegida, seleccionada])
 
   // Atajos de teclado: A, B, C, D para responder
   useEffect(() => {
@@ -53,6 +58,7 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
   })
 
   const getClaseOpcion = (letra) => {
+    if (modoExamen) return letra === seleccionada ? 'selected' : ''
     if (!respondida) return ''
     if (letra === pregunta.respuestaCorrecta) return 'correcto respuesta-correcta-highlight'
     if (letra === seleccionada) return 'incorrecto'
@@ -60,6 +66,7 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
   }
 
   const getEstadoOpcion = (letra) => {
+    if (modoExamen) return letra === seleccionada ? ' (marcada)' : ''
     if (!respondida) return ''
     if (letra === pregunta.respuestaCorrecta) return ' (respuesta correcta)'
     if (letra === seleccionada) return ' (tu respuesta, incorrecta)'
@@ -125,6 +132,7 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
             onClick={() => handleOpcion(op.letra)}
             disabled={respondida || bloqueada}
             aria-label={`Opción ${op.letra}: ${op.texto}${getEstadoOpcion(op.letra)}`}
+            aria-pressed={modoExamen ? op.letra === seleccionada : undefined}
           >
             <div className="opcion-letra" aria-hidden="true">{op.letra}</div>
             <div className="opcion-texto">{op.texto}</div>
@@ -137,6 +145,7 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
         <p className="atajos-ayuda">
           <span aria-hidden="true">⌨️</span> Puedes responder con las teclas{' '}
           {pregunta.opciones.map(o => <kbd key={o.letra}>{o.letra}</kbd>)}
+          {modoExamen && ' · Puedes cambiar tu respuesta antes de continuar.'}
         </p>
       )}
 
@@ -165,11 +174,12 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
         )}
       </div>
 
-      {respondida && (
+      {elegida && (
         <button
           ref={siguienteRef}
           className="btn-siguiente"
-          onClick={() => onSiguiente(esCorrecta, seleccionada)}
+          onClick={() => onSiguiente()}
+          disabled={bloqueada}
         >
           {esUltima
             ? <><span aria-hidden="true">🏁</span><span>Ver resultados</span></>

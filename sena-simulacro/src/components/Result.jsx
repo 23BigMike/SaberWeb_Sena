@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { getPrueba } from '../data/pruebas.js'
 import { aciertosPorPrueba, puntajeGlobal } from '../utils/puntaje.js'
 import Recursos from './Recursos.jsx'
+import HabilidadesReforzar from './HabilidadesReforzar.jsx'
+import { aciertosPorHabilidad, habilidadesAReforzar } from '../data/habilidades.js'
 import '../styles/Result.css'
 
 function getMedalla(pct) {
@@ -49,10 +51,12 @@ function RevisionPregunta({ pregunta, seleccionada }) {
   )
 }
 
-export default function Result({ estadisticas, onReintentar, onRepasar, onInicio }) {
+export default function Result({ estadisticas, onReintentar, onRepasar, onPracticar, onInicio }) {
   const [animated, setAnimated] = useState(false)
   const [abiertas, setAbiertas] = useState(() => new Set())
-  const { total, correctas, incorrectas, porcentaje, respuestas, preguntas, esRepaso } = estadisticas
+  const { total, correctas, incorrectas, porcentaje, respuestas, preguntas, esRepaso, config } = estadisticas
+  const modoExamen = config?.modo === 'examen'
+  const aReforzar = habilidadesAReforzar(aciertosPorHabilidad(respuestas), { limite: 3 })
 
   const preguntasPorId = Object.fromEntries(preguntas.map(p => [p.id, p]))
   const preguntasFalladas = respuestas.filter(r => !r.correcta).map(r => preguntasPorId[r.preguntaId]).filter(Boolean)
@@ -92,6 +96,7 @@ export default function Result({ estadisticas, onReintentar, onRepasar, onInicio
             <div className="result-titulo">{medalla.titulo}</div>
             <div className="result-subtitulo">{medalla.sub}</div>
             <div className="result-modo">
+              {modoExamen && '📝 Modo examen · '}
               {esRepaso ? '🔁 Repaso de errores · no se guarda en tu historial' : '💾 Resultado guardado en tu historial'}
             </div>
           </div>
@@ -195,6 +200,17 @@ export default function Result({ estadisticas, onReintentar, onRepasar, onInicio
             )
           })}
         </div>
+
+        {/* Habilidades con más errores en este intento */}
+        {aReforzar.length > 0 && (
+          <div className="result-dashboard animate-fade" style={{ animationDelay: '.15s' }}>
+            <HabilidadesReforzar
+              items={aReforzar}
+              onPracticar={onPracticar}
+              descripcion="Las habilidades en las que más fallaste en este intento, con un consejo para mejorar."
+            />
+          </div>
+        )}
 
         {/* Detalle respuestas: cada pregunta se puede abrir para revisarla */}
         <div className="result-detail animate-fade" style={{ animationDelay: '.2s' }}>

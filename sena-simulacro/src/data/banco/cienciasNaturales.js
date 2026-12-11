@@ -1,0 +1,340 @@
+// Ciencias Naturales — preguntas originales elaboradas para este simulacro,
+// siguiendo las competencias de la guía de orientación Saber 11 del ICFES:
+// uso comprensivo del conocimiento científico, explicación de fenómenos e indagación.
+
+const PRUEBA = 'Ciencias Naturales'
+
+const cienciasNaturales = [
+  {
+    id: 401, prueba: PRUEBA, dificultad: 'Baja',
+    enunciado: 'Una planta se coloca dentro de un frasco de vidrio sellado y se deja expuesta a la luz solar durante varias horas. ¿Qué gas aumenta su concentración dentro del frasco?',
+    opciones: [
+      { letra: 'A', texto: 'Dióxido de carbono.' },
+      { letra: 'B', texto: 'Oxígeno.' },
+      { letra: 'C', texto: 'Nitrógeno.' },
+      { letra: 'D', texto: 'Metano.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Con luz, la planta realiza fotosíntesis: toma dióxido de carbono y agua, y produce glucosa y oxígeno. Por eso el oxígeno aumenta.',
+    explicacionOpciones: {
+      A: 'El dióxido de carbono disminuye, porque la planta lo consume en la fotosíntesis.',
+      C: 'La planta no produce nitrógeno en la fotosíntesis.',
+      D: 'El metano no es un producto de la fotosíntesis.',
+    },
+    evalua: 'Explicar el proceso de la fotosíntesis.',
+  },
+  {
+    id: 402, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'Un estudiante quiere saber si la cantidad de luz afecta el crecimiento de una planta. Coloca un grupo de plantas al sol y otro en la sombra. Para que su experimento sea válido, debe mantener IGUALES en ambos grupos',
+    opciones: [
+      { letra: 'A', texto: 'la cantidad de luz que recibe cada grupo.' },
+      { letra: 'B', texto: 'el tipo de planta, la cantidad de agua, el tipo de suelo y la temperatura.' },
+      { letra: 'C', texto: 'la altura final de las plantas.' },
+      { letra: 'D', texto: 'solamente el tamaño de las macetas.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Solo debe cambiar la variable que se estudia (la luz). Todas las demás condiciones deben ser iguales para que las diferencias se deban únicamente a la luz.',
+    explicacionOpciones: {
+      A: 'La luz es precisamente la variable que se quiere cambiar.',
+      C: 'La altura es el resultado que se va a medir, no algo que se controla.',
+      D: 'Controlar solo las macetas no es suficiente; otras variables también influyen.',
+    },
+    evalua: 'Diseñar experimentos e identificar variables controladas.',
+  },
+  {
+    id: 403, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'En las plantas de arveja, el color amarillo de la semilla (A) es dominante sobre el verde (a). Si se cruzan dos plantas heterocigotas (Aa × Aa), ¿qué porcentaje de la descendencia se espera que tenga semillas verdes?',
+    opciones: [
+      { letra: 'A', texto: '0 %' },
+      { letra: 'B', texto: '25 %' },
+      { letra: 'C', texto: '50 %' },
+      { letra: 'D', texto: '75 %' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'El cruce Aa × Aa da: AA, Aa, Aa, aa. Solo aa (1 de 4) tiene semillas verdes: 25 %.',
+    explicacionOpciones: {
+      A: 'Dos padres heterocigotos sí pueden tener descendencia aa.',
+      C: 'El 50 % corresponde a los heterocigotos (Aa), que son amarillos.',
+      D: 'El 75 % es la proporción de semillas amarillas.',
+    },
+    evalua: 'Aplicar las leyes de Mendel para predecir la herencia.',
+  },
+  {
+    id: 404, prueba: PRUEBA, dificultad: 'Alta',
+    enunciado: 'El daltonismo es un rasgo recesivo ligado al cromosoma X. Una mujer portadora (XᴰXᵈ) tiene hijos con un hombre de visión normal (XᴰY). ¿Cuál es la probabilidad de que un hijo VARÓN sea daltónico?',
+    opciones: [
+      { letra: 'A', texto: '0 %' },
+      { letra: 'B', texto: '25 %' },
+      { letra: 'C', texto: '50 %' },
+      { letra: 'D', texto: '100 %' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: 'Los hijos varones reciben la Y del padre y una X de la madre. La madre puede darles Xᴰ o Xᵈ con igual probabilidad. Por eso, la mitad de los hijos varones (50 %) sería daltónica.',
+    explicacionOpciones: {
+      A: 'La madre portadora puede transmitir el alelo Xᵈ.',
+      B: 'El 25 % es la probabilidad sobre TODOS los hijos (hombres y mujeres), no solo sobre los varones.',
+      D: 'La madre también puede transmitir el alelo normal Xᴰ.',
+    },
+    evalua: 'Analizar la herencia ligada al sexo.',
+  },
+  {
+    id: 405, prueba: PRUEBA, dificultad: 'Baja',
+    enunciado: 'Una piedra se deja caer desde el reposo. Si se desprecia la resistencia del aire y la gravedad es de aproximadamente 9,8 m/s², ¿cuál es su velocidad después de 3 segundos?',
+    opciones: [
+      { letra: 'A', texto: '3,3 m/s' },
+      { letra: 'B', texto: '9,8 m/s' },
+      { letra: 'C', texto: '29,4 m/s' },
+      { letra: 'D', texto: '44,1 m/s' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: 'En caída libre, v = g × t = 9,8 × 3 = 29,4 m/s. La velocidad aumenta 9,8 m/s cada segundo.',
+    explicacionOpciones: {
+      A: 'Resulta de dividir 9,8 entre 3.',
+      B: 'Es la velocidad después de solo 1 segundo.',
+      D: 'Es la distancia recorrida (½ × 9,8 × 3² = 44,1 m), no la velocidad.',
+    },
+    evalua: 'Aplicar conceptos de movimiento uniformemente acelerado.',
+  },
+  {
+    id: 406, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'Una persona en patines empuja una pared y sale desplazada hacia atrás. ¿Cómo se explica este movimiento?',
+    opciones: [
+      { letra: 'A', texto: 'La pared ejerce sobre la persona una fuerza de igual magnitud y en sentido contrario.' },
+      { letra: 'B', texto: 'La persona pierde el equilibrio sin que actúe ninguna fuerza.' },
+      { letra: 'C', texto: 'La pared se mueve hacia adelante.' },
+      { letra: 'D', texto: 'La gravedad empuja a la persona hacia atrás.' },
+    ],
+    respuestaCorrecta: 'A',
+    explicacion: 'Según la tercera ley de Newton (acción y reacción), cuando la persona empuja la pared, la pared empuja a la persona con una fuerza igual y opuesta.',
+    explicacionOpciones: {
+      B: 'Para cambiar el estado de movimiento siempre se necesita una fuerza.',
+      C: 'La pared no se mueve porque está fija al suelo.',
+      D: 'La gravedad actúa hacia abajo, no hacia atrás.',
+    },
+    evalua: 'Explicar fenómenos con la tercera ley de Newton.',
+  },
+  {
+    id: 407, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'Un objeto tiene una masa de 60 g y un volumen de 50 cm³. La densidad del agua es 1 g/cm³. ¿Qué pasará si se coloca el objeto en agua?',
+    opciones: [
+      { letra: 'A', texto: 'Flotará, porque su masa es pequeña.' },
+      { letra: 'B', texto: 'Se hundirá, porque su densidad (1,2 g/cm³) es mayor que la del agua.' },
+      { letra: 'C', texto: 'Flotará, porque su densidad es menor que la del agua.' },
+      { letra: 'D', texto: 'Quedará exactamente en la superficie, porque su volumen es 50 cm³.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Densidad = masa ÷ volumen = 60 ÷ 50 = 1,2 g/cm³. Como es mayor que 1 g/cm³, el objeto se hunde.',
+    explicacionOpciones: {
+      A: 'Flotar depende de la densidad, no solo de la masa.',
+      C: 'Su densidad (1,2) es mayor, no menor, que la del agua.',
+      D: 'El volumen por sí solo no determina si flota.',
+    },
+    evalua: 'Calcular la densidad y predecir la flotabilidad.',
+  },
+  {
+    id: 408, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'Dos bombillas están conectadas en serie a una batería. Si una de ellas se funde, ¿qué ocurre con la otra?',
+    opciones: [
+      { letra: 'A', texto: 'Brilla con más intensidad.' },
+      { letra: 'B', texto: 'Se apaga, porque el circuito queda abierto y la corriente deja de circular.' },
+      { letra: 'C', texto: 'Sigue brillando igual.' },
+      { letra: 'D', texto: 'Brilla de forma intermitente.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'En un circuito en serie hay un solo camino para la corriente. Si una bombilla se funde, el camino se interrumpe y ninguna bombilla enciende.',
+    explicacionOpciones: {
+      A: 'Sin corriente, ninguna bombilla puede brillar.',
+      C: 'Eso ocurriría en un circuito en paralelo, no en serie.',
+      D: 'No hay ninguna razón para un comportamiento intermitente.',
+    },
+    evalua: 'Diferenciar circuitos en serie y en paralelo.',
+  },
+  {
+    id: 409, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'El jugo de limón tiene un pH cercano a 2 y una solución de bicarbonato tiene un pH cercano a 9. Si se mezclan, se espera que el pH de la mezcla',
+    opciones: [
+      { letra: 'A', texto: 'sea menor que 2.' },
+      { letra: 'B', texto: 'quede entre los valores iniciales, acercándose a 7.' },
+      { letra: 'C', texto: 'sea mayor que 9.' },
+      { letra: 'D', texto: 'sea exactamente la suma de ambos valores (11).' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Al mezclar un ácido con una base ocurre una neutralización: el pH de la mezcla queda entre los valores iniciales y tiende a acercarse a 7 (neutro).',
+    explicacionOpciones: {
+      A: 'La base reduce la acidez, no la aumenta.',
+      C: 'El ácido reduce la basicidad.',
+      D: 'El pH no se suma; es una escala logarítmica.',
+    },
+    evalua: 'Explicar reacciones de neutralización ácido-base.',
+  },
+  {
+    id: 410, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'Una olla con agua hierve a nivel del mar. Mientras el agua sigue hirviendo y se le sigue dando calor, su temperatura',
+    opciones: [
+      { letra: 'A', texto: 'aumenta continuamente.' },
+      { letra: 'B', texto: 'se mantiene cerca de 100 °C, porque la energía se usa para cambiar de estado.' },
+      { letra: 'C', texto: 'disminuye.' },
+      { letra: 'D', texto: 'sube hasta 200 °C.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Durante el cambio de estado, la energía se usa para separar las moléculas (pasar de líquido a gas), no para subir la temperatura. Por eso se mantiene cerca de 100 °C.',
+    explicacionOpciones: {
+      A: 'Durante la ebullición la temperatura no sube aunque se siga calentando.',
+      C: 'Mientras recibe calor, no disminuye.',
+      D: 'El agua líquida a presión atmosférica no supera los 100 °C.',
+    },
+    evalua: 'Explicar los cambios de estado de la materia.',
+  },
+  {
+    id: 411, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'En la reacción C + O₂ → CO₂, se queman completamente 12 g de carbono con 32 g de oxígeno. ¿Cuántos gramos de CO₂ se producen?',
+    opciones: [
+      { letra: 'A', texto: '12 g' },
+      { letra: 'B', texto: '20 g' },
+      { letra: 'C', texto: '32 g' },
+      { letra: 'D', texto: '44 g' },
+    ],
+    respuestaCorrecta: 'D',
+    explicacion: 'Por la ley de conservación de la masa, la masa de los productos es igual a la de los reactivos: 12 + 32 = 44 g de CO₂.',
+    explicacionOpciones: {
+      A: 'Es solo la masa del carbono.',
+      B: 'Resulta de restar las masas, lo cual no tiene sentido químico.',
+      C: 'Es solo la masa del oxígeno.',
+    },
+    evalua: 'Aplicar la ley de conservación de la masa.',
+  },
+  {
+    id: 412, prueba: PRUEBA, dificultad: 'Alta',
+    enunciado: 'En una cadena alimenticia: pasto → saltamontes → rana → serpiente. Si las ranas desaparecen, ¿qué es lo MÁS probable que ocurra a corto plazo?',
+    opciones: [
+      { letra: 'A', texto: 'Aumentan los saltamontes y disminuyen las serpientes.' },
+      { letra: 'B', texto: 'Disminuyen los saltamontes y aumentan las serpientes.' },
+      { letra: 'C', texto: 'Aumenta el pasto y aumentan las serpientes.' },
+      { letra: 'D', texto: 'No cambia ninguna población.' },
+    ],
+    respuestaCorrecta: 'A',
+    explicacion: 'Sin ranas, los saltamontes pierden a su depredador y aumentan; las serpientes pierden su alimento y disminuyen. Además, más saltamontes consumirían más pasto.',
+    explicacionOpciones: {
+      B: 'Es al revés: los saltamontes ya no son depredados.',
+      C: 'El pasto tendería a disminuir porque hay más saltamontes, y las serpientes pierden alimento.',
+      D: 'En un ecosistema, la desaparición de una especie afecta a las demás.',
+    },
+    evalua: 'Analizar las relaciones entre poblaciones en un ecosistema.',
+  },
+  {
+    id: 413, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'En una pirámide de energía, aproximadamente el 10 % de la energía pasa de un nivel trófico al siguiente. Si los productores tienen 10.000 kJ, ¿cuánta energía llega a los consumidores secundarios?',
+    opciones: [
+      { letra: 'A', texto: '10 kJ' },
+      { letra: 'B', texto: '100 kJ' },
+      { letra: 'C', texto: '1.000 kJ' },
+      { letra: 'D', texto: '5.000 kJ' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Productores: 10.000 kJ → consumidores primarios: 1.000 kJ → consumidores secundarios: 100 kJ.',
+    explicacionOpciones: {
+      A: 'Corresponde a los consumidores terciarios.',
+      C: 'Corresponde a los consumidores primarios.',
+      D: 'Supone que se transfiere el 50 % de la energía.',
+    },
+    evalua: 'Comprender el flujo de energía en los ecosistemas.',
+  },
+  {
+    id: 414, prueba: PRUEBA, dificultad: 'Baja',
+    enunciado: '¿Qué organelo celular se encarga principalmente de producir energía (ATP) mediante la respiración celular?',
+    opciones: [
+      { letra: 'A', texto: 'El núcleo.' },
+      { letra: 'B', texto: 'La mitocondria.' },
+      { letra: 'C', texto: 'El ribosoma.' },
+      { letra: 'D', texto: 'La pared celular.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'La mitocondria realiza la respiración celular, en la que se obtiene ATP a partir de la glucosa y el oxígeno.',
+    explicacionOpciones: {
+      A: 'El núcleo contiene el material genético.',
+      C: 'Los ribosomas fabrican proteínas.',
+      D: 'La pared celular da soporte y protección (en plantas, hongos y bacterias).',
+    },
+    evalua: 'Identificar las funciones de los organelos celulares.',
+  },
+  {
+    id: 415, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: '¿Cómo protegen las vacunas al organismo contra una enfermedad?',
+    opciones: [
+      { letra: 'A', texto: 'Matan directamente a todos los microorganismos del cuerpo.' },
+      { letra: 'B', texto: 'Estimulan al sistema inmune para que produzca anticuerpos y células de memoria sin causar la enfermedad.' },
+      { letra: 'C', texto: 'Reemplazan a los glóbulos rojos.' },
+      { letra: 'D', texto: 'Funcionan igual que un antibiótico.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'La vacuna presenta al cuerpo un antígeno (atenuado, inactivado o una parte del microorganismo). El sistema inmune aprende a reconocerlo y guarda "memoria" para responder rápido si aparece el patógeno real.',
+    explicacionOpciones: {
+      A: 'Las vacunas no destruyen microorganismos directamente.',
+      C: 'Los glóbulos rojos transportan oxígeno; no tienen relación con las vacunas.',
+      D: 'Los antibióticos eliminan bacterias; las vacunas preparan al sistema inmune.',
+    },
+    evalua: 'Explicar el funcionamiento del sistema inmune y las vacunas.',
+  },
+  {
+    id: 416, prueba: PRUEBA, dificultad: 'Alta',
+    contexto: `Cantidad máxima de oxígeno disuelto en agua dulce según la temperatura:
+
+• 10 °C → 11,3 mg/L
+• 20 °C → 9,1 mg/L
+• 30 °C → 7,6 mg/L`,
+    fuente: 'Valores aproximados de referencia.',
+    enunciado: 'A partir de los datos, ¿qué conclusión es válida?',
+    opciones: [
+      { letra: 'A', texto: 'A mayor temperatura, el agua puede contener más oxígeno disuelto.' },
+      { letra: 'B', texto: 'A mayor temperatura, el agua puede contener menos oxígeno disuelto, lo que puede afectar a los peces.' },
+      { letra: 'C', texto: 'La temperatura no influye en la cantidad de oxígeno del agua.' },
+      { letra: 'D', texto: 'A 40 °C el agua tendría exactamente 0 mg/L de oxígeno.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Los datos muestran que el oxígeno disuelto disminuye al aumentar la temperatura. Por eso, el calentamiento del agua puede afectar a los organismos acuáticos que necesitan oxígeno.',
+    explicacionOpciones: {
+      A: 'Los datos muestran lo contrario.',
+      C: 'Los datos muestran una relación clara entre ambas variables.',
+      D: 'Los datos no permiten afirmar eso; la tendencia no llega a 0 a 40 °C.',
+    },
+    evalua: 'Interpretar datos y obtener conclusiones (indagación).',
+  },
+  {
+    id: 417, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'En una película, un astronauta en el espacio exterior escucha una explosión lejana. ¿Por qué esa escena no es científicamente correcta?',
+    opciones: [
+      { letra: 'A', texto: 'Porque en el espacio hace mucho frío.' },
+      { letra: 'B', texto: 'Porque el sonido necesita un medio material (como el aire) para propagarse y en el espacio prácticamente no lo hay.' },
+      { letra: 'C', texto: 'Porque la luz viaja más lento en el espacio.' },
+      { letra: 'D', texto: 'Porque los cascos de los astronautas son insonorizados.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'El sonido es una onda mecánica: necesita partículas que vibren. En el vacío del espacio no hay suficiente materia para transmitirlo.',
+    explicacionOpciones: {
+      A: 'La temperatura no impide que se propague el sonido.',
+      C: 'La luz viaja a su máxima velocidad en el vacío.',
+      D: 'Aunque no tuviera casco, no escucharía la explosión.',
+    },
+    evalua: 'Explicar la propagación de las ondas mecánicas.',
+  },
+  {
+    id: 418, prueba: PRUEBA, dificultad: 'Alta',
+    enunciado: 'Una ciudad quiere reemplazar las bolsas plásticas por bolsas de papel para reducir el impacto ambiental. ¿Qué información es MÁS importante para evaluar si la medida realmente es mejor para el ambiente?',
+    opciones: [
+      { letra: 'A', texto: 'El color de las bolsas de papel.' },
+      { letra: 'B', texto: 'El impacto de cada bolsa en todo su ciclo de vida: producción, transporte, uso, reutilización y degradación.' },
+      { letra: 'C', texto: 'La opinión de los vendedores de bolsas plásticas.' },
+      { letra: 'D', texto: 'El precio de las bolsas en otros países.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Una bolsa de papel se degrada más rápido, pero su producción puede consumir más agua y energía. Solo comparando todo el ciclo de vida se puede saber cuál opción tiene menor impacto.',
+    explicacionOpciones: {
+      A: 'El color no determina el impacto ambiental.',
+      C: 'La opinión de un grupo interesado no es evidencia científica.',
+      D: 'El precio en otros países no informa sobre el impacto ambiental.',
+    },
+    evalua: 'Evaluar decisiones relacionadas con ciencia, tecnología y sociedad.',
+  },
+]
+
+export default cienciasNaturales

@@ -1,0 +1,393 @@
+// Matemáticas (ampliación) — preguntas originales elaboradas para este simulacro.
+
+const PRUEBA = 'Matemáticas'
+const DATOS = 'Datos ficticios elaborados para este simulacro.'
+
+const GRAFICA_VENTAS = {
+  tipo: 'barras',
+  titulo: 'Unidades vendidas por una tienda',
+  etiquetas: ['Enero', 'Febrero', 'Marzo', 'Abril'],
+  series: [{ nombre: 'Unidades', valores: [120, 150, 90, 180] }],
+  ejeY: 'Unidades',
+}
+
+const TABLA_ESTUDIO = {
+  titulo: 'Horas diarias de estudio de 40 estudiantes',
+  encabezados: ['Horas de estudio', 'Número de estudiantes'],
+  filas: [
+    ['Menos de 1 hora', 8],
+    ['Entre 1 y 2 horas', 12],
+    ['Entre 2 y 3 horas', 15],
+    ['Más de 3 horas', 5],
+  ],
+}
+
+const matematicas2 = [
+  {
+    id: 219, prueba: PRUEBA, dificultad: 'Media', grafica: GRAFICA_VENTAS, fuente: DATOS,
+    enunciado: '¿En qué porcentaje aumentaron las ventas de marzo a abril?',
+    opciones: [
+      { letra: 'A', texto: '50 %' },
+      { letra: 'B', texto: '90 %' },
+      { letra: 'C', texto: '100 %' },
+      { letra: 'D', texto: '200 %' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: 'El aumento fue de 180 − 90 = 90 unidades. Respecto a marzo: 90 ÷ 90 = 1 = 100 %. Las ventas se duplicaron.',
+    explicacionOpciones: {
+      A: 'Resulta de dividir el aumento entre abril (90 ÷ 180).',
+      B: 'Confunde el aumento en unidades (90) con el porcentaje.',
+      D: 'Corresponde a que abril fuera el triple de marzo.',
+    },
+    evalua: 'Calcular variaciones porcentuales a partir de una gráfica.',
+  },
+  {
+    id: 220, prueba: PRUEBA, dificultad: 'Alta', grafica: GRAFICA_VENTAS, fuente: DATOS,
+    enunciado: '¿En cuántos meses las ventas superaron el promedio mensual de los cuatro meses?',
+    opciones: [
+      { letra: 'A', texto: '1' },
+      { letra: 'B', texto: '2' },
+      { letra: 'C', texto: '3' },
+      { letra: 'D', texto: '4' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Promedio = (120 + 150 + 90 + 180) ÷ 4 = 540 ÷ 4 = 135. Superan 135: febrero (150) y abril (180). Son 2 meses.',
+    explicacionOpciones: {
+      A: 'Solo cuenta el mes con más ventas.',
+      C: 'Enero (120) está por debajo del promedio.',
+      D: 'Es imposible que todos los datos superen su propio promedio.',
+    },
+    evalua: 'Calcular e interpretar el promedio con datos de una gráfica.',
+  },
+  {
+    id: 221, prueba: PRUEBA, dificultad: 'Media', fuente: DATOS,
+    tabla: {
+      titulo: 'Planes de datos móviles',
+      encabezados: ['Plan', 'Precio mensual', 'Datos'],
+      filas: [['A', '$30.000', '10 GB'], ['B', '$45.000', '20 GB'], ['C', '$60.000', '25 GB']],
+    },
+    enunciado: '¿Qué plan tiene el menor costo por cada GB?',
+    opciones: [
+      { letra: 'A', texto: 'El plan A.' },
+      { letra: 'B', texto: 'El plan B.' },
+      { letra: 'C', texto: 'El plan C.' },
+      { letra: 'D', texto: 'Los tres tienen el mismo costo por GB.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Costo por GB: A = 30.000 ÷ 10 = $3.000; B = 45.000 ÷ 20 = $2.250; C = 60.000 ÷ 25 = $2.400. El menor es B.',
+    explicacionOpciones: {
+      A: 'Es el más barato en total, pero el más caro por GB ($3.000).',
+      C: 'Tiene más datos, pero cada GB cuesta $2.400, más que en B.',
+      D: 'Los costos por GB son distintos.',
+    },
+    evalua: 'Comparar razones para tomar decisiones.',
+  },
+  {
+    id: 222, prueba: PRUEBA, dificultad: 'Media', fuente: DATOS,
+    grafica: {
+      tipo: 'lineas',
+      titulo: 'Temperatura durante un día',
+      etiquetas: ['6 h', '9 h', '12 h', '15 h', '18 h'],
+      series: [{ nombre: 'Temperatura', valores: [14, 18, 24, 26, 20] }],
+      unidad: '°C',
+      ejeY: '°C',
+    },
+    enunciado: '¿En qué intervalo de tiempo aumentó más la temperatura?',
+    opciones: [
+      { letra: 'A', texto: 'Entre las 6 h y las 9 h.' },
+      { letra: 'B', texto: 'Entre las 9 h y las 12 h.' },
+      { letra: 'C', texto: 'Entre las 12 h y las 15 h.' },
+      { letra: 'D', texto: 'Entre las 15 h y las 18 h.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Cambios: 6→9 h: +4 °C; 9→12 h: +6 °C; 12→15 h: +2 °C; 15→18 h: −6 °C. El mayor aumento fue entre las 9 h y las 12 h.',
+    explicacionOpciones: {
+      A: 'Aumentó 4 °C, menos que entre las 9 h y las 12 h.',
+      C: 'Aumentó solo 2 °C, aunque allí se alcanza la temperatura más alta.',
+      D: 'En ese intervalo la temperatura bajó.',
+    },
+    evalua: 'Interpretar variaciones en una gráfica de líneas.',
+  },
+  {
+    id: 223, prueba: PRUEBA, dificultad: 'Alta',
+    enunciado: 'La altura (en metros) de una pelota lanzada hacia arriba está dada por h(t) = 20t − 5t², donde t es el tiempo en segundos. ¿Cuándo alcanza su altura máxima y cuál es esa altura?',
+    opciones: [
+      { letra: 'A', texto: 'A los 2 s, a 20 m.' },
+      { letra: 'B', texto: 'A los 4 s, a 0 m.' },
+      { letra: 'C', texto: 'A los 2 s, a 40 m.' },
+      { letra: 'D', texto: 'A los 1 s, a 15 m.' },
+    ],
+    respuestaCorrecta: 'A',
+    explicacion: 'El vértice de la parábola está en t = −b ÷ (2a) = −20 ÷ (2 × −5) = 2 s. Altura: h(2) = 20 × 2 − 5 × 4 = 40 − 20 = 20 m.',
+    explicacionOpciones: {
+      B: 'A los 4 s la pelota vuelve al suelo (h = 0); no es el punto más alto.',
+      C: 'Olvida restar 5t² (5 × 4 = 20).',
+      D: 'h(1) = 15 m, pero la pelota sigue subiendo después de 1 s.',
+    },
+    evalua: 'Interpretar funciones cuadráticas en contextos reales.',
+  },
+  {
+    id: 224, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'Una persona pide un préstamo de $2.000.000 con un interés simple del 1 % mensual durante 12 meses. ¿Cuánto debe pagar en total al final?',
+    opciones: [
+      { letra: 'A', texto: '$2.020.000' },
+      { letra: 'B', texto: '$2.120.000' },
+      { letra: 'C', texto: '$2.240.000' },
+      { letra: 'D', texto: '$2.400.000' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: 'Interés simple = 2.000.000 × 0,01 × 12 = $240.000. Total = 2.000.000 + 240.000 = $2.240.000.',
+    explicacionOpciones: {
+      A: 'Solo cuenta el interés de un mes.',
+      B: 'Usa 6 meses en lugar de 12.',
+      D: 'Usa un interés del 20 % o de 2 % mensual.',
+    },
+    evalua: 'Resolver problemas de interés simple.',
+  },
+  {
+    id: 225, prueba: PRUEBA, dificultad: 'Alta',
+    enunciado: 'Se invierten $1.000.000 a una tasa del 10 % anual con interés compuesto. ¿Cuánto dinero habrá después de 2 años?',
+    opciones: [
+      { letra: 'A', texto: '$1.100.000' },
+      { letra: 'B', texto: '$1.200.000' },
+      { letra: 'C', texto: '$1.210.000' },
+      { letra: 'D', texto: '$1.020.000' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: 'Año 1: 1.000.000 × 1,10 = 1.100.000. Año 2: 1.100.000 × 1,10 = 1.210.000. En el interés compuesto, el interés del segundo año se calcula sobre el dinero acumulado.',
+    explicacionOpciones: {
+      A: 'Es el valor después de 1 año.',
+      B: 'Sería el resultado con interés simple (100.000 por año).',
+      D: 'Usa una tasa del 1 % anual.',
+    },
+    evalua: 'Diferenciar interés simple e interés compuesto.',
+  },
+  {
+    id: 226, prueba: PRUEBA, dificultad: 'Baja',
+    enunciado: 'Las notas de un estudiante fueron 3, 9, 4, 7 y 5. ¿Cuál es la mediana?',
+    opciones: [
+      { letra: 'A', texto: '4' },
+      { letra: 'B', texto: '5' },
+      { letra: 'C', texto: '5,6' },
+      { letra: 'D', texto: '7' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'Ordenadas: 3, 4, 5, 7, 9. La mediana es el dato del centro: 5.',
+    explicacionOpciones: {
+      A: 'Es el segundo dato ordenado, no el central.',
+      C: 'Es el promedio (28 ÷ 5), no la mediana.',
+      D: 'Es el dato central sin ordenar la lista.',
+    },
+    evalua: 'Calcular medidas de tendencia central.',
+  },
+  {
+    id: 227, prueba: PRUEBA, dificultad: 'Baja',
+    enunciado: 'Un cuadrado tiene un área de 49 cm². ¿Cuál es su perímetro?',
+    opciones: [
+      { letra: 'A', texto: '14 cm' },
+      { letra: 'B', texto: '28 cm' },
+      { letra: 'C', texto: '49 cm' },
+      { letra: 'D', texto: '196 cm' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: 'El lado mide √49 = 7 cm. El perímetro es 4 × 7 = 28 cm.',
+    explicacionOpciones: {
+      A: 'Suma solo dos lados (7 + 7).',
+      C: 'Confunde el área con el perímetro.',
+      D: 'Multiplica el área por 4.',
+    },
+    evalua: 'Relacionar área y perímetro de figuras planas.',
+  },
+  {
+    id: 228, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'Un tarro cilíndrico tiene un radio de 5 cm y una altura de 10 cm. Usando π ≈ 3,14, ¿cuál es su volumen?',
+    opciones: [
+      { letra: 'A', texto: '157 cm³' },
+      { letra: 'B', texto: '314 cm³' },
+      { letra: 'C', texto: '785 cm³' },
+      { letra: 'D', texto: '1.570 cm³' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: 'V = π × r² × h = 3,14 × 25 × 10 = 785 cm³.',
+    explicacionOpciones: {
+      A: 'Usa el radio sin elevarlo al cuadrado (3,14 × 5 × 10).',
+      B: 'Es el área lateral (2 × π × r × h), no el volumen.',
+      D: 'Duplica el resultado (2 × π × r² × h).',
+    },
+    evalua: 'Calcular volúmenes de cuerpos geométricos.',
+  },
+  {
+    id: 229, prueba: PRUEBA, dificultad: 'Alta',
+    enunciado: 'En una caja hay 3 fichas rojas y 2 azules. Se sacan dos fichas, una tras otra, SIN devolver la primera. ¿Cuál es la probabilidad de que ambas sean rojas?',
+    opciones: [
+      { letra: 'A', texto: '3/10' },
+      { letra: 'B', texto: '9/25' },
+      { letra: 'C', texto: '3/5' },
+      { letra: 'D', texto: '1/2' },
+    ],
+    respuestaCorrecta: 'A',
+    explicacion: 'Primera roja: 3/5. Quedan 4 fichas y 2 rojas: 2/4. Probabilidad: 3/5 × 2/4 = 6/20 = 3/10.',
+    explicacionOpciones: {
+      B: 'Sería la probabilidad si se devolviera la primera ficha (3/5 × 3/5).',
+      C: 'Es solo la probabilidad de que la primera sea roja.',
+      D: 'Es solo la probabilidad de la segunda extracción (2/4).',
+    },
+    evalua: 'Calcular probabilidades de eventos dependientes.',
+  },
+  {
+    id: 230, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: '6 trabajadores tardan 10 días en pintar un colegio. Si todos trabajan al mismo ritmo, ¿cuántos días tardarían 15 trabajadores?',
+    opciones: [
+      { letra: 'A', texto: '4 días' },
+      { letra: 'B', texto: '6 días' },
+      { letra: 'C', texto: '9 días' },
+      { letra: 'D', texto: '25 días' },
+    ],
+    respuestaCorrecta: 'A',
+    explicacion: 'Es una proporción inversa: más trabajadores, menos días. El trabajo total es 6 × 10 = 60 días-trabajador; con 15: 60 ÷ 15 = 4 días.',
+    explicacionOpciones: {
+      B: 'No corresponde a ninguna relación válida.',
+      C: 'Resta los trabajadores adicionales a los días (10 − 1).',
+      D: 'Aplica una proporción directa (más trabajadores, más días).',
+    },
+    evalua: 'Resolver problemas de proporcionalidad inversa.',
+  },
+  {
+    id: 231, prueba: PRUEBA, dificultad: 'Media', tabla: TABLA_ESTUDIO, fuente: DATOS,
+    enunciado: '¿Qué porcentaje de los estudiantes estudia 2 horas o más al día?',
+    opciones: [
+      { letra: 'A', texto: '12,5 %' },
+      { letra: 'B', texto: '20 %' },
+      { letra: 'C', texto: '37,5 %' },
+      { letra: 'D', texto: '50 %' },
+    ],
+    respuestaCorrecta: 'D',
+    explicacion: 'Estudian 2 horas o más: 15 + 5 = 20 estudiantes. 20 ÷ 40 = 0,5 = 50 %.',
+    explicacionOpciones: {
+      A: 'Solo cuenta a los que estudian más de 3 horas (5 ÷ 40).',
+      B: 'Confunde el número de estudiantes (20) con el porcentaje.',
+      C: 'Solo cuenta a los que estudian entre 2 y 3 horas (15 ÷ 40).',
+    },
+    evalua: 'Calcular porcentajes a partir de tablas de frecuencia.',
+  },
+  {
+    id: 232, prueba: PRUEBA, dificultad: 'Alta', tabla: TABLA_ESTUDIO, fuente: DATOS,
+    enunciado: 'Un estudiante afirma: "La mayoría de los estudiantes estudia entre 2 y 3 horas". ¿Es correcta su afirmación?',
+    opciones: [
+      { letra: 'A', texto: 'Sí, porque es el grupo con más estudiantes.' },
+      { letra: 'B', texto: 'No, porque ese grupo tiene 15 de 40 estudiantes (37,5 %), que es menos de la mitad.' },
+      { letra: 'C', texto: 'Sí, porque 15 es más que 12.' },
+      { letra: 'D', texto: 'No, porque la mayoría estudia menos de 1 hora.' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: '"La mayoría" significa más de la mitad. El grupo de 2 a 3 horas es el más frecuente (la moda), pero 15 de 40 no llega a la mitad.',
+    explicacionOpciones: {
+      A: 'Ser el grupo más grande no significa ser la mayoría.',
+      C: 'Superar a otro grupo no lo convierte en más de la mitad.',
+      D: 'Solo 8 estudiantes estudian menos de 1 hora.',
+    },
+    evalua: 'Argumentar la validez de afirmaciones basadas en datos.',
+  },
+  {
+    id: 233, prueba: PRUEBA, dificultad: 'Baja',
+    enunciado: 'En un curso de 60 estudiantes, 3/4 aprobaron el examen. ¿Cuántos estudiantes aprobaron?',
+    opciones: [
+      { letra: 'A', texto: '15' },
+      { letra: 'B', texto: '20' },
+      { letra: 'C', texto: '45' },
+      { letra: 'D', texto: '48' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: '3/4 de 60 = (60 ÷ 4) × 3 = 15 × 3 = 45.',
+    explicacionOpciones: {
+      A: 'Es 1/4 de 60, es decir, los que no aprobaron.',
+      B: 'Es 1/3 de 60.',
+      D: 'Es el 80 % de 60.',
+    },
+    evalua: 'Calcular fracciones de una cantidad.',
+  },
+  {
+    id: 234, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: 'En un mapa con escala 1:50.000, la distancia entre dos pueblos es de 4 cm. ¿Cuál es la distancia real?',
+    opciones: [
+      { letra: 'A', texto: '200 m' },
+      { letra: 'B', texto: '2 km' },
+      { letra: 'C', texto: '20 km' },
+      { letra: 'D', texto: '200 km' },
+    ],
+    respuestaCorrecta: 'B',
+    explicacion: '4 cm × 50.000 = 200.000 cm. Como 1 km = 100.000 cm, la distancia es 2 km.',
+    explicacionOpciones: {
+      A: 'Error al convertir: 200.000 cm no son 200 m (son 2.000 m).',
+      C: 'Multiplica por 10 de más al convertir.',
+      D: 'Multiplica por 100 de más al convertir.',
+    },
+    evalua: 'Usar escalas y convertir unidades de longitud.',
+  },
+  {
+    id: 235, prueba: PRUEBA, dificultad: 'Alta',
+    enunciado: 'El costo de producir camisetas es lineal: producir 10 cuesta $25.000 y producir 30 cuesta $55.000. ¿Cuál es el costo fijo (el costo cuando se producen 0 camisetas)?',
+    opciones: [
+      { letra: 'A', texto: '$1.500' },
+      { letra: 'B', texto: '$5.000' },
+      { letra: 'C', texto: '$10.000' },
+      { letra: 'D', texto: '$25.000' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: 'Costo por camiseta: (55.000 − 25.000) ÷ (30 − 10) = 30.000 ÷ 20 = $1.500. Costo fijo: 25.000 − 10 × 1.500 = $10.000.',
+    explicacionOpciones: {
+      A: 'Es el costo por cada camiseta (la pendiente), no el costo fijo.',
+      B: 'No corresponde al modelo lineal de los datos.',
+      D: 'Es el costo de producir 10 camisetas.',
+    },
+    evalua: 'Determinar la ecuación de una función lineal a partir de dos puntos.',
+  },
+  {
+    id: 236, prueba: PRUEBA, dificultad: 'Media',
+    enunciado: '¿Cuánto suman los ángulos internos de un hexágono (polígono de 6 lados)?',
+    opciones: [
+      { letra: 'A', texto: '360°' },
+      { letra: 'B', texto: '540°' },
+      { letra: 'C', texto: '720°' },
+      { letra: 'D', texto: '1.080°' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: 'La suma de los ángulos internos de un polígono de n lados es (n − 2) × 180°. Para n = 6: 4 × 180° = 720°.',
+    explicacionOpciones: {
+      A: 'Es la suma para un cuadrilátero.',
+      B: 'Es la suma para un pentágono.',
+      D: 'Es la suma para un octágono.',
+    },
+    evalua: 'Aplicar propiedades de los polígonos.',
+  },
+  {
+    id: 237, prueba: PRUEBA, dificultad: 'Alta', fuente: DATOS,
+    grafica: {
+      tipo: 'barras',
+      titulo: 'Estudiantes por grado y sexo',
+      etiquetas: ['9.°', '10.°', '11.°'],
+      series: [
+        { nombre: 'Hombres', valores: [30, 25, 20] },
+        { nombre: 'Mujeres', valores: [28, 30, 32] },
+      ],
+      ejeY: 'Estudiantes',
+    },
+    enunciado: '¿En qué grado es mayor la diferencia entre el número de mujeres y de hombres?',
+    opciones: [
+      { letra: 'A', texto: 'En 9.°' },
+      { letra: 'B', texto: 'En 10.°' },
+      { letra: 'C', texto: 'En 11.°' },
+      { letra: 'D', texto: 'La diferencia es igual en todos los grados.' },
+    ],
+    respuestaCorrecta: 'C',
+    explicacion: 'Diferencias: 9.° → 2 (más hombres); 10.° → 5; 11.° → 32 − 20 = 12. La mayor está en 11.°.',
+    explicacionOpciones: {
+      A: 'La diferencia en 9.° es de solo 2 estudiantes.',
+      B: 'La diferencia en 10.° es de 5 estudiantes.',
+      D: 'Las diferencias son 2, 5 y 12.',
+    },
+    evalua: 'Comparar series de datos en gráficas de barras.',
+  },
+]
+
+export default matematicas2

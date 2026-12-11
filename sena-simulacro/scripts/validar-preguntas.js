@@ -27,6 +27,23 @@ for (const q of questions) {
   if ((q.opciones ?? []).some(o => !o.texto?.trim())) errores.push(`${ref}: hay una opción sin texto`)
   if (!letras.includes(q.respuestaCorrecta)) errores.push(`${ref}: la respuesta correcta "${q.respuestaCorrecta}" no está entre las opciones`)
 
+  // Tablas y gráficas
+  if (q.tabla) {
+    const { encabezados, filas } = q.tabla
+    if (!Array.isArray(encabezados) || !encabezados.length) errores.push(`${ref}: la tabla no tiene encabezados`)
+    else if (!Array.isArray(filas) || !filas.length) errores.push(`${ref}: la tabla no tiene filas`)
+    else if (filas.some(f => f.length !== encabezados.length)) errores.push(`${ref}: alguna fila de la tabla no tiene ${encabezados.length} celdas`)
+  }
+  if (q.grafica) {
+    const { tipo, etiquetas, series } = q.grafica
+    if (!['barras', 'lineas'].includes(tipo)) errores.push(`${ref}: tipo de gráfica inválido "${tipo}"`)
+    if (!Array.isArray(etiquetas) || !etiquetas.length) errores.push(`${ref}: la gráfica no tiene etiquetas`)
+    else if (!Array.isArray(series) || !series.length) errores.push(`${ref}: la gráfica no tiene series`)
+    else if (series.some(s => s.valores?.length !== etiquetas.length || s.valores.some(v => typeof v !== 'number'))) {
+      errores.push(`${ref}: cada serie de la gráfica debe tener ${etiquetas.length} valores numéricos`)
+    }
+  }
+
   for (const letra of Object.keys(q.explicacionOpciones ?? {})) {
     if (!letras.includes(letra)) errores.push(`${ref}: explicacionOpciones tiene la letra "${letra}", que no es una opción`)
     if (letra === q.respuestaCorrecta) errores.push(`${ref}: explicacionOpciones explica la respuesta correcta "${letra}" como incorrecta`)

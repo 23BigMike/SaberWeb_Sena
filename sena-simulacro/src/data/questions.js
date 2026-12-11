@@ -365,6 +365,11 @@ import matematicas from './banco/matematicas.js';
 import sociales from './banco/sociales.js';
 import cienciasNaturales from './banco/cienciasNaturales.js';
 import ingles from './banco/ingles.js';
+import lecturaCritica2 from './banco/lecturaCritica2.js';
+import matematicas2 from './banco/matematicas2.js';
+import sociales2 from './banco/sociales2.js';
+import cienciasNaturales2 from './banco/cienciasNaturales2.js';
+import ingles2 from './banco/ingles2.js';
 
 const questions = [
   ...preguntasIniciales,
@@ -373,6 +378,11 @@ const questions = [
   ...sociales,
   ...cienciasNaturales,
   ...ingles,
+  ...lecturaCritica2,
+  ...matematicas2,
+  ...sociales2,
+  ...cienciasNaturales2,
+  ...ingles2,
 ];
 
 export default questions;

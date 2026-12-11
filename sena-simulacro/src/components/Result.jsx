@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getPrueba } from '../data/pruebas.js'
+import { aciertosPorPrueba, puntajeGlobal } from '../utils/puntaje.js'
+import Recursos from './Recursos.jsx'
 import '../styles/Result.css'
 
 function getMedalla(pct) {
@@ -16,6 +18,7 @@ function RevisionPregunta({ pregunta, seleccionada }) {
       {pregunta.contexto && (
         <div className="revision-contexto">{pregunta.contexto}</div>
       )}
+      <Recursos pregunta={pregunta} />
       <div className="revision-enunciado">{pregunta.enunciado}</div>
       <ul className="revision-opciones">
         {pregunta.opciones.map(op => {
@@ -68,13 +71,9 @@ export default function Result({ estadisticas, onReintentar, onRepasar, onInicio
 
   const medalla = getMedalla(porcentaje)
 
-  // Stats por prueba
-  const porPrueba = respuestas.reduce((acc, r) => {
-    if (!acc[r.prueba]) acc[r.prueba] = { correctas: 0, total: 0 }
-    acc[r.prueba].total++
-    if (r.correcta) acc[r.prueba].correctas++
-    return acc
-  }, {})
+  // Stats por prueba y puntaje estimado (0 a 500, solo si están las 5 pruebas)
+  const porPrueba = aciertosPorPrueba(respuestas)
+  const global = puntajeGlobal(porPrueba)
 
   // SVG circle progress
   const radio = 58
@@ -133,6 +132,30 @@ export default function Result({ estadisticas, onReintentar, onRepasar, onInicio
               <div className="stat-label">📋 Total</div>
             </div>
           </div>
+
+          {/* Puntaje estimado al estilo ICFES */}
+          <div className="puntaje-icfes">
+            {global !== null ? (
+              <>
+                <div className="puntaje-icfes-label">Puntaje global estimado</div>
+                <div className="puntaje-icfes-valor">
+                  <strong>{global}</strong> <span>/ 500</span>
+                </div>
+                <div className="puntaje-icfes-barra" aria-hidden="true">
+                  <div style={{ width: animated ? `${(global / 500) * 100}%` : '0%' }} />
+                </div>
+                <p className="puntaje-icfes-nota">
+                  Estimación con la fórmula del ICFES (Lectura Crítica, Matemáticas, Sociales y Ciencias pesan 3; Inglés pesa 1).
+                  El examen real usa un modelo estadístico, así que tómalo como referencia.
+                </p>
+              </>
+            ) : (
+              <p className="puntaje-icfes-nota">
+                💡 El puntaje global de 0 a 500 se calcula cuando el simulacro incluye las 5 pruebas.
+                Abajo puedes ver tu puntaje de 0 a 100 en cada prueba practicada.
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Dashboard por prueba */}
@@ -165,7 +188,9 @@ export default function Result({ estadisticas, onReintentar, onRepasar, onInicio
                     />
                   </div>
                 </div>
-                <div className="prueba-stat-pct" style={{ color: cfg.color }}>{pct}%</div>
+                <div className="prueba-stat-pct" style={{ color: cfg.color }} title="Puntaje estimado de 0 a 100">
+                  {pct}<span className="prueba-stat-escala">/100</span>
+                </div>
               </div>
             )
           })}

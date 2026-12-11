@@ -40,7 +40,7 @@
 
 .progress-track {
   height: 8px;
-  background: #e2e8f0;
+  background: var(--borde);
   border-radius: 999px;
   overflow: hidden;
 }

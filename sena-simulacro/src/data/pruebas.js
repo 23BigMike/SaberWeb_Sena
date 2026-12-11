@@ -18,3 +18,22 @@ export function getPrueba(nombre) {
 // Configuración general del simulacro
 export const TIEMPO_POR_PREGUNTA = 60
 export const PREGUNTAS_POR_SIMULACRO = 10
+
+// Opciones de práctica que puede elegir el estudiante
+export const CANTIDADES = [10, 20, 30]
+export const DIFICULTADES = ['Todas', 'Baja', 'Media', 'Alta']
+
+// Simulacro estándar: todas las pruebas, todas las dificultades, 10 preguntas con tiempo
+export const CONFIG_ESTANDAR = {
+  pruebas: Object.keys(PRUEBAS),
+  dificultad: 'Todas',
+  cantidad: PREGUNTAS_POR_SIMULACRO,
+  conTiempo: true,
+}
+
+export function esConfigEstandar(c) {
+  return c.dificultad === 'Todas' &&
+    c.cantidad === CONFIG_ESTANDAR.cantidad &&
+    c.conTiempo &&
+    c.pruebas.length === CONFIG_ESTANDAR.pruebas.length
+}

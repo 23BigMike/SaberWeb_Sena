@@ -13,8 +13,8 @@
 
 /* Contexto */
 .context-section {
-  background: linear-gradient(135deg, #f8fafc 0%, #f0f4f9 100%);
-  border-bottom: 2px solid #e2e8f0;
+  background: var(--bg-light);
+  border-bottom: 2px solid var(--borde);
   padding: 1.4rem 1.6rem;
 }
 
@@ -33,7 +33,7 @@
 .context-divider {
   flex: 1;
   height: 1px;
-  background: #e2e8f0;
+  background: var(--borde);
 }
 
 .context-text {
@@ -55,13 +55,13 @@
   font-style: italic;
   margin-top: .75rem;
   padding-top: .75rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--borde);
 }
 
 /* Enunciado */
 .enunciado-section {
   padding: 1.4rem 1.6rem 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: 1px solid var(--borde-suave);
 }
 
 .enunciado-label {
@@ -81,6 +81,8 @@
   font-weight: 600;
   color: var(--text-main);
   line-height: 1.55;
+  font-family: var(--font-body);
+  outline: none;
 }
 
 /* Opciones */
@@ -96,8 +98,8 @@
   gap: .85rem;
   padding: .85rem 1.1rem;
   border-radius: var(--radius-md);
-  border: 2px solid #e2e8f0;
-  background: #fafbfc;
+  border: 2px solid var(--borde);
+  background: var(--bg-light);
   cursor: pointer;
   transition: var(--trans-normal);
   margin-bottom: .65rem;
@@ -130,7 +132,7 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #e2e8f0;
+  background: var(--borde);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -279,4 +281,42 @@
   align-items: center;
   gap: .5rem;
   flex-wrap: wrap;
+}
+
+/* Ayuda de atajos de teclado */
+.atajos-ayuda {
+  margin: -.4rem 1.5rem 1.2rem;
+  font-size: .78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: .05rem .4rem;
+  border: 1px solid var(--borde);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: .75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.kbd-enter {
+  margin-left: .6rem;
+  background: rgba(255,255,255,.15);
+  border-color: rgba(255,255,255,.35);
+  color: #fff;
+  vertical-align: middle;
+}
+
+@media (hover: none) {
+  .atajos-ayuda, .kbd-enter { display: none; }
 }

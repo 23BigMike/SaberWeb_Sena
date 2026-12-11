@@ -16,7 +16,7 @@
 
 .progreso-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
@@ -32,7 +32,7 @@
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 800;
-  color: var(--primary-dark);
+  color: var(--titulo);
 }
 
 .progreso-label {
@@ -50,7 +50,7 @@
 .progreso-subtitulo {
   font-size: .85rem;
   font-weight: 700;
-  color: var(--primary-dark);
+  color: var(--titulo);
   margin-bottom: .75rem;
 }
 
@@ -83,7 +83,7 @@
   max-width: 38px;
   display: flex;
   align-items: flex-end;
-  background: #eef2f7;
+  background: var(--borde-suave);
   border-radius: 6px;
   overflow: hidden;
   margin: .2rem 0;
@@ -123,7 +123,7 @@
 .progreso-prueba-track {
   flex: 1;
   height: 7px;
-  background: #e2e8f0;
+  background: var(--borde);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -149,14 +149,14 @@
   gap: .5rem;
   margin-top: 1.25rem;
   padding-top: 1rem;
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--borde-suave);
   font-size: .8rem;
   color: var(--text-muted);
 }
 
 .btn-borrar {
   background: none;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--borde);
   border-radius: 8px;
   padding: .35rem .75rem;
   font-size: .78rem;
@@ -174,4 +174,10 @@
 @media (max-width: 576px) {
   .progreso-num { font-size: 1.3rem; }
   .progreso-prueba-nombre { width: 130px; }
+}
+
+.progreso-num small {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }

@@ -1,10 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react'
-import QuestionCard from './questionCard.jsx'
+import { useState, useEffect, useCallback } from 'react'
+import QuestionCard from './QuestionCard.jsx'
 import questions from '../data/questions.js'
+import { TIEMPO_POR_PREGUNTA, PREGUNTAS_POR_SIMULACRO } from '../data/pruebas.js'
 import '../styles/Quiz.css'
-
-const TIEMPO_POR_PREGUNTA = 60
-const PREGUNTAS_POR_SIMULACRO = 10
 
 function mezclar(arr) {
   const a = [...arr]
@@ -15,49 +13,37 @@ function mezclar(arr) {
   return a
 }
 
+// Selecciona preguntas equilibradas: el mismo número de cada prueba
+// (2 por prueba con 10 preguntas y 5 pruebas). Si sobran cupos, se llenan al azar.
 function seleccionarPreguntas() {
-  const mezcladas = mezclar(questions)
-  return mezcladas.slice(0, Math.min(PREGUNTAS_POR_SIMULACRO, mezcladas.length))
+  const porPrueba = {}
+  for (const q of mezclar(questions)) {
+    (porPrueba[q.prueba] ??= []).push(q)
+  }
+  const grupos = Object.values(porPrueba)
+  const cupo = Math.floor(PREGUNTAS_POR_SIMULACRO / grupos.length)
+
+  const elegidas = grupos.flatMap(g => g.slice(0, cupo))
+  const restantes = mezclar(grupos.flatMap(g => g.slice(cupo)))
+  elegidas.push(...restantes.slice(0, PREGUNTAS_POR_SIMULACRO - elegidas.length))
+
+  return mezclar(elegidas)
 }
 
 export default function Quiz({ onFinalizar, onSalir }) {
-  const [preguntas] = useState(() => seleccionarPreguntas())
+  const [preguntas] = useState(seleccionarPreguntas)
   const [indice, setIndice]         = useState(0)
-  const [correctas, setCorrectas]   = useState(0)
   const [tiempo, setTiempo]         = useState(TIEMPO_POR_PREGUNTA)
-  const [respuestas, setRespuestas] = useState([]) // {preguntaId, correcta, seleccionada}
-  const [tiempoAgotado, setTiempoAgotado] = useState(false)
+  const [respondida, setRespondida] = useState(false)
+  const [respuestas, setRespuestas] = useState([]) // {preguntaId, correcta, seleccionada, ...}
 
   const preguntaActual = preguntas[indice]
-  const progreso = ((indice) / preguntas.length) * 100
-
-  // Timer
-  useEffect(() => {
-    setTiempo(TIEMPO_POR_PREGUNTA)
-    setTiempoAgotado(false)
-  }, [indice])
-
-  useEffect(() => {
-    if (tiempo <= 0) {
-      setTiempoAgotado(true)
-      return
-    }
-    const id = setTimeout(() => setTiempo(t => t - 1), 1000)
-    return () => clearTimeout(id)
-  }, [tiempo])
-
-  // Cuando el tiempo se agota, auto-pasar como incorrecta
-  useEffect(() => {
-    if (tiempoAgotado) {
-      const timeout = setTimeout(() => {
-        handleSiguiente(false, null)
-      }, 1800)
-      return () => clearTimeout(timeout)
-    }
-  }, [tiempoAgotado])
+  const progreso = (indice / preguntas.length) * 100
+  const correctas = respuestas.filter(r => r.correcta).length
+  const tiempoAgotado = tiempo <= 0 && !respondida
 
   const handleSiguiente = useCallback((esCorrecta, seleccionada) => {
-    const nuevaRespuesta = {
+    const nuevasRespuestas = [...respuestas, {
       preguntaId: preguntaActual.id,
       enunciado: preguntaActual.enunciado,
       prueba: preguntaActual.prueba,
@@ -65,10 +51,7 @@ export default function Quiz({ onFinalizar, onSalir }) {
       correcta: esCorrecta,
       seleccionada,
       respuestaCorrecta: preguntaActual.respuestaCorrecta,
-    }
-    const nuevasRespuestas = [...respuestas, nuevaRespuesta]
-
-    if (esCorrecta) setCorrectas(c => c + 1)
+    }]
 
     if (indice + 1 >= preguntas.length) {
       const totalCorrectas = nuevasRespuestas.filter(r => r.correcta).length
@@ -80,13 +63,30 @@ export default function Quiz({ onFinalizar, onSalir }) {
         preguntas,
         porcentaje: Math.round((totalCorrectas / preguntas.length) * 100),
       })
-    } else {
-      setRespuestas(nuevasRespuestas)
-      setIndice(i => i + 1)
+      return
     }
+
+    setRespuestas(nuevasRespuestas)
+    setIndice(i => i + 1)
+    setTiempo(TIEMPO_POR_PREGUNTA)
+    setRespondida(false)
   }, [indice, preguntas, preguntaActual, respuestas, onFinalizar])
 
-  const timerClass = tiempo <= 10 ? 'danger' : tiempo <= 20 ? 'warning' : ''
+  // Temporizador: se detiene cuando la pregunta ya fue respondida
+  useEffect(() => {
+    if (respondida || tiempo <= 0) return
+    const id = setTimeout(() => setTiempo(t => t - 1), 1000)
+    return () => clearTimeout(id)
+  }, [tiempo, respondida])
+
+  // Si el tiempo se agota sin responder, pasar como incorrecta
+  useEffect(() => {
+    if (!tiempoAgotado) return
+    const id = setTimeout(() => handleSiguiente(false, null), 1800)
+    return () => clearTimeout(id)
+  }, [tiempoAgotado, handleSiguiente])
+
+  const timerClass = respondida ? 'pausado' : tiempo <= 10 ? 'danger' : tiempo <= 20 ? 'warning' : ''
 
   return (
     <div className="quiz-page">
@@ -103,7 +103,7 @@ export default function Quiz({ onFinalizar, onSalir }) {
             </div>
           </div>
 
-          <div className={`quiz-timer ${timerClass}`}>
+          <div className={`quiz-timer ${timerClass}`} aria-label={`Tiempo restante: ${tiempo} segundos`}>
             <span className="timer-icon">⏱</span>
             {String(tiempo).padStart(2, '0')}s
           </div>
@@ -119,34 +119,20 @@ export default function Quiz({ onFinalizar, onSalir }) {
 
         {/* Aviso tiempo agotado */}
         {tiempoAgotado && (
-          <div
-            className="animate-fade"
-            style={{
-              background: 'rgba(239,68,68,.1)',
-              border: '1.5px solid rgba(239,68,68,.3)',
-              borderRadius: 'var(--radius-md)',
-              padding: '.75rem 1.1rem',
-              marginBottom: '1rem',
-              color: '#dc2626',
-              fontWeight: 700,
-              fontSize: '.9rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '.5rem',
-            }}
-          >
+          <div className="aviso-tiempo animate-fade" role="alert">
             ⏰ ¡Tiempo agotado! Pasando a la siguiente pregunta...
           </div>
         )}
 
         {/* Card de pregunta */}
         <QuestionCard
-          key={preguntaActual.id + '-' + indice}
+          key={preguntaActual.id}
           pregunta={preguntaActual}
           numeroPregunta={indice + 1}
           totalPreguntas={preguntas.length}
+          bloqueada={tiempoAgotado}
+          onResponder={() => setRespondida(true)}
           onSiguiente={handleSiguiente}
-          tiempoAgotado={tiempoAgotado}
         />
       </div>
     </div>

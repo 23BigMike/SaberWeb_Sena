@@ -1,13 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { getPrueba } from '../data/pruebas.js'
 import '../styles/Result.css'
-
-const PRUEBA_CONFIG = {
-  'Lectura Crítica':       { icono: '📚', color: '#e74c3c', bg: 'rgba(231,76,60,.12)' },
-  'Matemáticas':           { icono: '🔢', color: '#8e44ad', bg: 'rgba(142,68,173,.12)' },
-  'Sociales y Ciudadanas': { icono: '🌍', color: '#16a085', bg: 'rgba(22,160,133,.12)' },
-  'Ciencias Naturales':    { icono: '🔬', color: '#27ae60', bg: 'rgba(39,174,96,.12)' },
-  'Inglés':                { icono: '🇬🇧', color: '#2980b9', bg: 'rgba(41,128,185,.12)' },
-}
 
 function getMedalla(pct) {
   if (pct >= 90) return { emoji: '🏆', titulo: '¡Excelente!',    bg: 'linear-gradient(135deg,#f59e0b,#d97706)', sub: 'Rendimiento sobresaliente' }
@@ -97,7 +90,7 @@ export default function Result({ estadisticas, onReintentar, onInicio }) {
             <span>📊</span> Desempeño por prueba
           </div>
           {Object.entries(porPrueba).map(([prueba, stats]) => {
-            const cfg = PRUEBA_CONFIG[prueba] || { icono: '📌', color: '#64748b', bg: '#f1f5f9' }
+            const cfg = getPrueba(prueba)
             const pct = Math.round((stats.correctas / stats.total) * 100)
             return (
               <div className="prueba-stat-row" key={prueba}>
@@ -133,7 +126,7 @@ export default function Result({ estadisticas, onReintentar, onInicio }) {
             <span>📋</span> Detalle de respuestas
           </div>
           {respuestas.map((r, i) => {
-            const cfg = PRUEBA_CONFIG[r.prueba] || { icono: '📌', color: '#64748b', bg: '#f1f5f9' }
+            const cfg = getPrueba(r.prueba)
             return (
               <div className="detail-item" key={i}>
                 <div

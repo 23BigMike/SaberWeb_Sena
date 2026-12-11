@@ -1,17 +1,10 @@
-import React from 'react'
+import { RESUMEN_PRUEBAS as pruebas, TOTAL_PREGUNTAS, TOTAL_PRUEBAS, PREGUNTAS_EN_SIMULACRO } from '../data/resumen.js'
+import { TIEMPO_POR_PREGUNTA } from '../data/pruebas.js'
 import '../styles/Home.css'
 
-const pruebas = [
-  { nombre: 'Lectura Crítica',    icono: '📚', color: '#e74c3c', preguntas: 3 },
-  { nombre: 'Matemáticas',        icono: '🔢', color: '#8e44ad', preguntas: 3 },
-  { nombre: 'Sociales y Ciudadanas', icono: '🌍', color: '#16a085', preguntas: 3 },
-  { nombre: 'Ciencias Naturales', icono: '🔬', color: '#27ae60', preguntas: 3 },
-  { nombre: 'Inglés',             icono: '🇬🇧', color: '#2980b9', preguntas: 4 },
-]
-
 const features = [
-  { icono: '🎲', bg: 'rgba(245,166,35,.12)', color: '#d4891a',   titulo: 'Preguntas Aleatorias',   desc: 'Cada simulacro selecciona 10 preguntas al azar del banco de preguntas.' },
-  { icono: '⏱️', bg: 'rgba(239,68,68,.1)',  color: '#dc2626',   titulo: 'Temporizador',            desc: '60 segundos por pregunta para simular las condiciones reales del ICFES.' },
+  { icono: '🎲', bg: 'rgba(245,166,35,.12)', color: '#d4891a',   titulo: 'Preguntas Aleatorias',   desc: `Cada simulacro selecciona ${PREGUNTAS_EN_SIMULACRO} preguntas al azar de un banco de ${TOTAL_PREGUNTAS}, con el mismo número de cada prueba.` },
+  { icono: '⏱️', bg: 'rgba(239,68,68,.1)',  color: '#dc2626',   titulo: 'Temporizador',            desc: `${TIEMPO_POR_PREGUNTA} segundos por pregunta para simular las condiciones reales del ICFES.` },
   { icono: '📊', bg: 'rgba(59,130,246,.1)', color: '#2563eb',   titulo: 'Dashboard',              desc: 'Estadísticas detalladas por prueba y nivel de dificultad al finalizar.' },
   { icono: '💡', bg: 'rgba(34,197,94,.1)',  color: '#16a34a',   titulo: 'Retroalimentación',      desc: 'Explicación completa de cada respuesta correcta e incorrecta.' },
 ]
@@ -37,19 +30,19 @@ export default function Home({ onIniciar }) {
 
           <div className="hero-stats">
             <div className="hero-stat">
-              <div className="hero-stat-num">16</div>
-              <div className="hero-stat-label">Preguntas Aleatorias</div>
+              <div className="hero-stat-num">{TOTAL_PREGUNTAS}</div>
+              <div className="hero-stat-label">Preguntas en el banco</div>
             </div>
             <div className="hero-stat">
-              <div className="hero-stat-num">5</div>
+              <div className="hero-stat-num">{TOTAL_PRUEBAS}</div>
               <div className="hero-stat-label">Pruebas</div>
             </div>
             <div className="hero-stat">
-              <div className="hero-stat-num">10</div>
+              <div className="hero-stat-num">{PREGUNTAS_EN_SIMULACRO}</div>
               <div className="hero-stat-label">Por simulacro</div>
             </div>
             <div className="hero-stat">
-              <div className="hero-stat-num">60s</div>
+              <div className="hero-stat-num">{TIEMPO_POR_PREGUNTA}s</div>
               <div className="hero-stat-label">Por pregunta</div>
             </div>
           </div>
@@ -89,7 +82,7 @@ export default function Home({ onIniciar }) {
             {pruebas.map((p, i) => (
               <div
                 className="prueba-chip animate-fade"
-                key={i}
+                key={p.nombre}
                 style={{ borderLeftColor: p.color, animationDelay: `${i * .07}s` }}
               >
                 <span>{p.icono}</span>

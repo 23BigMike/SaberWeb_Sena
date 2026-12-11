@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { getPrueba } from '../data/pruebas.js'
 import '../styles/questionCard.css'
 
 const DIFICULTAD_CONFIG = {
@@ -7,23 +8,24 @@ const DIFICULTAD_CONFIG = {
   Baja:  { color: '#22c55e', bg: 'rgba(34,197,94,.1)',   label: '🟢 Baja' },
 }
 
-export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas, onSiguiente }) {
+export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas, bloqueada, onResponder, onSiguiente }) {
   const [seleccionada, setSeleccionada] = useState(null)
-  const [respondida, setRespondida] = useState(false)
+  const respondida = seleccionada !== null
 
+  const prueba = getPrueba(pregunta.prueba)
   const dif = DIFICULTAD_CONFIG[pregunta.dificultad] || DIFICULTAD_CONFIG.Media
   const esCorrecta = seleccionada === pregunta.respuestaCorrecta
 
   const handleOpcion = (letra) => {
-    if (respondida) return
+    if (respondida || bloqueada) return
     setSeleccionada(letra)
-    setRespondida(true)
+    onResponder?.(letra)
   }
 
   const getClaseOpcion = (letra) => {
-    if (!respondida) return seleccionada === letra ? 'selected' : ''
+    if (!respondida) return ''
     if (letra === pregunta.respuestaCorrecta) return 'correcto respuesta-correcta-highlight'
-    if (letra === seleccionada && letra !== pregunta.respuestaCorrecta) return 'incorrecto'
+    if (letra === seleccionada) return 'incorrecto'
     return ''
   }
 
@@ -37,12 +39,9 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
   return (
     <div className="question-card">
       {/* Badges */}
-      <div style={{ padding: '1rem 1.5rem .3rem', display: 'flex', alignItems: 'center', gap: '.5rem', flexWrap: 'wrap' }}>
-        <span
-          className="prueba-badge"
-          style={{ background: pregunta.color }}
-        >
-          {pregunta.icono} {pregunta.prueba}
+      <div className="question-badges">
+        <span className="prueba-badge" style={{ background: prueba.color }}>
+          {prueba.icono} {pregunta.prueba}
         </span>
         <span
           className="dificultad-badge"
@@ -84,7 +83,7 @@ export default function QuestionCard({ pregunta, numeroPregunta, totalPreguntas,
             key={op.letra}
             className={`opcion-btn ${getClaseOpcion(op.letra)}`}
             onClick={() => handleOpcion(op.letra)}
-            disabled={respondida}
+            disabled={respondida || bloqueada}
           >
             <div className="opcion-letra">{op.letra}</div>
             <div className="opcion-texto">{op.texto}</div>

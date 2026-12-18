@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SaberWeb SENA · Simulacro Saber 11°</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1440px 810px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #1a3c6e; --primary-light: #2657a8; --primary-dark: #0f2447;
+    --accent: #f5a623; --accent-dark: #d4891a;
+    --bg: #f0f4f9; --text: #1e293b; --muted: #5b6b80; --line: #dbe4f0;
+    --lc: #e74c3c; --mat: #8e44ad; --soc: #16a085; --cn: #27ae60; --ing: #2980b9;
+  }
+  body { font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @media screen { body { background: #6b7686; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px; } }
+  .slide { width: 1440px; height: 810px; position: relative; overflow: hidden; break-after: page; }
+  .slide:last-child { break-after: auto; }
+  h1, h2, h3, .sora { font-family: 'Sora', sans-serif; }
+
+  /* ---------- Diapositivas claras ---------- */
+  .claro { background: var(--bg); padding: 52px 80px 0; }
+  .claro::after { content: ''; position: absolute; right: -160px; top: -160px; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(38,87,168,.10), transparent 70%); pointer-events: none; }
+  .top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .marca { display: flex; align-items: center; gap: 12px; font-family: 'Sora'; font-weight: 700; color: var(--primary-dark); font-size: 18px; }
+  .marca small { display: block; font-family: 'Space Grotesk'; font-weight: 500; font-size: 11px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #f5a623, #ff8c42);
+    display: grid; place-items: center; font-size: 22px; box-shadow: 0 6px 16px rgba(245,166,35,.35); flex: none; }
+  .seccion { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--primary-light); font-weight: 700;
+    background: #fff; border: 1px solid var(--line); padding: 8px 18px; border-radius: 999px; }
+  .titulo { font-weight: 800; font-size: 46px; color: var(--primary-dark); margin-top: 26px; line-height: 1.1; letter-spacing: -.01em; }
+  .titulo em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 19px; color: var(--muted); margin-top: 10px; max-width: 1080px; line-height: 1.5; }
+  .pie { position: absolute; left: 80px; right: 80px; bottom: 24px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: #8a97a8; border-top: 1px solid var(--line); padding-top: 12px; }
+  .pie .num { font-family: 'Sora'; font-weight: 700; color: var(--primary); }
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(15,36,71,.07); border: 1px solid #e3eaf3; padding: 28px; position: relative; }
+  .numero { font-family: 'Sora'; font-weight: 800; font-size: 15px; color: var(--accent-dark); letter-spacing: .1em; }
+  .icono { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; flex: none; }
+  .card h3 { font-size: 22px; color: var(--primary-dark); margin: 14px 0 10px; line-height: 1.25; }
+  .card p { font-size: 17px; line-height: 1.55; color: #475569; }
+
+  /* ---------- Diapositivas oscuras ---------- */
+  .oscuro { color: #fff; background:
+      radial-gradient(circle at 88% 12%, rgba(245,166,35,.20), transparent 38%),
+      radial-gradient(circle at 5% 100%, rgba(38,87,168,.55), transparent 45%),
+      linear-gradient(135deg, #0f2447 0%, #1a3c6e 55%, #2657a8 100%); }
+  .oscuro::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 2px, transparent 2px 24px); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 9px 20px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    letter-spacing: .12em; text-transform: uppercase; color: #ffc861; background: rgba(245,166,35,.14); border: 1px solid rgba(245,166,35,.45); }
+
+  /* ---------- Marcos de capturas ---------- */
+  .navegador { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(8,20,45,.35); border: 1px solid rgba(15,36,71,.12); }
+  .navegador .barra { height: 30px; background: #e8edf4; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+  .navegador .barra i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .navegador .barra i:nth-child(1) { background: #ff5f57; } .navegador .barra i:nth-child(2) { background: #febc2e; } .navegador .barra i:nth-child(3) { background: #28c840; }
+  .navegador .barra span { margin-left: 10px; flex: 1; height: 18px; border-radius: 9px; background: #fff; font-size: 11px; color: #64748b; display: flex; align-items: center; padding-left: 10px; }
+  .navegador img { display: block; width: 100%; }
+  .alto img { height: 446px; object-fit: cover; object-position: top center; }
+  .medio img { height: 360px; object-fit: cover; object-position: top center; }
+  .celular { border-radius: 34px; border: 9px solid #0b1a33; overflow: hidden; background: #0b1a33; box-shadow: 0 24px 60px rgba(8,20,45,.45); }
+  .celular img { display: block; width: 100%; }
+  .pie-foto { margin-top: 12px; font-size: 15px; color: var(--muted); text-align: center; }
+  .pie-foto b { color: var(--primary-dark); font-family: 'Sora'; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. PORTADA ============ -->
+<section class="slide oscuro">
+  <div style="position:absolute; left:84px; top:92px; width:540px;">
+    <div style="display:flex; align-items:center; gap:14px;">
+      <span class="logo" style="width:56px;height:56px;font-size:30px;border-radius:16px;">🎓</span>
+      <span class="chip">🏆 Proyecto formativo · SENA</span>
+    </div>
+    <h1 style="font-size:88px; font-weight:800; line-height:1; margin-top:34px; letter-spacing:-.02em;">SaberWeb<br><span style="color:var(--accent)">SENA</span></h1>
+    <p style="margin-top:22px; font-size:17px; line-height:1.6; color:#c9d6ea;">
+      <b style="color:#fff">Saber</b>, por las pruebas Saber 11° del ICFES · <b style="color:#fff">Web</b>, porque funciona en cualquier navegador · <b style="color:#fff">SENA</b>, donde nació el proyecto.
+    </p>
+    <div style="height:4px; width:120px; background:var(--accent); border-radius:4px; margin:28px 0 24px;"></div>
+    <h2 style="font-size:30px; font-weight:700;">Simulacro Saber 11°</h2>
+    <p style="margin-top:12px; font-size:19px; line-height:1.55; color:#dbe6f5;">Una aplicación web gratuita para practicar las 5 pruebas del ICFES con preguntas explicadas, resultados detallados y seguimiento docente.</p>
+  </div>
+  <div style="position:absolute; left:84px; bottom:56px; font-size:15px; color:#c9d6ea; line-height:1.7;">
+    <div style="font-family:'Sora'; font-weight:700; font-size:20px; color:#fff;">Miguel Angel Narvaez Montúfar</div>
+    Tecnología en Análisis y Desarrollo de Software<br>ADSO 32 · Ficha 3186698 · Diciembre 2026
+  </div>
+  <div class="navegador" style="position:absolute; right:64px; top:118px; width:690px;">
+    <div class="barra"><i></i><i></i><i></i><span>saber-web-sena.vercel.app</span></div>
+    <img src="img/portada.jpg" alt="">
+  </div>
+  <div class="celular" style="position:absolute; right:560px; top:372px; width:196px;">
+    <img src="img/celular.jpg" alt="">
+  </div>
+</section>
+
+<!-- ============ 2. ¿QUÉ ES? ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Presentación general</span></header>
+  <h2 class="titulo">Practicar, entender y <em>mejorar</em></h2>
+  <p class="lead">SaberWeb SENA se apoya en tres pilares para que cada simulacro se convierta en aprendizaje.</p>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:46px;">
+    <div class="card" style="border-top:6px solid var(--primary-light);">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><span class="icono" style="background:#e8f0fc;">📝</span><span class="numero">01</span></div>
+      <h3>Práctica</h3>
+      <p>Simulacros de 10 preguntas al azar, dos por cada prueba, o práctica a la medida: por materia, cantidad, tiempo y modo examen.</p>
+    </div>
+    <div class="card" style="border-top:6px solid var(--accent);">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><span class="icono" style="background:#fff3dc;">💡</span><span class="numero">02</span></div>
+      <h3>Retroalimentación</h3>
+      <p>Cada respuesta explica por qué es la correcta, por qué fallan las demás opciones y qué habilidad evalúa la pregunta.</p>
+    </div>
+    <div class="card" style="border-top:6px solid var(--cn);">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><span class="icono" style="background:#e3f6ea;">📈</span><span class="numero">03</span></div>
+      <h3>Seguimiento</h3>
+      <p>Historial de intentos, puntaje estimado de 0 a 500, habilidades a reforzar y un panel para que el docente acompañe a su grupo.</p>
+    </div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:34px;">
+    <div class="card" style="padding:18px; text-align:center;"><div class="sora" style="font-size:34px; font-weight:800; color:var(--accent);">600</div><div style="font-size:14px; color:var(--muted);">preguntas en el banco</div></div>
+    <div class="card" style="padding:18px; text-align:center;"><div class="sora" style="font-size:34px; font-weight:800; color:var(--accent);">5</div><div style="font-size:14px; color:var(--muted);">pruebas del ICFES</div></div>
+    <div class="card" style="padding:18px; text-align:center;"><div class="sora" style="font-size:34px; font-weight:800; color:var(--accent);">18</div><div style="font-size:14px; color:var(--muted);">habilidades evaluadas</div></div>
+    <div class="card" style="padding:18px; text-align:center;"><div class="sora" style="font-size:34px; font-weight:800; color:var(--accent);">0–500</div><div style="font-size:14px; color:var(--muted);">puntaje global estimado</div></div>
+    <div class="card" style="padding:18px; text-align:center;"><div class="sora" style="font-size:34px; font-weight:800; color:var(--accent);">77</div><div style="font-size:14px; color:var(--muted);">pruebas automáticas</div></div>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">02</span></footer>
+</section>
+
+<!-- ============ 3. DIAGNÓSTICO ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Diagnóstico</span></header>
+  <h2 class="titulo">Diagnóstico de la <em>situación</em></h2>
+  <p class="lead">Del problema identificado a la solución propuesta.</p>
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; margin-top:48px; align-items:stretch;">
+    <div class="card" style="border-left:6px solid var(--lc);">
+      <span class="numero" style="color:var(--lc)">01 · PROBLEMA IDENTIFICADO</span>
+      <h3>Llegan a la prueba sin práctica real</h3>
+      <p>Muchos estudiantes de grado 11 presentan las pruebas Saber 11° sin haber practicado con preguntas del mismo formato, y no saben en qué competencias están más débiles.</p>
+    </div>
+    <div class="card" style="border-left:6px solid var(--accent);">
+      <span class="numero">02 · SITUACIÓN ACTUAL</span>
+      <h3>Preparación costosa o dispersa</h3>
+      <p>Se depende de cursos preicfes pagos, cuadernillos impresos o simulacros sueltos en internet, que no explican las respuestas ni permiten al docente seguir el avance de su grupo.</p>
+    </div>
+    <div class="card" style="border-left:6px solid var(--cn);">
+      <span class="numero" style="color:var(--cn)">03 · POSIBLE SOLUCIÓN</span>
+      <h3>Una app gratuita y explicada</h3>
+      <p>Una aplicación web que funciona en el celular, incluso sin internet, con simulacros explicados, resultados por prueba y habilidad, y un panel para el docente.</p>
+    </div>
+  </div>
+  <div style="display:flex; align-items:center; justify-content:center; gap:18px; margin-top:52px; font-family:'Sora'; font-weight:700; font-size:20px; color:var(--primary);">
+    <span>❓ Problema</span><span style="color:var(--accent)">⟶</span><span>🔍 Análisis</span><span style="color:var(--accent)">⟶</span><span>💡 Solución: SaberWeb SENA</span>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">03</span></footer>
+</section>
+
+<!-- ============ 4. JUSTIFICACIÓN ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Justificación</span></header>
+  <h2 class="titulo">¿Por qué es <em>importante</em>?</h2>
+  <p class="lead">Las pruebas Saber 11° influyen en el acceso a la educación superior y a becas. Prepararse bien no debería depender de cuánto se puede pagar.</p>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:34px;">
+    <div class="card">
+      <span class="icono" style="background:#e8f0fc;">🌐</span>
+      <h3>Acceso gratuito, desde cualquier lugar</h3>
+      <p>Funciona en el navegador y se instala en el celular. No exige pagos ni equipos especiales, lo que reduce la brecha entre estudiantes.</p>
+    </div>
+    <div class="card">
+      <span class="icono" style="background:#fff3dc;">🎯</span>
+      <h3>Aprender del error</h3>
+      <p>La retroalimentación inmediata y el repaso de las preguntas falladas convierten cada intento en una oportunidad de aprendizaje.</p>
+    </div>
+    <div class="card">
+      <span class="icono" style="background:#e3f6ea;">📊</span>
+      <h3>Decisiones con datos</h3>
+      <p>El docente ve el promedio del grupo y las habilidades más débiles, y puede planear refuerzos en clase con información real.</p>
+    </div>
+  </div>
+  <div style="margin-top:30px; background:linear-gradient(135deg,#0f2447,#1a3c6e); color:#fff; border-radius:20px; padding:24px 34px; display:flex; align-items:center; gap:20px;">
+    <span style="font-size:34px;">✨</span>
+    <p style="font-size:20px; line-height:1.45;">Practicar con el formato real y entender cada error es lo que convierte un simulacro en <b style="color:var(--accent)">aprendizaje</b>.</p>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">04</span></footer>
+</section>
+
+<!-- ============ 5. OBJETIVO GENERAL ============ -->
+<section class="slide oscuro">
+  <div style="position:absolute; inset:0; padding:90px 110px; display:flex; flex-direction:column; justify-content:center;">
+    <span class="chip" style="align-self:flex-start;">🎯 Objetivo general</span>
+    <p class="sora" style="margin-top:34px; font-size:38px; font-weight:700; line-height:1.35; max-width:1180px;">
+      Desarrollar una <span style="color:var(--accent)">aplicación web progresiva</span> que permita a los estudiantes de grado 11 prepararse para las pruebas Saber 11° mediante simulacros interactivos con retroalimentación, y que facilite a los docentes el <span style="color:var(--accent)">seguimiento</span> del desempeño de sus grupos.
+    </p>
+    <div style="margin-top:52px; font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:#9fb4d4; font-weight:700;">Enfoque</div>
+    <div style="display:flex; gap:18px; margin-top:16px;">
+      <div style="flex:1; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:22px 24px;">
+        <div style="font-size:28px;">🎒</div><div class="sora" style="font-weight:700; font-size:19px; margin-top:8px;">Centrado en el estudiante</div>
+        <div style="color:#c9d6ea; font-size:15.5px; margin-top:6px; line-height:1.5;">Aprende a su ritmo y entiende cada error.</div>
+      </div>
+      <div style="flex:1; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:22px 24px;">
+        <div style="font-size:28px;">📱</div><div class="sora" style="font-weight:700; font-size:19px; margin-top:8px;">Accesible</div>
+        <div style="color:#c9d6ea; font-size:15.5px; margin-top:6px; line-height:1.5;">Web, celular y sin conexión, sin costo.</div>
+      </div>
+      <div style="flex:1; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:22px 24px;">
+        <div style="font-size:28px;">⚙️</div><div class="sora" style="font-weight:700; font-size:19px; margin-top:8px;">Calidad continua</div>
+        <div style="color:#c9d6ea; font-size:15.5px; margin-top:6px; line-height:1.5;">Pruebas automáticas en cada cambio.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. OBJETIVOS ESPECÍFICOS ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Objetivos específicos</span></header>
+  <h2 class="titulo">Objetivos <em>específicos</em></h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:34px;">
+    <div class="card" style="display:flex; gap:22px; align-items:flex-start;">
+      <div class="sora" style="font-size:44px; font-weight:800; color:var(--accent); line-height:1;">01</div>
+      <div><h3 style="margin-top:2px;">Construir el banco de preguntas</h3><p>Elaborar 600 preguntas al estilo ICFES, 120 por prueba, con explicación, nivel de dificultad y habilidad evaluada.</p></div>
+    </div>
+    <div class="card" style="display:flex; gap:22px; align-items:flex-start;">
+      <div class="sora" style="font-size:44px; font-weight:800; color:var(--accent); line-height:1;">02</div>
+      <div><h3 style="margin-top:2px;">Implementar el simulacro</h3><p>Desarrollar la selección aleatoria y equilibrada de preguntas, con temporizador, modo estudio y modo examen.</p></div>
+    </div>
+    <div class="card" style="display:flex; gap:22px; align-items:flex-start;">
+      <div class="sora" style="font-size:44px; font-weight:800; color:var(--accent); line-height:1;">03</div>
+      <div><h3 style="margin-top:2px;">Analizar el desempeño</h3><p>Calcular resultados por prueba y por habilidad, un puntaje global estimado de 0 a 500 y un historial de progreso.</p></div>
+    </div>
+    <div class="card" style="display:flex; gap:22px; align-items:flex-start;">
+      <div class="sora" style="font-size:44px; font-weight:800; color:var(--accent); line-height:1;">04</div>
+      <div><h3 style="margin-top:2px;">Facilitar el seguimiento docente</h3><p>Crear un panel donde el docente organice grupos con un código y consulte y descargue los resultados de sus estudiantes.</p></div>
+    </div>
+  </div>
+  <div style="margin-top:30px; background:linear-gradient(135deg,#0f2447,#1a3c6e); color:#fff; border-radius:20px; padding:22px 34px; display:flex; align-items:center; gap:20px;">
+    <span style="font-size:32px;">✅</span>
+    <p style="font-size:19px; line-height:1.45;">Los cuatro objetivos se cumplieron en la <b style="color:var(--accent)">versión 2.0</b>, publicada en saber-web-sena.vercel.app.</p>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">06</span></footer>
+</section>
+
+<!-- ============ 7. ALCANCE ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Alcance</span></header>
+  <h2 class="titulo">Alcance del <em>proyecto</em></h2>
+  <div style="display:grid; grid-template-columns:1.15fr 1fr; gap:26px; margin-top:28px;">
+    <div class="card" style="padding:26px 30px;">
+      <div class="numero">✅ INCLUYE</div>
+      <ul style="list-style:none; margin-top:18px; display:grid; gap:17px; font-size:18px; color:#334155;">
+        <li>▸ Simulacro estándar de 10 preguntas, dos por prueba</li>
+        <li>▸ Práctica personalizada: prueba, cantidad, tiempo y modo</li>
+        <li>▸ Retroalimentación y revisión de cada pregunta</li>
+        <li>▸ Puntaje estimado de 0 a 500 y habilidades a reforzar</li>
+        <li>▸ Historial, repaso de errores y pausar y continuar</li>
+        <li>▸ Grupos con código y panel docente con descarga a Excel</li>
+        <li>▸ Modo oscuro, accesibilidad e instalación en el celular</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:26px 30px;">
+      <div class="numero">🛠️ TECNOLOGÍAS</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+        <div style="background:#eef4fc; border-radius:12px; padding:10px 14px;"><b class="sora" style="color:var(--primary-dark)">React 19</b><div style="font-size:13px;color:var(--muted)">Interfaz de usuario</div></div>
+        <div style="background:#eef4fc; border-radius:12px; padding:10px 14px;"><b class="sora" style="color:var(--primary-dark)">Vite 8</b><div style="font-size:13px;color:var(--muted)">Desarrollo y compilación</div></div>
+        <div style="background:#eef4fc; border-radius:12px; padding:10px 14px;"><b class="sora" style="color:var(--primary-dark)">JavaScript · CSS3</b><div style="font-size:13px;color:var(--muted)">Lógica y estilos</div></div>
+        <div style="background:#eef4fc; border-radius:12px; padding:10px 14px;"><b class="sora" style="color:var(--primary-dark)">Supabase</b><div style="font-size:13px;color:var(--muted)">PostgreSQL y autenticación</div></div>
+        <div style="background:#eef4fc; border-radius:12px; padding:10px 14px;"><b class="sora" style="color:var(--primary-dark)">Vercel</b><div style="font-size:13px;color:var(--muted)">Publicación en internet</div></div>
+        <div style="background:#eef4fc; border-radius:12px; padding:10px 14px;"><b class="sora" style="color:var(--primary-dark)">GitHub · Actions</b><div style="font-size:13px;color:var(--muted)">Versiones y revisión</div></div>
+        <div style="background:#eef4fc; border-radius:12px; padding:10px 14px;"><b class="sora" style="color:var(--primary-dark)">Vitest</b><div style="font-size:13px;color:var(--muted)">Pruebas automáticas</div></div>
+        <div style="background:#eef4fc; border-radius:12px; padding:10px 14px;"><b class="sora" style="color:var(--primary-dark)">PWA</b><div style="font-size:13px;color:var(--muted)">Instalable y sin conexión</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:20px; background:#fff7e8; border:1px solid #f7d79b; border-radius:16px; padding:15px 24px; font-size:15.5px; color:#7a5313;">
+    <b>No incluye:</b> no reemplaza el examen oficial del ICFES ni usa sus preguntas reales; el puntaje es una estimación. No contempla pagos, chat ni cuentas con contraseña para estudiantes.
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">07</span></footer>
+</section>
+
+<!-- ============ 8. BENEFICIARIOS ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Beneficiarios</span></header>
+  <h2 class="titulo">¿A quién <em>beneficia</em>?</h2>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:36px;">
+    <div class="card" style="text-align:center; padding:32px 28px;">
+      <div style="font-size:52px;">🎒</div>
+      <h3>Estudiantes de grado 11</h3>
+      <p>Practican gratis, a su ritmo y desde el celular; entienden sus errores y saben qué reforzar antes de la prueba.</p>
+    </div>
+    <div class="card" style="text-align:center; padding:32px 28px;">
+      <div style="font-size:52px;">👩‍🏫</div>
+      <h3>Docentes e instructores</h3>
+      <p>Crean grupos, ven el avance de cada estudiante y las habilidades más débiles, y descargan los resultados.</p>
+    </div>
+    <div class="card" style="text-align:center; padding:32px 28px;">
+      <div style="font-size:52px;">🏫</div>
+      <h3>Instituciones educativas</h3>
+      <p>Cuentan con una herramienta sin costo para fortalecer la preparación y mejorar sus resultados en las pruebas de Estado.</p>
+    </div>
+  </div>
+  <div style="margin-top:30px; background:linear-gradient(135deg,#0f2447,#1a3c6e); color:#fff; border-radius:20px; padding:24px 34px;">
+    <div style="font-size:13px; letter-spacing:.14em; font-weight:700; color:#ffc861;">BENEFICIO ESPERADO</div>
+    <p style="font-size:20px; line-height:1.45; margin-top:6px;">Estudiantes mejor preparados y con más confianza al presentar la prueba, y docentes que toman decisiones con datos.</p>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">08</span></footer>
+</section>
+
+<!-- ============ 9. REQUERIMIENTOS ============ -->
+<section class="slide claro">
+  <style>
+    .req { list-style: none; display: grid; gap: 14px; margin-top: 20px; }
+    .req li { display: flex; gap: 12px; align-items: baseline; font-size: 17px; color: #334155; line-height: 1.4; }
+    .req b { font-family: 'Sora'; font-size: 12.5px; padding: 3px 9px; border-radius: 8px; flex: none; }
+  </style>
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Requerimientos</span></header>
+  <h2 class="titulo">Requerimientos del <em>sistema</em></h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:26px;">
+    <div class="card" style="padding:24px 28px; border-top:6px solid var(--primary-light);">
+      <h3 style="margin:0;">⚙️ Funcionales</h3>
+      <ul class="req">
+        <li><b style="background:#e8f0fc;color:var(--primary-light)">RF01</b>Presentar simulacros de 10 preguntas aleatorias, dos por prueba.</li>
+        <li><b style="background:#e8f0fc;color:var(--primary-light)">RF02</b>Configurar prueba, cantidad de preguntas, tiempo y modo.</li>
+        <li><b style="background:#e8f0fc;color:var(--primary-light)">RF03</b>Mostrar la retroalimentación de cada respuesta.</li>
+        <li><b style="background:#e8f0fc;color:var(--primary-light)">RF04</b>Calcular resultados por prueba, por habilidad y el puntaje 0–500.</li>
+        <li><b style="background:#e8f0fc;color:var(--primary-light)">RF05</b>Guardar el historial y permitir repasar los errores.</li>
+        <li><b style="background:#e8f0fc;color:var(--primary-light)">RF06</b>Pausar un simulacro y continuarlo después.</li>
+        <li><b style="background:#e8f0fc;color:var(--primary-light)">RF07</b>Registrar docentes y crear grupos con un código.</li>
+        <li><b style="background:#e8f0fc;color:var(--primary-light)">RF08</b>Enviar resultados al grupo y mostrarlos en el panel docente.</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:24px 28px; border-top:6px solid var(--accent);">
+      <h3 style="margin:0;">🛡️ No funcionales</h3>
+      <ul class="req">
+        <li><b style="background:#fff3dc;color:var(--accent-dark)">RNF01</b><span><strong>Usabilidad:</strong> diseño adaptable a celular, tableta y computador.</span></li>
+        <li><b style="background:#fff3dc;color:var(--accent-dark)">RNF02</b><span><strong>Disponibilidad:</strong> funciona sin conexión tras la primera visita.</span></li>
+        <li><b style="background:#fff3dc;color:var(--accent-dark)">RNF03</b><span><strong>Seguridad:</strong> reglas RLS; cada docente solo ve sus grupos.</span></li>
+        <li><b style="background:#fff3dc;color:var(--accent-dark)">RNF04</b><span><strong>Privacidad:</strong> solo nombre y resultados (Ley 1581 de 2012).</span></li>
+        <li><b style="background:#fff3dc;color:var(--accent-dark)">RNF05</b><span><strong>Accesibilidad:</strong> teclado, lector de pantalla y modo oscuro.</span></li>
+        <li><b style="background:#fff3dc;color:var(--accent-dark)">RNF06</b><span><strong>Calidad:</strong> 77 pruebas automáticas en cada cambio.</span></li>
+        <li><b style="background:#fff3dc;color:var(--accent-dark)">RNF07</b><span><strong>Rendimiento:</strong> carga rápida; el panel docente carga bajo demanda.</span></li>
+      </ul>
+    </div>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">09</span></footer>
+</section>
+
+<!-- ============ 10. CRONOGRAMA ============ -->
+<section class="slide claro">
+  <style>
+    .gantt { width: 100%; border-collapse: separate; border-spacing: 3px; margin-top: 18px; font-size: 13px; }
+    .gantt th { font-family: 'Sora'; font-weight: 700; font-size: 11.5px; color: var(--muted); padding: 4px 0; text-align: center; }
+    .gantt th.anio { font-size: 13px; color: #fff; border-radius: 8px; padding: 6px 0; }
+    .gantt td { height: 33px; background: #fff; border-radius: 6px; }
+    .gantt td.act { background: transparent; text-align: left; font-weight: 600; color: var(--primary-dark); font-size: 14px; padding-right: 10px; white-space: nowrap; }
+    .gantt td.a { background: linear-gradient(135deg, #6c8fc7, #2657a8); }
+    .gantt td.d { background: linear-gradient(135deg, #f5a623, #ff8c42); }
+    .gantt td.e { background: linear-gradient(135deg, #27ae60, #16a085); }
+  </style>
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Cronograma</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:20px;">Cronograma de <em>actividades</em> · 2025 – 2026</h2>
+  <table class="gantt">
+    <thead>
+      <tr><th></th><th class="anio" colspan="4" style="background:#6c8fc7">2025 · Análisis y diseño</th><th class="anio" colspan="12" style="background:var(--primary)">2026 · Desarrollo y entrega</th></tr>
+      <tr><th></th><th>Ene–Mar</th><th>Abr–Jun</th><th>Jul–Sep</th><th>Oct–Dic</th><th>Ene</th><th>Feb</th><th>Mar</th><th>Abr</th><th>May</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="act">Diagnóstico y encuestas</td><td class="a"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="act">Levantamiento de requerimientos</td><td></td><td class="a"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="act">Casos de uso y mapa de navegación</td><td></td><td></td><td class="a"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="act">Diseño de interfaces y mockups</td><td></td><td></td><td></td><td class="a"></td><td class="a"></td><td class="a"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="act">Diseño de la base de datos</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="a"></td><td class="a"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="act">Desarrollo del simulacro (React + Vite)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="d"></td><td class="d"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="act">Resultados, puntaje e historial</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="d"></td><td class="d"></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="act">Banco de 600 preguntas</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="d"></td><td></td><td></td><td class="d"></td><td class="d"></td><td></td><td></td><td></td></tr>
+      <tr><td class="act">Modo examen y habilidades</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="d"></td><td class="d"></td><td></td><td></td></tr>
+      <tr><td class="act">Panel docente (Supabase)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="d"></td><td class="d"></td><td></td></tr>
+      <tr><td class="act">Pruebas, PWA y publicación (Vercel)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="e"></td><td class="e"></td></tr>
+      <tr><td class="act">Documentación y entrega</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="e"></td></tr>
+    </tbody>
+  </table>
+  <div style="display:flex; gap:26px; margin-top:12px; font-size:14px; color:var(--muted);">
+    <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#2657a8;vertical-align:-2px;"></span> Análisis y diseño</span>
+    <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#f5a623;vertical-align:-2px;"></span> Desarrollo</span>
+    <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#27ae60;vertical-align:-2px;"></span> Pruebas, publicación y entrega</span>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">10</span></footer>
+</section>
+
+<!-- ============ 11. CASOS DE USO ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Casos de uso</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Diagrama de <em>casos de uso</em></h2>
+  <div class="card" style="margin-top:16px; padding:10px 16px;">
+    <svg viewBox="0 0 1260 520" width="100%" style="display:block;" font-family="Space Grotesk, sans-serif">
+      <defs>
+        <g id="actor" stroke="#0f2447" stroke-width="3" fill="none" stroke-linecap="round">
+          <circle cx="0" cy="-48" r="15"/><line x1="0" y1="-33" x2="0" y2="12"/><line x1="-26" y1="-16" x2="26" y2="-16"/>
+          <line x1="0" y1="12" x2="-22" y2="46"/><line x1="0" y1="12" x2="22" y2="46"/>
+        </g>
+      </defs>
+      <rect x="185" y="8" width="890" height="504" rx="18" fill="#f8fafc" stroke="#b9c7da" stroke-width="2"/>
+      <text x="205" y="34" font-family="Sora" font-weight="700" font-size="15" fill="#0f2447">Sistema SaberWeb SENA</text>
+      <text x="1055" y="34" text-anchor="end" font-size="11" fill="#8a97a8" letter-spacing="1.5">LÍMITE DEL SISTEMA</text>
+
+      <!-- Estudiante -->
+      <g id="lineasE" stroke="#7d9cc9" stroke-width="1.4"></g>
+      <g id="lineasD" stroke="#e7b860" stroke-width="1.4"></g>
+      <g id="casos"></g>
+      <use href="#actor" x="92" y="262"/>
+      <text x="92" y="335" text-anchor="middle" font-family="Sora" font-weight="700" font-size="15" fill="#0f2447">Estudiante</text>
+      <use href="#actor" x="1168" y="262"/>
+      <text x="1168" y="335" text-anchor="middle" font-family="Sora" font-weight="700" font-size="15" fill="#0f2447">Docente</text>
+      <!-- relación entre actores a través del sistema -->
+      <path d="M 582 466 C 650 466, 630 255, 698 255" fill="none" stroke="#0f2447" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#flecha)"/>
+      <text x="604" y="494" font-size="11.5" fill="#5b6b80">«envía resultados»</text>
+      <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f2447"/></marker></defs>
+    </svg>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">11</span></footer>
+  <script>
+    (function () {
+      const NS = 'http://www.w3.org/2000/svg'
+      const est = ['Realizar simulacro', 'Configurar práctica', 'Responder preguntas', 'Ver retroalimentación', 'Ver resultados y puntaje', 'Repasar errores', 'Consultar mi progreso', 'Pausar y continuar', 'Unirse a un grupo']
+      const doc = ['Crear cuenta / iniciar sesión', 'Crear grupo', 'Compartir código o enlace', 'Consultar resultados del grupo', 'Ver habilidades a reforzar', 'Descargar resultados (Excel)', 'Cerrar sesión']
+      const svg = document.currentScript.closest('section').querySelector('svg')
+      const casos = svg.querySelector('#casos'), lE = svg.querySelector('#lineasE'), lD = svg.querySelector('#lineasD')
+      const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n }
+      function caso(cx, cy, cod, nombre, fill, stroke) {
+        el('ellipse', { cx, cy, rx: 150, ry: 23, fill, stroke, 'stroke-width': 1.8 }, casos)
+        const t = el('text', { x: cx, y: cy - 3, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#5b6b80' }, casos); t.textContent = cod
+        const n = el('text', { x: cx, y: cy + 12, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: '#0f2447' }, casos); n.textContent = nombre
+      }
+      est.forEach((n, i) => { const y = 66 + i * 50; el('line', { x1: 120, y1: 250, x2: 280, y2: y }, lE); caso(430, y, 'CU' + String(i + 1).padStart(2, '0'), n, '#eef4fc', '#2657a8') })
+      doc.forEach((n, i) => { const y = 90 + i * 55; el('line', { x1: 1140, y1: 250, x2: 1000, y2: y }, lD); caso(850, y, 'CU' + String(i + 10), n, '#fff6e6', '#f5a623') })
+    })()
+  </script>
+</section>
+
+<!-- ============ 12. MAPA DE NAVEGABILIDAD ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Navegabilidad</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Mapa de <em>navegabilidad</em></h2>
+  <div class="card" style="margin-top:16px; padding:12px 16px;">
+    <svg viewBox="0 0 1260 520" width="100%" style="display:block;" font-family="Space Grotesk, sans-serif">
+      <defs>
+        <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b80"/></marker>
+      </defs>
+      <!-- zonas -->
+      <rect x="10" y="112" width="810" height="400" rx="18" fill="#eef4fc" stroke="#c4d5ee"/>
+      <text x="30" y="137" font-family="Sora" font-weight="700" font-size="13" fill="#2657a8" letter-spacing="1.5">ESTUDIANTE</text>
+      <rect x="845" y="112" width="405" height="400" rx="18" fill="#fff6e6" stroke="#f3d59c"/>
+      <text x="865" y="137" font-family="Sora" font-weight="700" font-size="13" fill="#d4891a" letter-spacing="1.5">DOCENTE</text>
+      <g id="nav"></g>
+    </svg>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">12</span></footer>
+  <script>
+    (function () {
+      const NS = 'http://www.w3.org/2000/svg'
+      const g = document.currentScript.closest('section').querySelector('#nav')
+      const el = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); g.appendChild(n); return n }
+      function caja(x, y, w, h, titulo, sub, estilo) {
+        const s = { navy: ['#0f2447', '#0f2447', '#fff', '#c9d6ea'], azul: ['#fff', '#2657a8', '#0f2447', '#5b6b80'], nar: ['#fff', '#f5a623', '#0f2447', '#5b6b80'], res: ['#1a3c6e', '#1a3c6e', '#fff', '#c9d6ea'] }[estilo]
+        el('rect', { x, y, width: w, height: h, rx: 12, fill: s[0], stroke: s[1], 'stroke-width': 2 })
+        const t = el('text', { x: x + w / 2, y: y + (sub ? h / 2 - 3 : h / 2 + 5), 'text-anchor': 'middle', 'font-family': 'Sora', 'font-weight': 700, 'font-size': 14, fill: s[2] }); t.textContent = titulo
+        if (sub) { const u = el('text', { x: x + w / 2, y: y + h / 2 + 15, 'text-anchor': 'middle', 'font-size': 11.5, fill: s[3] }); u.textContent = sub }
+      }
+      const linea = (d, extra = {}) => el('path', { d, fill: 'none', stroke: '#5b6b80', 'stroke-width': 1.6, 'marker-end': 'url(#fl)', ...extra })
+
+      // Inicio y bus
+      caja(510, 10, 240, 58, '🏠 Inicio (portada)', 'saber-web-sena.vercel.app', 'navy')
+      el('path', { d: 'M630 68 V92 M100 92 H1048', fill: 'none', stroke: '#5b6b80', 'stroke-width': 1.6 })
+      const fila = [['🚀 Comenzar', 'simulacro estándar'], ['⚙️ Configurar', 'práctica a la medida'], ['⏸️ Continuar', 'simulacro pausado'], ['📈 Tu progreso', 'historial y promedios'], ['👥 Unirse', 'a un grupo (código)']]
+      fila.forEach(([t, s], i) => { const x = 28 + i * 157; caja(x, 150, 147, 52, t, s, 'azul'); linea(`M${x + 73} 92 V148`) })
+      // Simulacro y resultados
+      caja(28, 250, 461, 54, '📝 Simulacro', 'preguntas, temporizador · modo estudio o examen', 'res')
+      ;[0, 1, 2].forEach(i => linea(`M${28 + i * 157 + 73} 202 V248`))
+      caja(28, 350, 461, 54, '🏁 Resultados', 'puntaje 0–500 · desempeño por prueba · habilidades', 'res')
+      linea('M258 304 V348')
+      const hijos = [['🔎 Revisar', 'cada pregunta'], ['🎯 Repasar', 'mis errores'], ['🧭 Practicar', 'una habilidad']]
+      hijos.forEach(([t, s], i) => { const x = 28 + i * 157; caja(x, 446, 147, 52, t, s, 'azul'); linea(`M${x + 73} 404 V444`) })
+      // vuelta al simulacro
+      linea('M258 498 V506 H506 V277 H492', { 'stroke-dasharray': '6 5' })
+      linea('M415 498 V506', { 'stroke-dasharray': '6 5', 'marker-end': '' })
+      const nota = el('text', { x: 520, y: 380, 'font-size': 12, fill: '#5b6b80' }); nota.textContent = 'vuelve a un nuevo simulacro'
+      // notas a la derecha
+      const notas = ['Los resultados se guardan en el historial', 'del navegador y, si el estudiante está', 'en un grupo, se envían a su docente.']
+      notas.forEach((n, i) => { const t = el('text', { x: 560, y: 245 + i * 20, 'font-size': 13.5, fill: '#334155' }); t.textContent = n })
+
+      // Docente
+      linea('M1048 92 V148')
+      const docente = [['👩‍🏫 Panel docente', 'botón en la barra superior'], ['🔐 Iniciar sesión', 'o crear cuenta (correo)'], ['🗂️ Mis grupos', 'crear · elegir · eliminar'], ['📊 Detalle del grupo', 'estudiantes · pruebas · habilidades'], ['⬇️ Descargar Excel', 'compartir código o enlace']]
+      docente.forEach(([t, s], i) => { const y = 150 + i * 72; caja(898, y, 300, 52, t, s, 'nar'); if (i) linea(`M1048 ${y - 20} V${y - 2}`) })
+      // estudiante → docente
+      linea('M763 202 V222 H880 V400 H896', { 'stroke-dasharray': '6 5' })
+      const r = el('text', { x: 772, y: 420, 'font-size': 12, fill: '#5b6b80' }); r.textContent = 'resultados del grupo'
+    })()
+  </script>
+</section>
+
+<!-- ============ 13. MOCKUPS ESTUDIANTE ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Prototipos</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Diseño de prototipos · <em>estudiante</em></h2>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px;">
+    <div><div class="navegador medio"><div class="barra"><i></i><i></i><i></i><span>Inicio</span></div><img src="img/configurador.jpg" alt=""></div><p class="pie-foto"><b>Practica a tu manera</b><br>prueba, cantidad, tiempo y modo</p></div>
+    <div><div class="navegador medio"><div class="barra"><i></i><i></i><i></i><span>Simulacro</span></div><img src="img/explicacion.jpg" alt=""></div><p class="pie-foto"><b>Pregunta con retroalimentación</b><br>correcta, incorrecta y qué evalúa</p></div>
+    <div><div class="navegador medio"><div class="barra"><i></i><i></i><i></i><span>Resultados</span></div><img src="img/resultados-pruebas.jpg" alt=""></div><p class="pie-foto"><b>Resultados</b><br>puntaje 0–500 y desempeño por prueba</p></div>
+  </div>
+  <p style="margin-top:22px; text-align:center; font-size:15px; color:var(--muted);">Capturas reales de la aplicación publicada en <b style="color:var(--primary)">saber-web-sena.vercel.app</b></p>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">13</span></footer>
+</section>
+
+<!-- ============ 14. MOCKUPS DOCENTE + CELULAR ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Simulacro Saber 11°</small></div></div><span class="seccion">Prototipos</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Diseño de prototipos · <em>docente y celular</em></h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr 230px; gap:24px; margin-top:26px; align-items:start;">
+    <div><div class="navegador alto"><div class="barra"><i></i><i></i><i></i><span>Panel docente</span></div><img src="img/panel.jpg" alt=""></div><p class="pie-foto"><b>Panel docente</b><br>código del grupo y promedios</p></div>
+    <div><div class="navegador alto"><div class="barra"><i></i><i></i><i></i><span>Panel docente</span></div><img src="img/panel-estudiantes.jpg" alt=""></div><p class="pie-foto"><b>Resultados por estudiante</b><br>datos de ejemplo</p></div>
+    <div><div class="celular" style="height:446px;"><img src="img/celular.jpg" alt=""></div><p class="pie-foto"><b>Versión celular</b><br>instalable como app</p></div>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">14</span></footer>
+</section>
+
+<!-- ============ 15. GRACIAS ============ -->
+<section class="slide oscuro">
+  <div style="position:absolute; left:110px; top:0; bottom:0; width:760px; display:flex; flex-direction:column; justify-content:center;">
+    <span class="logo" style="width:64px;height:64px;font-size:34px;border-radius:18px;">🎓</span>
+    <h2 style="font-size:96px; font-weight:800; line-height:1; margin-top:34px; letter-spacing:-.02em;">¡Muchas<br><span style="color:var(--accent)">gracias!</span></h2>
+    <div style="height:4px; width:120px; background:var(--accent); border-radius:4px; margin:34px 0 26px;"></div>
+    <p class="sora" style="font-size:24px; line-height:1.45; color:#dbe6f5; font-weight:600;">Practicar hoy es la mejor forma de llegar seguro a la prueba.</p>
+    <p style="margin-top:34px; font-size:16px; color:#c9d6ea; line-height:1.7;"><b style="color:#fff; font-family:'Sora'; font-size:19px;">Miguel Angel Narvaez Montúfar</b><br>Tecnología en Análisis y Desarrollo de Software · ADSO 32 · Ficha 3186698</p>
+  </div>
+  <div style="position:absolute; right:120px; top:50%; transform:translateY(-50%); width:340px; background:#fff; border-radius:28px; padding:30px; text-align:center; box-shadow:0 30px 70px rgba(0,0,0,.35);">
+    <img src="img/qr.svg" alt="" style="width:100%; display:block;">
+    <div class="sora" style="margin-top:20px; font-weight:800; color:var(--primary-dark); font-size:19px;">Escanea y practica</div>
+    <div style="margin-top:6px; color:var(--primary-light); font-weight:600; font-size:16px;">saber-web-sena.vercel.app</div>
+    <div style="margin-top:12px; color:var(--muted); font-size:13px;">Código: github.com/23BigMike/SaberWeb_Sena</div>
+  </div>
+</section>
+
+</body>
+</html>

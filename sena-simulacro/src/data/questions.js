@@ -370,6 +370,9 @@ import matematicas2 from './banco/matematicas2.js';
 import sociales2 from './banco/sociales2.js';
 import cienciasNaturales2 from './banco/cienciasNaturales2.js';
 import ingles2 from './banco/ingles2.js';
+// Banco de repaso: 400 preguntas con los tipos de pregunta más frecuentes en los
+// cuadernillos publicados por el ICFES (2021-2026)
+import bancoRepaso from './banco/repaso.js';
 
 const questions = [
   ...preguntasIniciales,
@@ -383,6 +386,7 @@ const questions = [
   ...sociales2,
   ...cienciasNaturales2,
   ...ingles2,
+  ...bancoRepaso,
 ];
 
 export default questions;

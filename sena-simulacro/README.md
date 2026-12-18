@@ -24,7 +24,7 @@ npm run dev      # 2. Iniciar en http://localhost:5173
 
 ## ✨ Características
 
-- 📝 **Banco de 200 preguntas** explicadas (40 por prueba), algunas con **tablas y gráficas**
+- 📝 **Banco de 600 preguntas** explicadas (120 por prueba), algunas con **tablas y gráficas**
 - 🎲 **Simulacro estándar**: 10 preguntas aleatorias, **2 de cada prueba**
 - 🎛️ **Practica a tu manera**: elige pruebas, dificultad, 10/20/30 preguntas y con o sin tiempo
 - 📝 **Modo examen**: como en el ICFES, sin ver si acertaste hasta el final (puedes cambiar tu respuesta antes de continuar)
@@ -98,7 +98,11 @@ public/
 
 ## ➕ Agregar más preguntas
 
-Agrega la pregunta en el archivo de su prueba dentro de `src/data/banco/` (el color y el icono se toman de `src/data/pruebas.js`) y añade su `id` a la habilidad que corresponda en `src/data/habilidades.js`. Luego verifica que esté bien construida:
+Agrega la pregunta en el archivo de su prueba dentro de `src/data/banco/` (el color y el icono se toman de `src/data/pruebas.js`) y añade su `id` a la habilidad que corresponda en `src/data/habilidades.js`.
+
+Las preguntas del **banco de repaso** (`src/data/banco/repaso.js`, archivos `*3.js` y `*4.js`) no se agregan en `habilidades.js`: cada una trae el campo `habilidad` (por ejemplo `habilidad: 'mat-resolver'`) y se asigna sola. Son originales y siguen los tipos de pregunta más frecuentes en los cuadernillos del ICFES 2021-2026.
+
+Luego verifica que esté bien construida:
 
 ```bash
 npm run validar

@@ -6,7 +6,11 @@
 // más claro para el estudiante a la hora de saber qué repasar.
 //
 // Al agregar una pregunta nueva, añade su id en la habilidad que corresponda
-// (`npm run validar` avisa si falta alguna).
+// (`npm run validar` avisa si falta alguna). Las preguntas del banco de repaso
+// (src/data/banco/repaso.js) traen su habilidad en el campo `habilidad` y se
+// añaden solas al final de este archivo.
+
+import bancoRepaso from './banco/repaso.js'
 
 export const HABILIDADES = {
   'lc-contenido': {
@@ -122,6 +126,9 @@ export const HABILIDADES = {
     ids: [16, 513, 514, 515, 516, 517, 529, 530, 531, 532, 533, 534, 535, 536],
   },
 }
+
+// Preguntas del banco de repaso: cada una indica su habilidad
+for (const q of bancoRepaso) HABILIDADES[q.habilidad]?.ids.push(q.id)
 
 // id de pregunta -> clave de habilidad
 const HABILIDAD_POR_PREGUNTA = {}

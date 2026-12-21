@@ -1,0 +1,60 @@
+/* ========================
+   FOOTER.CSS — Pie de página con créditos del autor
+   ======================== */
+
+.footer-app {
+  margin-top: 3rem;
+  background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: rgba(255,255,255,.85);
+  font-size: .82rem;
+}
+
+.footer-contenido {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.3fr;
+  gap: 1.5rem;
+  padding-top: 2rem;
+  padding-bottom: 1.5rem;
+  align-items: start;
+}
+
+.footer-marca { display: flex; gap: .75rem; align-items: center; }
+.footer-logo {
+  width: 40px; height: 40px; flex-shrink: 0;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #ff8c42);
+  font-size: 1.2rem;
+}
+.footer-nombre { font-family: var(--font-display); font-weight: 800; color: #fff; font-size: 1rem; }
+.footer-desc { color: rgba(255,255,255,.65); line-height: 1.4; }
+
+.footer-enlaces { display: flex; flex-direction: column; gap: .35rem; align-items: flex-start; }
+.footer-enlaces button {
+  background: none; border: none; padding: 0;
+  color: rgba(255,255,255,.85); cursor: pointer; text-align: left;
+}
+.footer-enlaces button:hover { color: var(--accent); text-decoration: underline; }
+
+.footer-autor { display: flex; flex-direction: column; gap: .15rem; line-height: 1.4; }
+.footer-autor strong { color: #fff; font-family: var(--font-display); letter-spacing: .3px; font-size: .92rem; }
+.footer-etiqueta { font-size: .7rem; text-transform: uppercase; letter-spacing: .8px; color: var(--accent); font-weight: 700; }
+
+.footer-legal {
+  border-top: 1px solid rgba(255,255,255,.12);
+  text-align: center;
+  padding: .85rem 1rem;
+  font-size: .75rem;
+  color: rgba(255,255,255,.6);
+}
+
+@media (max-width: 720px) {
+  .footer-contenido { grid-template-columns: 1fr; gap: 1.1rem; }
+}
+
+/* Pantalla de error */
+.error-pantalla { text-align: center; padding: 4rem 1rem; }
+.error-pantalla .error-icono { font-size: 3rem; }
+.error-pantalla h2 { color: var(--titulo); margin: .5rem 0; }
+.error-pantalla p { color: var(--text-muted); margin-bottom: 1.25rem; }
+.error-pantalla .error-autor { font-size: .75rem; margin-top: 1.5rem; }

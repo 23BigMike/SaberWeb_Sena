@@ -2,17 +2,21 @@
 // No se envía nada a ningún servidor: los datos se quedan en el equipo del estudiante.
 import { aciertosPorPrueba, puntajeGlobal } from './puntaje.js'
 import { aciertosPorHabilidad } from '../data/habilidades.js'
+import { leer, escribir, borrar } from './almacenamiento.js'
 
-const CLAVE = 'saber11.historial.v1'
-const MAXIMO_INTENTOS = 50
+export const CLAVE_HISTORIAL = 'saber11.historial.v1'
+export const MAXIMO_INTENTOS = 50
+
+// Un intento guardado debe tener al menos estos datos; los dañados se descartan
+export const esIntentoValido = i =>
+  i && typeof i === 'object' &&
+  typeof i.fecha === 'string' && !Number.isNaN(Date.parse(i.fecha)) &&
+  Number.isFinite(i.total) && Number.isFinite(i.correctas) && Number.isFinite(i.porcentaje) &&
+  i.porPrueba && typeof i.porPrueba === 'object'
 
 export function obtenerHistorial() {
-  try {
-    const datos = JSON.parse(localStorage.getItem(CLAVE))
-    return Array.isArray(datos) ? datos : []
-  } catch {
-    return []
-  }
+  const datos = leer(CLAVE_HISTORIAL, [], Array.isArray)
+  return datos.filter(esIntentoValido)
 }
 
 export function guardarIntento(estadisticas) {
@@ -27,23 +31,22 @@ export function guardarIntento(estadisticas) {
     porPrueba,
     porHabilidad: aciertosPorHabilidad(estadisticas.respuestas),
     modo: estadisticas.config?.modo ?? 'estudio',
+    segundos: estadisticas.respuestas.reduce((s, r) => s + (r.segundos ?? 0), 0),
   }
 
   const historial = [intento, ...obtenerHistorial()].slice(0, MAXIMO_INTENTOS)
-  try {
-    localStorage.setItem(CLAVE, JSON.stringify(historial))
-  } catch {
-    // Si el navegador no permite guardar (modo privado, sin espacio), se ignora.
-  }
+  // Si el navegador no permite guardar (modo privado, sin espacio), se ignora.
+  escribir(CLAVE_HISTORIAL, historial)
   return historial
 }
 
+// Reemplaza el historial completo (se usa al importar un respaldo)
+export function guardarHistorial(historial) {
+  return escribir(CLAVE_HISTORIAL, historial.filter(esIntentoValido).slice(0, MAXIMO_INTENTOS))
+}
+
 export function borrarHistorial() {
-  try {
-    localStorage.removeItem(CLAVE)
-  } catch {
-    // ignorar
-  }
+  borrar(CLAVE_HISTORIAL)
 }
 
 // Resumen para mostrar en la portada
@@ -67,12 +70,21 @@ export function resumirHistorial(historial) {
     }
   }
 
+  // Tiempo promedio por pregunta (solo intentos que lo registraron)
+  const conTiempo = historial.filter(i => Number.isFinite(i.segundos) && i.segundos > 0)
+  const preguntasConTiempo = conTiempo.reduce((s, i) => s + i.total, 0)
+  const segundosPorPregunta = preguntasConTiempo
+    ? Math.round(conTiempo.reduce((s, i) => s + i.segundos, 0) / preguntasConTiempo)
+    : null
+
   return {
     intentos: historial.length,
     mejor: Math.max(...porcentajes),
     promedio: Math.round(porcentajes.reduce((a, b) => a + b, 0) / porcentajes.length),
     mejorGlobal: globales.length ? Math.max(...globales) : null,
     ultimos: historial.slice(0, 5),
+    respondidas: historial.reduce((s, i) => s + i.total, 0),
+    segundosPorPregunta,
     porPrueba,
     porHabilidad,
   }

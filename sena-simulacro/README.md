@@ -1,6 +1,8 @@
-# 🎓 Simulacro Saber 11° — SENA
+# 🎓 SaberWeb SENA — Simulacro Saber 11°
 
 Aplicación web interactiva para preparación de las Pruebas Saber 11° (ICFES).
+
+**Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · SENA
 
 ### 🌐 Pruébala en línea: **https://saber-web-sena.vercel.app**
 
@@ -21,12 +23,33 @@ npm run dev      # 2. Iniciar en http://localhost:5173
 | `npm run lint` | Revisa el código con ESLint |
 | `npm run validar` | Revisa que todas las preguntas estén bien construidas |
 | `npm test` | Ejecuta las pruebas automáticas (Vitest) |
+| `npm run cobertura` | Pruebas con informe de cobertura (`coverage/index.html`) |
 
 ## ✨ Características
 
 - 📝 **Banco de 600 preguntas** explicadas (120 por prueba), algunas con **tablas y gráficas**
 - 🎲 **Simulacro estándar**: 10 preguntas aleatorias, **2 de cada prueba**
-- 🎛️ **Practica a tu manera**: elige pruebas, dificultad, 10/20/30 preguntas y con o sin tiempo
+- 📝 **Simulacro completo tipo ICFES**: 50 preguntas en modo examen con reloj general de 50 minutos
+- 🎯 **Reto del día**: 5 preguntas diarias (una por prueba), iguales para todos, con racha
+- 🧭 **Guía del examen**: estructura, cálculo del puntaje, consejos por prueba y lista para el día del examen
+- 📝 **Notas personales** en cada pregunta y filtro "Con nota" en el banco
+- 🔊 **Lectura en voz alta** de la pregunta y sus opciones
+- ⚙️ **Ajustes de accesibilidad**: tamaño del texto, **alto contraste** y botón de escuchar
+- 📤 **Compartir resultado** (menú del celular o copiar)
+- 👋 **Bienvenida** en la primera visita y **ayuda de atajos** con la tecla `?`
+- 📶 **Aviso sin conexión** y estadísticas **imprimibles**
+- 🔒 **Cabeceras de seguridad** (CSP, anti-clickjacking) y **cobertura de pruebas** (`npm run cobertura`)
+- 🎛️ **Practica a tu manera**: elige pruebas, dificultad, 10/20/30/50 preguntas y con o sin tiempo
+- 📊 **Mis estadísticas**: evolución con meta de puntaje, tiempo por pregunta, aciertos por prueba y dificultad, banco visto y todas las habilidades
+- 🧠 **Repaso inteligente**: primero lo que fallaste, luego lo que nunca has visto
+- ⭐ **Preguntas guardadas**: márcalas en el simulacro, la revisión o el banco y practícalas juntas
+- 📖 **Banco de preguntas**: busca entre las 600 preguntas por texto, prueba, dificultad, habilidad, recurso o estado (guardadas, falladas, nunca vistas, acertadas), y estudia su explicación
+- 🔠 **Tamaño de texto** ajustable (3 tamaños) y **botón atrás** del navegador en todas las páginas
+- 🏆 **Logros y racha**: 12 logros con avance, racha de días seguidos y días practicados
+- 💾 **Respaldo del progreso**: descarga tu historial en un archivo y recupéralo en otro equipo
+- 🖨️ **Reporte imprimible**: imprime o guarda como PDF tus resultados con todas las explicaciones
+- ℹ️ **Acerca del proyecto**: autor, objetivos, módulos y tecnologías
+- 🛡️ **Manejo de errores**: si algo falla, la app se recupera sin perder tu progreso
 - 📝 **Modo examen**: como en el ICFES, sin ver si acertaste hasta el final (puedes cambiar tu respuesta antes de continuar)
 - 🧭 **Habilidades a reforzar**: muestra en qué competencias fallas más, con un consejo y un botón para practicarlas
 - ⏸️ **Pausar y continuar**: si sales o cierras la página, el simulacro se retoma donde ibas
@@ -48,11 +71,12 @@ npm run dev      # 2. Iniciar en http://localhost:5173
 
 | Prueba | Preguntas | Baja | Media | Alta |
 |--------|-----------|------|-------|------|
-| Lectura Crítica | 40 | 7 | 19 | 14 |
-| Matemáticas | 40 | 7 | 19 | 14 |
-| Sociales y Ciudadanas | 40 | 8 | 22 | 10 |
-| Ciencias Naturales | 40 | 9 | 21 | 10 |
-| Inglés | 40 | 12 | 19 | 9 |
+| Lectura Crítica | 120 | 22 | 61 | 37 |
+| Matemáticas | 120 | 23 | 62 | 35 |
+| Sociales y Ciudadanas | 120 | 16 | 71 | 33 |
+| Ciencias Naturales | 120 | 23 | 68 | 29 |
+| Inglés | 120 | 30 | 61 | 29 |
+| **Total** | **600** | **114** | **323** | **163** |
 
 Las 16 preguntas iniciales están basadas en los ejemplos explicados del ICFES. Las demás son **originales**, escritas con el formato y las competencias que describe la guía de orientación Saber 11 del ICFES.
 
@@ -72,11 +96,26 @@ src/
 │   ├── Quiz.jsx          ← Simulacro (temporizador, progreso)
 │   ├── QuestionCard.jsx  ← Pregunta, opciones, atajos y explicación
 │   ├── Recursos.jsx      ← Tablas y gráficas de las preguntas
-│   ├── Result.jsx        ← Resultados, puntaje estimado y revisión
-│   └── HabilidadesReforzar.jsx ← Habilidades con más errores y consejos
+│   ├── Result.jsx        ← Resultados, puntaje estimado, revisión e impresión
+│   ├── RevisionPregunta.jsx ← Pregunta completa con respuesta y explicación
+│   ├── HabilidadesReforzar.jsx ← Habilidades con más errores y consejos
+│   ├── BancoPreguntas.jsx ← Explorador del banco (búsqueda y filtros)
+│   ├── AcercaDe.jsx      ← Autor, objetivos, módulos y tecnologías
+│   ├── Estadisticas.jsx  ← Mis estadísticas (indicadores, gráficas, meta)
+│   ├── GraficaEvolucion.jsx ← Gráfica SVG de evolución con meta
+│   ├── BotonMarcar.jsx   ← Botón ⭐ para guardar preguntas
+│   ├── AvisoActualizacion.jsx ← Aviso de versión nueva
+│   ├── Logros.jsx        ← Racha de práctica y logros
+│   ├── RespaldoProgreso.jsx ← Descargar / importar el progreso
+│   ├── Footer.jsx        ← Pie de página con créditos del autor
+│   ├── ErrorBoundary.jsx ← Recuperación ante errores
+│   ├── PanelDocente.jsx  ← Panel del docente (Supabase)
+│   ├── UnirseGrupo.jsx   ← El estudiante se une a un grupo
+│   └── InstalarApp.jsx   ← Botón para instalar la PWA
 ├── data/
 │   ├── questions.js      ← Une todas las preguntas
 │   ├── banco/            ← Preguntas por prueba
+│   ├── autor.js          ← Datos del autor y del proyecto (créditos)
 │   ├── pruebas.js        ← Colores, iconos y opciones de práctica
 │   ├── habilidades.js    ← Habilidades de cada prueba y a cuál pertenece cada pregunta
 │   └── resumen.js        ← Totales calculados a partir del banco
@@ -84,7 +123,17 @@ src/
 │   ├── seleccion.js      ← Cómo se eligen y mezclan las preguntas
 │   ├── puntaje.js        ← Puntaje estimado al estilo ICFES
 │   ├── historial.js      ← Historial en el navegador
-│   └── enCurso.js        ← Simulacro sin terminar (para continuar después)
+│   ├── enCurso.js        ← Simulacro sin terminar (para continuar después)
+│   ├── almacenamiento.js ← Acceso seguro y validado a localStorage
+│   ├── useDatos.js       ← Hook que actualiza la pantalla cuando cambian los datos
+│   ├── seguimiento.js    ← Registro por pregunta y repaso inteligente
+│   ├── marcadas.js       ← Preguntas guardadas
+│   ├── preferencias.js   ← Meta de puntaje y tamaño de texto
+│   ├── logros.js         ← Logros y racha calculados del historial
+│   ├── respaldo.js       ← Exportar / importar el historial
+│   ├── busqueda.js       ← Búsqueda, filtros y paginación del banco
+│   ├── grupo.js          ← Grupo del docente y envío de resultados
+│   └── resumenGrupo.js   ← Estadísticas del grupo para el docente
 ├── styles/               ← Estilos por componente (Global.css tiene el tema)
 ├── test/                 ← Configuración de las pruebas
 ├── App.jsx
@@ -164,3 +213,7 @@ El panel es opcional: sin configurarlo, la app funciona igual y guarda todo solo
    VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
    ```
 4. En Vercel, agregar esas dos mismas variables en **Settings → Environment Variables** y volver a publicar.
+
+---
+
+© 2026 **MIGUEL ANGEL NARVAEZ MONTUFAR**. Todos los derechos reservados. Más documentación en [`../docs`](../docs/).

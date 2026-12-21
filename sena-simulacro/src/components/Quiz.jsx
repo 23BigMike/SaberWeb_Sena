@@ -24,6 +24,7 @@ function estadoInicial(config, preguntasFijas, guardado) {
       indice: guardado.indice,
       respuestas: guardado.respuestas,
       seleccion: guardado.seleccion ?? null,
+      restante: guardado.restante ?? guardado.config?.tiempoTotal ?? null,
     }
   }
   return {
@@ -33,8 +34,28 @@ function estadoInicial(config, preguntasFijas, guardado) {
     indice: 0,
     respuestas: [],
     seleccion: null,
+    restante: config.tiempoTotal ?? null,
   }
 }
+
+// Respuesta guardada para los resultados
+function crearRespuesta(q, seleccionada, segundos = 0) {
+  return {
+    preguntaId: q.id,
+    enunciado: q.enunciado,
+    prueba: q.prueba,
+    dificultad: q.dificultad,
+    habilidad: habilidadDe(q.id),
+    correcta: seleccionada === q.respuestaCorrecta,
+    seleccionada,
+    respuestaCorrecta: q.respuestaCorrecta,
+    // Segundos que tardó (máximo 10 minutos, por si dejó la pestaña abierta)
+    segundos: Math.min(segundos, 600),
+  }
+}
+
+// mm:ss
+const reloj = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 
 export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFijas, guardado, onFinalizar, onSalir }) {
   const [inicial] = useState(() => estadoInicial(configProp, preguntasFijas, guardado))
@@ -43,9 +64,13 @@ export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFi
   const [respuestas, setRespuestas] = useState(inicial.respuestas) // {preguntaId, correcta, seleccionada, ...}
   const [seleccion, setSeleccion]   = useState(inicial.seleccion)  // letra elegida en la pregunta actual
   const [tiempo, setTiempo]         = useState(TIEMPO_POR_PREGUNTA)
+  // Simulacro completo: un solo reloj para todo el simulacro (en segundos)
+  const tiempoTotal = config.tiempoTotal ?? null
+  const [restante, setRestante]     = useState(inicial.restante)
   const avanzando = useRef(false) // evita saltar dos preguntas con un doble clic
+  const inicioPregunta = useRef(0) // para medir cuánto tarda en cada pregunta (se fija al mostrarla)
 
-  const conTiempo = config.conTiempo !== false
+  const conTiempo = config.conTiempo !== false && !tiempoTotal
   const modoExamen = config.modo === 'examen'
   const preguntaActual = preguntas[indice]
   // En modo estudio la pregunta queda cerrada al elegir; en modo examen se puede cambiar hasta continuar
@@ -57,37 +82,33 @@ export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFi
   // Guarda el avance para poder continuar después
   useEffect(() => {
     if (!preguntas.length) return
-    guardarEnCurso({ config, esRepaso, preguntas, indice, respuestas, seleccion })
-  }, [config, esRepaso, preguntas, indice, respuestas, seleccion])
+    guardarEnCurso({ config, esRepaso, preguntas, indice, respuestas, seleccion, restante })
+  }, [config, esRepaso, preguntas, indice, respuestas, seleccion, restante])
+
+  const terminar = useCallback((todas) => {
+    borrarEnCurso()
+    const totalCorrectas = todas.filter(r => r.correcta).length
+    onFinalizar({
+      total: preguntas.length,
+      correctas: totalCorrectas,
+      incorrectas: preguntas.length - totalCorrectas,
+      respuestas: todas,
+      preguntas,
+      porcentaje: Math.round((totalCorrectas / preguntas.length) * 100),
+      config,
+      esRepaso,
+    })
+  }, [preguntas, onFinalizar, config, esRepaso])
 
   const handleSiguiente = useCallback((seleccionada) => {
     if (avanzando.current) return
     avanzando.current = true
 
-    const nuevasRespuestas = [...respuestas, {
-      preguntaId: preguntaActual.id,
-      enunciado: preguntaActual.enunciado,
-      prueba: preguntaActual.prueba,
-      dificultad: preguntaActual.dificultad,
-      habilidad: habilidadDe(preguntaActual.id),
-      correcta: seleccionada === preguntaActual.respuestaCorrecta,
-      seleccionada,
-      respuestaCorrecta: preguntaActual.respuestaCorrecta,
-    }]
+    const segundos = Math.round((Date.now() - inicioPregunta.current) / 1000)
+    const nuevasRespuestas = [...respuestas, crearRespuesta(preguntaActual, seleccionada, segundos)]
 
     if (indice + 1 >= preguntas.length) {
-      borrarEnCurso()
-      const totalCorrectas = nuevasRespuestas.filter(r => r.correcta).length
-      onFinalizar({
-        total: preguntas.length,
-        correctas: totalCorrectas,
-        incorrectas: preguntas.length - totalCorrectas,
-        respuestas: nuevasRespuestas,
-        preguntas,
-        porcentaje: Math.round((totalCorrectas / preguntas.length) * 100),
-        config,
-        esRepaso,
-      })
+      terminar(nuevasRespuestas)
       return
     }
 
@@ -95,10 +116,32 @@ export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFi
     setIndice(i => i + 1)
     setSeleccion(null)
     setTiempo(TIEMPO_POR_PREGUNTA)
-  }, [indice, preguntas, preguntaActual, respuestas, onFinalizar, config, esRepaso])
+  }, [indice, preguntas, preguntaActual, respuestas, terminar])
+
+  // Reloj general del simulacro completo (sigue corriendo aunque ya haya respondido)
+  useEffect(() => {
+    if (!tiempoTotal || restante <= 0) return
+    const id = setTimeout(() => setRestante(t => t - 1), 1000)
+    return () => clearTimeout(id)
+  }, [tiempoTotal, restante])
+
+  // Se acabó el tiempo total: se guarda lo marcado en la pregunta actual y el resto queda sin responder
+  useEffect(() => {
+    if (!tiempoTotal || restante > 0) return
+    const id = setTimeout(() => {
+      if (avanzando.current) return
+      avanzando.current = true
+      const pendientes = preguntas.slice(indice).map((q, i) => crearRespuesta(q, i === 0 ? seleccion : null))
+      terminar([...respuestas, ...pendientes])
+    }, 1800)
+    return () => clearTimeout(id)
+  }, [tiempoTotal, restante, preguntas, indice, seleccion, respuestas, terminar])
 
   // Al cambiar de pregunta se permite avanzar de nuevo
-  useEffect(() => { avanzando.current = false }, [indice])
+  useEffect(() => {
+    avanzando.current = false
+    inicioPregunta.current = Date.now()
+  }, [indice])
 
   // Temporizador: en modo estudio se detiene al responder
   useEffect(() => {
@@ -154,7 +197,15 @@ export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFi
             </div>
           </div>
 
-          {conTiempo ? (
+          {tiempoTotal ? (
+            <div
+              className={`quiz-timer quiz-timer-total ${restante <= 60 ? 'danger' : restante <= 300 ? 'warning' : ''}`}
+              aria-label={`Tiempo restante del simulacro: ${Math.floor(restante / 60)} minutos y ${restante % 60} segundos`}
+            >
+              <span className="timer-icon" aria-hidden="true">⏳</span>
+              {reloj(Math.max(restante, 0))}
+            </div>
+          ) : conTiempo ? (
             <div className={`quiz-timer ${timerClass}`} aria-label={`Tiempo restante: ${tiempo} segundos`}>
               <span className="timer-icon" aria-hidden="true">⏱</span>
               {String(tiempo).padStart(2, '0')}s
@@ -184,6 +235,13 @@ export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFi
 
         <div className="sr-only" aria-live="assertive">{avisoTiempo}</div>
 
+        {tiempoTotal && restante <= 0 && (
+          <div className="aviso-tiempo animate-fade" role="alert">
+            <span aria-hidden="true">⏰</span> ¡Se acabó el tiempo del simulacro! Calculando tus resultados…
+          </div>
+        )}
+        {tiempoTotal && restante > 0 && restante === 300 && <div className="sr-only" role="status">Quedan 5 minutos</div>}
+
         {/* Aviso tiempo agotado */}
         {tiempoAgotado && (
           <div className="aviso-tiempo animate-fade">
@@ -200,7 +258,7 @@ export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFi
           totalPreguntas={preguntas.length}
           modoExamen={modoExamen}
           seleccionada={seleccion}
-          bloqueada={tiempoAgotado}
+          bloqueada={tiempoAgotado || (Boolean(tiempoTotal) && restante <= 0)}
           onSeleccionar={setSeleccion}
           onSiguiente={() => handleSiguiente(seleccion)}
         />

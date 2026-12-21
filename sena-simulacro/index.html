@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simulacro Saber 11° | SENA</title>
+    <title>SaberWeb SENA · Simulacro Saber 11°</title>
+    <meta name="author" content="MIGUEL ANGEL NARVAEZ MONTUFAR" />
+    <meta name="application-name" content="SaberWeb SENA" />
     <meta name="description" content="Practica gratis para las Pruebas Saber 11 (ICFES): simulacros con temporizador, 600 preguntas explicadas, puntaje estimado de 0 a 500, repaso de errores e historial de progreso." />
 
     <!-- Iconos y app instalable -->
@@ -28,13 +30,19 @@
     <meta name="twitter:description" content="Simulacros con temporizador, preguntas explicadas, puntaje estimado de 0 a 500 y repaso de errores." />
     <meta name="twitter:image" content="https://saber-web-sena.vercel.app/og-image.png" />
 
-    <!-- Tema claro/oscuro antes de pintar la página (evita un destello blanco) -->
+    <!-- Tema claro/oscuro y tamaño de texto antes de pintar la página (evita un destello) -->
     <script>
       (function () {
         var tema
         try { tema = localStorage.getItem('saber11.tema') } catch (e) { /* sin almacenamiento */ }
         if (!tema) tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'
         document.documentElement.dataset.tema = tema
+        // Tamaño del texto elegido por el estudiante
+        try {
+          var pref = JSON.parse(localStorage.getItem('saber11.preferencias.v1') || '{}')
+          if (pref && pref.texto) document.documentElement.dataset.texto = pref.texto
+          if (pref && pref.contraste) document.documentElement.dataset.contraste = 'alto'
+        } catch (e) { /* sin preferencias */ }
       })()
     </script>
 

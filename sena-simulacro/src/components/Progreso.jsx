@@ -1,8 +1,12 @@
 import { useState } from 'react'
+import { obtenerMarcadas, CLAVE_MARCADAS } from '../utils/marcadas.js'
+import { useDatos } from '../utils/useDatos.js'
 import { obtenerHistorial, borrarHistorial, resumirHistorial } from '../utils/historial.js'
 import { PRUEBAS, getPrueba } from '../data/pruebas.js'
 import { habilidadesAReforzar } from '../data/habilidades.js'
 import HabilidadesReforzar from './HabilidadesReforzar.jsx'
+import Logros from './Logros.jsx'
+import RespaldoProgreso from './RespaldoProgreso.jsx'
 import '../styles/Progreso.css'
 
 const formatoFecha = new Intl.DateTimeFormat('es-CO', {
@@ -13,11 +17,14 @@ function colorPorcentaje(pct) {
   return pct >= 70 ? '#22c55e' : pct >= 50 ? '#3b82f6' : '#f59e0b'
 }
 
+const CLAVES_MARCADAS = [CLAVE_MARCADAS]
+
 // Sección "Tu progreso" de la portada. Solo aparece si hay intentos guardados.
-export default function Progreso({ onPracticar }) {
+export default function Progreso({ onPracticar, onRepasoInteligente, onPracticarMarcadas, onEstadisticas }) {
   const [historial, setHistorial] = useState(obtenerHistorial)
   const [confirmando, setConfirmando] = useState(false)
   const resumen = resumirHistorial(historial)
+  const marcadas = useDatos(obtenerMarcadas, CLAVES_MARCADAS)
 
   if (!resumen) return null
 
@@ -40,6 +47,17 @@ export default function Progreso({ onPracticar }) {
         <p className="section-subtitle">Se guarda solo en este navegador</p>
 
         <div className="progreso-card animate-fade">
+          {onRepasoInteligente && (
+            <div className="progreso-acciones">
+              <button className="progreso-accion principal" onClick={() => onRepasoInteligente(10)}>
+                🧠 Repaso inteligente
+              </button>
+              <button className="progreso-accion" onClick={onPracticarMarcadas} disabled={!marcadas.length}>
+                ⭐ Practicar guardadas ({marcadas.length})
+              </button>
+              <button className="progreso-accion" onClick={onEstadisticas}>📊 Ver estadísticas completas</button>
+            </div>
+          )}
           <div className="progreso-stats">
             <div className="progreso-stat">
               <div className="progreso-num">{resumen.intentos}</div>
@@ -101,6 +119,8 @@ export default function Progreso({ onPracticar }) {
             </div>
           </div>
 
+          <Logros historial={historial} />
+
           {aReforzar.length > 0 && (
             <div className="progreso-habilidades">
               <HabilidadesReforzar
@@ -112,6 +132,7 @@ export default function Progreso({ onPracticar }) {
           )}
 
           <div className="progreso-borrar">
+            <RespaldoProgreso onImportado={setHistorial} />
             {confirmando ? (
               <>
                 <span>¿Borrar todo tu historial? No se puede deshacer.</span>

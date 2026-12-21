@@ -20,7 +20,19 @@ export const TIEMPO_POR_PREGUNTA = 60
 export const PREGUNTAS_POR_SIMULACRO = 10
 
 // Opciones de práctica que puede elegir el estudiante
-export const CANTIDADES = [10, 20, 30]
+export const CANTIDADES = [10, 20, 30, 50]
+
+// Simulacro completo tipo ICFES: 10 preguntas de cada prueba, modo examen
+// y un solo reloj de 50 minutos para todo el simulacro (60 s en promedio por pregunta).
+export const CONFIG_COMPLETO = {
+  pruebas: Object.keys(PRUEBAS),
+  dificultad: 'Todas',
+  cantidad: 50,
+  conTiempo: false,
+  tiempoTotal: 50 * 60,
+  modo: 'examen',
+}
+
 export const DIFICULTADES = ['Todas', 'Baja', 'Media', 'Alta']
 
 // Modo estudio: explicación después de cada pregunta.

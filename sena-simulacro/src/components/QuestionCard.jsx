@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { getPrueba } from '../data/pruebas.js'
 import Recursos from './Recursos.jsx'
+import BotonMarcar from './BotonMarcar.jsx'
+import LeerEnVozAlta from './LeerEnVozAlta.jsx'
 import '../styles/questionCard.css'
 
 const DIFICULTAD_CONFIG = {
@@ -93,6 +95,7 @@ export default function QuestionCard({
         >
           <span aria-hidden="true">{dif.punto}</span> Dificultad {dif.label.toLowerCase()}
         </span>
+        <span className="question-badges-fin"><LeerEnVozAlta pregunta={pregunta} /><BotonMarcar preguntaId={pregunta.id} /></span>
       </div>
 
       {/* Contexto */}

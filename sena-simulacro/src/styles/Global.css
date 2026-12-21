@@ -188,3 +188,23 @@ h1, h2, h3, h4, h5 {
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================
+   TAMAÑO DEL TEXTO (preferencia del estudiante)
+   ============================ */
+:root[data-texto="grande"]     { font-size: 112.5%; }
+:root[data-texto="muy-grande"] { font-size: 125%; }
+
+/* Aviso de versión nueva */
+.aviso-actualizacion {
+  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 2000;
+  display: flex; align-items: center; gap: .75rem;
+  background: var(--primary-dark); color: #fff; padding: .7rem 1rem;
+  border-radius: var(--radius-md); box-shadow: var(--shadow-xl); font-size: .85rem;
+  animation: fadeIn .3s ease both;
+}
+.aviso-actualizacion button {
+  background: var(--accent); color: var(--primary-dark); border: none; border-radius: 8px;
+  padding: .35rem .8rem; font-weight: 800; cursor: pointer;
+}
+.aviso-actualizacion .cerrar { background: none; color: rgba(255,255,255,.7); padding: .2rem .4rem; }

@@ -4,3 +4,4 @@ dist
 # Claves locales de Supabase (no se suben)
 .env.local
 .env.*.local
+coverage

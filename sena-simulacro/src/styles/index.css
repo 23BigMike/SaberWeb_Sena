@@ -41,3 +41,116 @@
   .hide-mobile { display: none !important; }
   .text-sm-small { font-size: .85rem !important; }
 }
+
+/* Botón ⭐ para guardar la pregunta */
+.question-badges-fin { margin-left: auto; }
+.btn-marcar {
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .28rem .7rem; border-radius: 999px;
+  border: 1px solid var(--borde); background: var(--bg-card);
+  color: var(--text-muted); font-size: .75rem; font-weight: 700; cursor: pointer;
+  transition: var(--trans-fast);
+}
+.btn-marcar:hover { border-color: var(--accent); color: var(--accent-dark); }
+.btn-marcar.marcada { background: rgba(245,166,35,.15); border-color: var(--accent); color: var(--accent-dark); }
+:root[data-tema="oscuro"] .btn-marcar.marcada { color: #ffd166; }
+.btn-marcar.compacto { padding: .2rem .45rem; }
+.revision-acciones { display: flex; justify-content: flex-end; margin-top: .6rem; }
+
+/* ============================
+   VERSIÓN 5 — Componentes compartidos
+   ============================ */
+
+/* Ventanas (diálogos) */
+.dialogo-fondo {
+  position: fixed; inset: 0; z-index: 3000; background: rgba(8,15,30,.6);
+  display: grid; place-items: center; padding: 1rem; animation: fadeIn .2s ease both;
+}
+.dialogo {
+  width: 100%; background: var(--bg-card); color: var(--text-main);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); padding: 1.25rem 1.4rem 1.4rem;
+  max-height: 90vh; overflow: auto;
+}
+.dialogo-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .9rem; }
+.dialogo-cabecera h2 { font-size: 1.15rem; color: var(--titulo); }
+.dialogo-cerrar { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--text-muted); padding: .2rem .4rem; }
+.atajos-tabla { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.atajos-tabla td { padding: .5rem .3rem; border-bottom: 1px solid var(--borde-suave); }
+.atajos-tabla td:first-child { white-space: nowrap; width: 40%; }
+.atajos-tabla kbd { margin-right: .25rem; }
+
+/* Bienvenida */
+.bienvenida { text-align: center; }
+.bienvenida-icono { font-size: 3rem; margin-bottom: .5rem; }
+.bienvenida p { color: var(--text-muted); font-size: .92rem; }
+.bienvenida-puntos { display: flex; justify-content: center; gap: .4rem; margin: 1rem 0; }
+.bienvenida-puntos span { width: 8px; height: 8px; border-radius: 50%; background: var(--borde); }
+.bienvenida-puntos span.activo { background: var(--accent); width: 22px; border-radius: 4px; }
+.bienvenida-acciones { display: flex; justify-content: center; align-items: center; gap: .75rem; }
+.bienvenida-siguiente { margin: 0; padding: .7rem 1.4rem; font-size: .95rem; }
+.bienvenida .bienvenida-autor { margin-top: 1rem; font-size: .72rem; }
+
+/* Panel de ajustes */
+.ajustes { position: relative; }
+.ajustes-panel {
+  position: absolute; right: 0; top: calc(100% + .5rem); z-index: 1100; width: 260px;
+  background: var(--bg-card); color: var(--text-main); border: 1px solid var(--borde);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-xl); padding: .9rem; text-align: left;
+}
+.ajustes-titulo { font-weight: 800; color: var(--titulo); margin-bottom: .6rem; }
+.ajustes-grupo { border: none; margin-bottom: .6rem; }
+.ajustes-grupo legend { font-size: .75rem; font-weight: 700; color: var(--text-muted); margin-bottom: .35rem; }
+.ajustes-opciones { display: flex; gap: .4rem; }
+.ajustes-opcion {
+  flex: 1; padding: .35rem; border-radius: 8px; border: 2px solid var(--borde);
+  background: var(--bg-light); color: var(--text-main); font-weight: 800; cursor: pointer;
+}
+.ajustes-opcion.activo { border-color: var(--primary-light); background: rgba(38,87,168,.12); }
+.ajustes-interruptor { display: flex; align-items: center; gap: .5rem; font-size: .84rem; padding: .35rem 0; cursor: pointer; }
+.ajustes-interruptor input { width: 1.05rem; height: 1.05rem; accent-color: var(--primary-light); }
+.ajustes-enlace {
+  margin-top: .5rem; width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--borde-suave);
+  padding: .6rem 0 0; color: var(--primary-light); font-weight: 700; font-size: .82rem; cursor: pointer;
+}
+:root[data-tema="oscuro"] .ajustes-enlace { color: #8fb4ff; }
+
+/* Notas personales */
+.nota-pregunta { width: 100%; margin-top: .4rem; }
+.nota-etiqueta { display: block; font-size: .78rem; font-weight: 800; color: var(--titulo); margin-bottom: .3rem; }
+.nota-pregunta textarea {
+  width: 100%; border: 1px solid var(--borde); border-radius: var(--radius-sm); padding: .55rem .7rem;
+  background: var(--bg-light); color: var(--text-main); resize: vertical; font-size: .86rem;
+}
+.nota-acciones { display: flex; justify-content: flex-end; align-items: center; gap: .4rem; margin-top: .4rem; }
+.nota-contador { margin-right: auto; font-size: .72rem; color: var(--text-muted); }
+.nota-guardada {
+  background: rgba(245,166,35,.08); border: 1px dashed rgba(245,166,35,.5); border-radius: var(--radius-sm); padding: .55rem .7rem;
+}
+.nota-guardada p { font-size: .86rem; white-space: pre-wrap; margin-bottom: .4rem; }
+.revision-acciones { flex-wrap: wrap; gap: .4rem; align-items: flex-start; }
+
+/* Sin conexión */
+.estado-conexion {
+  background: #fef3c7; color: #78350f; text-align: center; font-size: .82rem; font-weight: 600;
+  padding: .45rem 1rem; border-bottom: 1px solid #fcd34d;
+}
+
+/* ============================
+   ALTO CONTRASTE (preferencia del estudiante)
+   ============================ */
+:root[data-contraste="alto"] {
+  --text-main: #000; --text-muted: #1a1a1a; --text-light: #222; --titulo: #000;
+  --borde: #000; --borde-suave: #444; --bg-main: #fff; --bg-card: #fff; --bg-light: #f2f2f2;
+  --primary-light: #0033a0;
+}
+:root[data-contraste="alto"][data-tema="oscuro"] {
+  --text-main: #fff; --text-muted: #f0f0f0; --text-light: #e0e0e0; --titulo: #fff;
+  --borde: #fff; --borde-suave: #bbb; --bg-main: #000; --bg-card: #000; --bg-light: #111;
+  --primary-light: #9cc2ff;
+}
+:root[data-contraste="alto"] button,
+:root[data-contraste="alto"] .question-card,
+:root[data-contraste="alto"] .est-card,
+:root[data-contraste="alto"] .banco-item { border-width: 2px; }
+:root[data-contraste="alto"] :focus-visible { outline: 4px solid #ff0; outline-offset: 2px; }
+:root[data-contraste="alto"] a { text-decoration: underline; }

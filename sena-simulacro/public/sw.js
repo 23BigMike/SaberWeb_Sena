@@ -1,8 +1,9 @@
 // sw.js — Permite usar la app sin internet.
+// SaberWeb SENA · Autor: MIGUEL ANGEL NARVAEZ MONTUFAR
 // - Páginas: primero la red (para recibir actualizaciones); si no hay conexión, la copia guardada.
 // - Archivos (código, estilos, imágenes, fuentes): la copia guardada, actualizándola en segundo plano.
 
-const VERSION = 'saber11-v2'
+const VERSION = 'saber11-v5'
 const INICIALES = ['./', './index.html', './manifest.webmanifest', './favicon.svg', './icons/icon-192.png']
 
 self.addEventListener('install', (evento) => {

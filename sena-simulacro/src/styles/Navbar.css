@@ -91,3 +91,26 @@
   line-height: 1;
 }
 .navbar-tema:hover { background: rgba(255,255,255,.2); }
+
+/* Enlaces a Banco de preguntas y Acerca del proyecto */
+.navbar-enlace { cursor: pointer; font: inherit; font-size: .75rem; }
+.navbar-enlace:hover,
+.navbar-enlace.activo { background: rgba(255,255,255,.24); border-color: rgba(255,255,255,.4); }
+.navbar-brand-wrapper.clicable { cursor: pointer; }
+
+@media (max-width: 420px) {
+  .navbar-subtitle { display: none; }
+  .navbar-badges { gap: .3rem; }
+  .navbar-badge { padding: .3rem .45rem; }
+}
+
+/* Tamaño del texto */
+.navbar-texto { font-weight: 800; letter-spacing: -.5px; }
+.navbar-texto small { font-size: .7em; }
+
+@media (max-width: 720px) {
+  .navbar-badges { flex-wrap: wrap; justify-content: flex-end; }
+}
+@media (max-width: 420px) {
+  .navbar-icfes-badge { display: none; }
+}

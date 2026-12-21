@@ -1,0 +1,121 @@
+/* ========================
+   BANCO.CSS — Explorador del banco de preguntas
+   ======================== */
+
+.banco-page, .acerca-page { padding: 2rem 0 1rem; flex: 1; }
+
+.banco-volver {
+  background: none; border: none; cursor: pointer;
+  color: var(--primary-light); font-weight: 700; font-size: .85rem;
+  padding: 0; margin-bottom: 1rem;
+}
+:root[data-tema="oscuro"] .banco-volver { color: #8fb4ff; }
+.banco-volver:hover { text-decoration: underline; }
+
+.banco-titulo { font-size: 1.7rem; }
+
+.banco-filtros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.banco-busqueda { grid-column: 1 / -1; }
+.banco-campo { display: flex; flex-direction: column; gap: .25rem; font-size: .75rem; font-weight: 700; color: var(--text-muted); }
+.banco-campo input,
+.banco-campo select {
+  padding: .55rem .7rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radius-sm);
+  background: var(--bg-light);
+  color: var(--text-main);
+  font-size: .88rem;
+  font-weight: 500;
+  min-width: 0;
+}
+.banco-campo input:focus, .banco-campo select:focus { border-color: var(--primary-light); }
+
+.banco-resumen {
+  display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center;
+  margin: 1rem 0; font-size: .8rem; color: var(--text-muted);
+  scroll-margin-top: 80px;
+}
+.banco-resumen strong { color: var(--titulo); font-size: 1rem; }
+.banco-dif { padding: .1rem .5rem; border-radius: 99px; font-weight: 700; }
+.dif-baja  { background: rgba(34,197,94,.12); color: #15803d; }
+.dif-media { background: rgba(245,158,11,.14); color: #b45309; }
+.dif-alta  { background: rgba(239,68,68,.1); color: #dc2626; }
+
+.banco-limpiar, .banco-practicar {
+  border-radius: 8px; padding: .3rem .7rem; font-size: .78rem; font-weight: 700; cursor: pointer;
+}
+.banco-limpiar { background: none; border: 1px solid var(--borde); color: var(--text-muted); }
+.banco-practicar { background: var(--accent); border: 1px solid var(--accent); color: var(--primary-dark); margin-left: auto; }
+
+.banco-lista { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+.banco-item {
+  background: var(--bg-card);
+  border: 1px solid var(--borde);
+  border-left: 4px solid;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.banco-item.abierta { box-shadow: var(--shadow-md); }
+.banco-item .revision { margin: 0; padding: 0 1rem 1rem; }
+
+.banco-toggle {
+  width: 100%; display: flex; gap: .75rem; align-items: center;
+  background: none; border: none; padding: .85rem 1rem;
+  text-align: left; cursor: pointer; color: var(--text-main);
+}
+.banco-id {
+  flex-shrink: 0; min-width: 48px; text-align: center;
+  font-weight: 800; font-size: .75rem; padding: .3rem .4rem; border-radius: 8px;
+}
+.banco-info { flex: 1; display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.banco-enunciado { font-weight: 600; font-size: .9rem; line-height: 1.4; }
+.banco-meta { font-size: .72rem; color: var(--text-muted); }
+.banco-flecha { color: var(--text-light); font-size: .75rem; }
+
+.banco-vacio {
+  text-align: center; padding: 2.5rem 1rem; color: var(--text-muted);
+  background: var(--bg-card); border-radius: var(--radius-lg); border: 1px dashed var(--borde);
+}
+
+.banco-paginas {
+  display: flex; justify-content: center; align-items: center; gap: 1rem;
+  margin-top: 1.25rem; font-size: .85rem; color: var(--text-muted);
+}
+.banco-paginas button {
+  padding: .5rem 1rem; border-radius: var(--radius-sm);
+  border: 1px solid var(--borde); background: var(--bg-card); color: var(--text-main);
+  font-weight: 700; cursor: pointer;
+}
+.banco-paginas button:disabled { opacity: .45; cursor: default; }
+
+@media (max-width: 720px) {
+  .banco-filtros { grid-template-columns: 1fr 1fr; }
+  .banco-practicar { margin-left: 0; }
+}
+
+/* Estado del estudiante y botón ⭐ en cada pregunta */
+.banco-item { position: relative; }
+.banco-toggle { padding-right: 5.5rem; }
+.banco-marcar { position: absolute; top: .8rem; right: 2.4rem; }
+.banco-meta strong { color: var(--text-main); font-weight: 700; }
+.banco-filtros { grid-template-columns: repeat(5, 1fr); }
+.banco-resumen .banco-practicar + .banco-practicar { margin-left: 0; }
+@media (max-width: 720px) {
+  .banco-filtros { grid-template-columns: 1fr 1fr; }
+}
+/* Las columnas no crecen con el texto de las opciones (evita que los filtros se salgan) */
+.banco-filtros { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.banco-campo input, .banco-campo select { width: 100%; }
+@media (max-width: 720px) {
+  .banco-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

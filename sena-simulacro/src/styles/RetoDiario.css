@@ -1,0 +1,22 @@
+/* ========================
+   RETODIARIO.CSS — Tarjeta del reto del día
+   ======================== */
+.reto-diario { padding: 1.5rem 0 0; }
+.reto-card {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: 1.1rem 1.25rem; border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(245,166,35,.14), rgba(255,140,66,.06));
+  border: 1px solid rgba(245,166,35,.4); box-shadow: var(--shadow-sm);
+}
+.reto-card.completado { background: linear-gradient(135deg, rgba(34,197,94,.12), rgba(34,197,94,.04)); border-color: rgba(34,197,94,.4); }
+.reto-icono { font-size: 2rem; }
+.reto-info { flex: 1; min-width: 220px; }
+.reto-info h2 { font-size: 1.05rem; color: var(--titulo); margin-bottom: .2rem; }
+.reto-info p { font-size: .85rem; color: var(--text-muted); }
+.reto-racha { display: inline-block; margin-top: .35rem; font-size: .75rem; font-weight: 700; color: var(--accent-dark); }
+:root[data-tema="oscuro"] .reto-racha { color: #ffd166; }
+.reto-boton {
+  padding: .65rem 1.2rem; border-radius: var(--radius-md); border: none; cursor: pointer;
+  background: var(--accent); color: var(--primary-dark); font-weight: 800; font-size: .9rem;
+}
+.reto-boton:hover { filter: brightness(1.05); transform: translateY(-1px); }

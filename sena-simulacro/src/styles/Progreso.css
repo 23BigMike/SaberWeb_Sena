@@ -187,3 +187,13 @@
   padding-top: 1.5rem;
   border-top: 1px solid var(--borde);
 }
+
+/* Accesos rápidos de "Tu progreso" */
+.progreso-acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.progreso-accion {
+  padding: .55rem .95rem; border-radius: var(--radius-md); font-weight: 700; font-size: .82rem; cursor: pointer;
+  border: 2px solid var(--borde); background: var(--bg-card); color: var(--text-main);
+}
+.progreso-accion:hover:not(:disabled) { border-color: var(--primary-light); }
+.progreso-accion.principal { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border-color: transparent; }
+.progreso-accion:disabled { opacity: .5; cursor: default; }

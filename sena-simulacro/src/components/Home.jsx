@@ -4,6 +4,7 @@ import Progreso from './Progreso.jsx'
 import Configurador from './Configurador.jsx'
 import UnirseGrupo from './UnirseGrupo.jsx'
 import InstalarApp from './InstalarApp.jsx'
+import RetoDiario from './RetoDiario.jsx'
 import { HAY_SUPABASE } from '../utils/conexion.js'
 import '../styles/Home.css'
 
@@ -14,11 +15,14 @@ const features = [
   { icono: '💡', bg: 'rgba(34,197,94,.1)',  color: '#16a34a',   titulo: 'Retroalimentación',      desc: 'Explicación de cada respuesta, revisión al final y repaso de las preguntas que fallaste.' },
   { icono: '📝', bg: 'rgba(37,99,235,.1)',  color: '#1d4ed8',   titulo: 'Modo examen',            desc: 'Responde como en el ICFES, sin ver si acertaste, y revisa todo al final.' },
   { icono: '🧭', bg: 'rgba(142,68,173,.1)', color: '#8e44ad',   titulo: 'Habilidades a reforzar', desc: 'Descubre en qué habilidades fallas más y practícalas con un clic.' },
+  { icono: '🧠', bg: 'rgba(245,166,35,.12)', color: '#d4891a',  titulo: 'Repaso inteligente',     desc: 'Practica primero lo que fallaste y lo que nunca has visto. Cada repaso ataca lo que más necesitas.' },
+  { icono: '📊', bg: 'rgba(59,130,246,.1)', color: '#2563eb',   titulo: 'Estadísticas completas', desc: 'Evolución de tus resultados, meta de puntaje, tiempo por pregunta y avance en el banco.' },
+  { icono: '📖', bg: 'rgba(34,197,94,.1)',  color: '#16a34a',   titulo: 'Banco de preguntas',     desc: 'Busca y estudia cualquiera de las preguntas, guarda las difíciles con ⭐ y practícalas.' },
 ]
 
 const formatoFecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 
-export default function Home({ onIniciar, enCurso, onContinuar, onDescartar, onPracticar }) {
+export default function Home({ onIniciar, enCurso, onContinuar, onDescartar, onPracticar, onRepasoInteligente, onPracticarMarcadas, onEstadisticas, onRetoDiario, onCompleto, onGuia }) {
   return (
     <div className="home-page">
       {/* Hero */}
@@ -61,12 +65,30 @@ export default function Home({ onIniciar, enCurso, onContinuar, onDescartar, onP
             Comenzar Simulacro
           </button>
 
+          {(onCompleto || onGuia) && (
+            <div className="hero-secundarios">
+              {onCompleto && (
+                <button className="btn-hero-secundario" onClick={onCompleto}>
+                  <span aria-hidden="true">📝</span> Simulacro completo tipo ICFES <small>50 preguntas · 50 min</small>
+                </button>
+              )}
+              {onGuia && (
+                <button className="btn-hero-secundario" onClick={onGuia}>
+                  <span aria-hidden="true">🧭</span> Guía del examen
+                </button>
+              )}
+            </div>
+          )}
+
           <InstalarApp />
         </div>
       </section>
 
       {/* Unirse al grupo del docente (solo si la app tiene conexión configurada) */}
       {HAY_SUPABASE && <UnirseGrupo />}
+
+      {/* Reto del día */}
+      {onRetoDiario && <RetoDiario onEmpezar={onRetoDiario} />}
 
       {/* Simulacro sin terminar */}
       {enCurso && (
@@ -95,7 +117,12 @@ export default function Home({ onIniciar, enCurso, onContinuar, onDescartar, onP
       )}
 
       {/* Progreso (solo si hay intentos guardados) */}
-      <Progreso onPracticar={onPracticar} />
+      <Progreso
+        onPracticar={onPracticar}
+        onRepasoInteligente={onRepasoInteligente}
+        onPracticarMarcadas={onPracticarMarcadas}
+        onEstadisticas={onEstadisticas}
+      />
 
       {/* Elegir cómo practicar */}
       <Configurador onIniciar={onIniciar} />

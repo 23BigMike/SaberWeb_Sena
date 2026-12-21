@@ -331,3 +331,14 @@
 }
 
 .btn-descartar:hover { color: var(--danger); border-color: var(--danger); }
+
+/* Accesos secundarios del inicio (simulacro completo y guía) */
+.hero-secundarios { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1rem; }
+.btn-hero-secundario {
+  display: inline-flex; align-items: center; gap: .45rem; flex-wrap: wrap; justify-content: center;
+  padding: .6rem 1rem; border-radius: var(--radius-md); cursor: pointer;
+  background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.3);
+  font-weight: 700; font-size: .88rem;
+}
+.btn-hero-secundario small { font-weight: 500; opacity: .75; font-size: .75rem; }
+.btn-hero-secundario:hover { background: rgba(255,255,255,.18); }

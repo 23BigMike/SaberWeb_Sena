@@ -1,0 +1,26 @@
+/* ========================
+   GUIA.CSS — Guía del examen
+   ======================== */
+.guia-ejemplo { font-size: .85rem; color: var(--text-muted); margin-top: .75rem; }
+.guia-pruebas { display: flex; flex-direction: column; gap: .6rem; }
+.guia-prueba {
+  background: var(--bg-card); border: 1px solid var(--borde); border-left: 4px solid;
+  border-radius: var(--radius-md); padding: .85rem 1rem;
+}
+.guia-prueba summary { cursor: pointer; font-weight: 800; color: var(--titulo); }
+.guia-prueba p { font-size: .88rem; color: var(--text-main); margin: .6rem 0; }
+.guia-prueba ul { padding-left: 1.1rem; display: flex; flex-direction: column; gap: .35rem; font-size: .84rem; color: var(--text-muted); }
+.guia-prueba li strong { color: var(--text-main); }
+.guia-lista-chequeo { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.guia-lista-chequeo li {
+  background: var(--bg-card); border: 1px solid var(--borde); border-radius: var(--radius-sm);
+  padding: .6rem .75rem .6rem 2.1rem; position: relative; font-size: .85rem;
+}
+.guia-lista-chequeo li::before { content: '☐'; position: absolute; left: .75rem; color: var(--accent-dark); font-weight: 800; }
+.guia-cta {
+  margin-top: 2rem; text-align: center; padding: 1.5rem; border-radius: var(--radius-lg);
+  background: var(--bg-card); border: 1px solid var(--borde);
+}
+.guia-cta p { color: var(--text-muted); margin-bottom: 1rem; font-size: .9rem; }
+.guia-credito { margin-top: 1.25rem; text-align: center; }
+@media (max-width: 576px) { .guia-lista-chequeo { grid-template-columns: 1fr; } }

@@ -296,4 +296,4 @@
 }
 
 /* Botón "Docentes" en la barra superior */
-.navbar-docente { cursor: pointer; font: inherit; }
+.navbar-docente { cursor: pointer; font: inherit; font-size: .75rem; }

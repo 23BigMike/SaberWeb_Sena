@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { getPrueba } from '../data/pruebas.js'
 import { aciertosPorPrueba, puntajeGlobal } from '../utils/puntaje.js'
-import Recursos from './Recursos.jsx'
+import RevisionPregunta from './RevisionPregunta.jsx'
+import { AUTOR, PROYECTO } from '../data/autor.js'
+import { compartirResultado } from '../utils/compartir.js'
 import HabilidadesReforzar from './HabilidadesReforzar.jsx'
 import { aciertosPorHabilidad, habilidadesAReforzar } from '../data/habilidades.js'
 import '../styles/Result.css'
@@ -14,43 +16,7 @@ function getMedalla(pct) {
   return         { emoji: '📖', titulo: '¡Sigue adelante!', bg: 'linear-gradient(135deg,#64748b,#475569)', sub: 'Más práctica, mejores resultados' }
 }
 
-// Muestra la pregunta completa con la respuesta marcada, la correcta y la explicación
-function RevisionPregunta({ pregunta, seleccionada }) {
-  return (
-    <div className="revision">
-      {pregunta.contexto && (
-        <div className="revision-contexto">{pregunta.contexto}</div>
-      )}
-      <Recursos pregunta={pregunta} />
-      <div className="revision-enunciado">{pregunta.enunciado}</div>
-      <ul className="revision-opciones">
-        {pregunta.opciones.map(op => {
-          const esCorrecta = op.letra === pregunta.respuestaCorrecta
-          const esElegida = op.letra === seleccionada
-          const clase = esCorrecta ? 'correcta' : esElegida ? 'incorrecta' : ''
-          return (
-            <li key={op.letra} className={clase}>
-              <strong>{op.letra}.</strong> {op.texto}
-              {esCorrecta && <span className="revision-tag">Correcta</span>}
-              {esElegida && !esCorrecta && <span className="revision-tag">Tu respuesta</span>}
-            </li>
-          )
-        })}
-      </ul>
-      {seleccionada && seleccionada !== pregunta.respuestaCorrecta && pregunta.explicacionOpciones?.[seleccionada] && (
-        <div className="revision-explicacion incorrecta">
-          <strong>¿Por qué no la {seleccionada}?</strong> {pregunta.explicacionOpciones[seleccionada]}
-        </div>
-      )}
-      <div className="revision-explicacion">
-        <strong>Explicación:</strong> {pregunta.explicacion}
-      </div>
-      {pregunta.evalua && (
-        <div className="revision-evalua">🎯 <strong>¿Qué evalúa?</strong> {pregunta.evalua}</div>
-      )}
-    </div>
-  )
-}
+const fechaReporte = new Intl.DateTimeFormat('es-CO', { dateStyle: 'long', timeStyle: 'short' })
 
 const MENSAJES_ENVIO = {
   enviando: '📤 Enviando tu resultado a tu docente…',
@@ -62,6 +28,7 @@ const MENSAJES_ENVIO = {
 export default function Result({ estadisticas, envio, onReintentar, onRepasar, onPracticar, onInicio }) {
   const [animated, setAnimated] = useState(false)
   const [abiertas, setAbiertas] = useState(() => new Set())
+  const [compartido, setCompartido] = useState(null) // 'compartido' | 'copiado' | 'error'
   const { total, correctas, incorrectas, porcentaje, respuestas, preguntas, esRepaso, config } = estadisticas
   const modoExamen = config?.modo === 'examen'
   const aReforzar = habilidadesAReforzar(aciertosPorHabilidad(respuestas), { limite: 3 })
@@ -75,6 +42,12 @@ export default function Result({ estadisticas, envio, onReintentar, onRepasar, o
     else nuevo.add(i)
     return nuevo
   })
+
+  // Abre todas las preguntas y abre el diálogo de impresión (o "Guardar como PDF")
+  const imprimir = () => {
+    setAbiertas(new Set(respuestas.map((_, i) => i)))
+    setTimeout(() => window.print(), 80)
+  }
 
   useEffect(() => {
     const t = setTimeout(() => setAnimated(true), 100)
@@ -96,6 +69,13 @@ export default function Result({ estadisticas, envio, onReintentar, onRepasar, o
   return (
     <div className="result-page">
       <div className="container-simulacro">
+
+        {/* Encabezado que solo aparece al imprimir el reporte */}
+        <div className="solo-impresion reporte-encabezado">
+          <strong>{PROYECTO.nombre} — Reporte de resultados</strong>
+          <span>{fechaReporte.format(new Date())}</span>
+          <span>Aplicación desarrollada por {AUTOR.nombre} · {AUTOR.institucion}</span>
+        </div>
 
         {/* Card principal */}
         <div className="result-hero-card animate-fade">
@@ -265,6 +245,14 @@ export default function Result({ estadisticas, envio, onReintentar, onRepasar, o
           })}
         </div>
 
+        {compartido && compartido !== 'cancelado' && (
+          <p className="result-compartido" role="status">
+            {compartido === 'copiado' ? '📋 Resultado copiado: pégalo donde quieras compartirlo.'
+              : compartido === 'compartido' ? '✅ ¡Resultado compartido!'
+              : 'No se pudo compartir en este navegador.'}
+          </p>
+        )}
+
         {/* Acciones */}
         <div className="result-actions animate-fade" style={{ animationDelay: '.3s' }}>
           {preguntasFalladas.length > 0 && (
@@ -274,6 +262,15 @@ export default function Result({ estadisticas, envio, onReintentar, onRepasar, o
           )}
           <button className="btn-reintentar" onClick={onReintentar}>
             <span>🔄</span> Nuevo simulacro
+          </button>
+          <button
+            className="btn-inicio"
+            onClick={async () => setCompartido(await compartirResultado({ porcentaje, correctas, total, global }))}
+          >
+            <span>📤</span> Compartir
+          </button>
+          <button className="btn-inicio" onClick={imprimir}>
+            <span>🖨️</span> Imprimir / PDF
           </button>
           <button className="btn-inicio" onClick={onInicio}>
             <span>🏠</span> Inicio

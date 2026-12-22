@@ -7,6 +7,19 @@
 2. Tener dos cuentas de docente y un grupo con un resultado.
 3. Abrir dos navegadores: uno como docente y otro como estudiante.
 4. Tener a mano la carpeta [`evidencias/`](evidencias/) por si falla el internet.
+5. Abrir la [presentación](../presentacion/Presentacion_SaberWeb_SENA.pdf) (24 diapositivas).
+
+| Diapositivas | Tema |
+|---|---|
+| 1 a 12 | Proyecto: problema, objetivos, alcance, casos de uso y navegación |
+| 13 y 14 | La aplicación |
+| 15 | Los cinco requerimientos, antes y ahora |
+| 16 y 17 | Requerimiento 1 |
+| 18 y 19 | Requerimiento 2 |
+| 20, 21 y 22 | Requerimientos 3, 4 y 5 |
+| 23 | Pruebas y resultados |
+
+Si solo hay 8 minutos: 1, 15, 16, 18, 21, 22 y 23, y el resto en vivo.
 
 ## 12.2 Presentación en un minuto
 SaberWeb SENA ayuda a practicar las Pruebas Saber 11°. El estudiante practica sin cuenta y sin internet; el docente crea grupos y ve los resultados. Es una aplicación React con Supabase como backend: PostgreSQL guarda, valida y autoriza.

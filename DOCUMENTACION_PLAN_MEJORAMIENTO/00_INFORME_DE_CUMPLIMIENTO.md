@@ -61,7 +61,6 @@ Fecha: 22 de diciembre de 2026.
 2. Configurar y programar la copia de la base.
 3. Configurar un servidor de correo propio (SMTP) en Supabase para que el registro y la recuperación lleguen a cualquier docente, y probar el correo real.
 4. Probar en celulares reales, Firefox y Safari.
-5. Actualizar la presentación de `presentacion/`, que describe la versión anterior.
 
 ## Ejecutar
 ```bash

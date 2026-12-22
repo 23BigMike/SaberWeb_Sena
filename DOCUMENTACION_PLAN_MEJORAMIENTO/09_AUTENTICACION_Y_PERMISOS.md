@@ -61,4 +61,4 @@ El cierre por inactividad lo aplica la app, no el servidor. No hay recuperación
 | 9 | Ruta protegida sin autenticación | Superada | `Identidad.test.jsx`, recorrido |
 | 10 | Operaciones no autorizadas desde el backend | Superada | `esquema.test.js` |
 
-Estas pruebas usan PostgreSQL local con el esquema real y un Supabase Auth simulado. Falta repetirlas en producción después de migrar.
+Estas pruebas usan PostgreSQL local con el esquema real y un Supabase Auth simulado. En producción se comprobó el visitante; falta repetirlas con una cuenta de docente.

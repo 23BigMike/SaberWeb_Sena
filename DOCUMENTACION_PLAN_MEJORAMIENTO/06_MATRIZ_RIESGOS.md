@@ -6,7 +6,7 @@ Nivel = probabilidad × impacto (1 bajo, 2 medio, 3 alto): 1–2 bajo, 3–4 med
 
 | # | Riesgo | Causa | Consecuencia | Prob. | Impacto | Nivel | Mitigación | Estado |
 |---|---|---|---|---|---|---|---|---|
-| R1 | Producción sigue en la versión 5 | La migración la ejecuta el responsable | Los controles nuevos del servidor no rigen | 3 | 3 | **9 alto** | Ejecutar `esquema.sql` y `verificacion.sql` | **Abierto** |
+| R1 | La base publicada difiere del esquema documentado | Un cambio hecho a mano | Los controles del servidor no rigen | 1 | 3 | 3 medio | Comparada el 22 de diciembre de 2026: idéntica. Repetir con `verificacion.sql` tras cada cambio | Mitigado |
 | R2 | Un estudiante inventa un resultado coherente o usa otro nombre | No tiene cuenta | Dato falso para el docente | 2 | 2 | 4 medio | Coherencia y límite de envíos; el docente contrasta | Aceptado |
 | R3 | Pérdida de la base de datos | Borrado o falla del servicio | Se pierden grupos y resultados | 1 | 3 | 3 medio | Script de copia; falta programarlo | **Abierto** |
 | R4 | El docente olvida su contraseña | No hay recuperación en la app | No puede entrar | 2 | 2 | 4 medio | Restablecer desde Supabase; implementar el flujo | **Abierto** |

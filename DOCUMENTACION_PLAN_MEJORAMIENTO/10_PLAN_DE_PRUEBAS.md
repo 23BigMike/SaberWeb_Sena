@@ -46,7 +46,7 @@ No se eliminó ninguna prueba. Se adaptaron las de `PanelDocente.test.jsx` porqu
 | PM-15 | Inicio de sesión correcto e incorrecto | Entra / mensaje | Superado | `PanelDocente.test.jsx`, recorrido |
 | PM-16 | Identidad y rol en todas las páginas | Siempre visibles | Superado | `Identidad.test.jsx`, [captura](evidencias/06-identidad-y-rol-en-el-banco.png) |
 | PM-17 | Docente lee o borra lo de otro | Cero filas | Superado | `esquema.test.js` |
-| PM-18 | Visitante lee tablas | 42501 | Superado | `esquema.test.js`; también en producción (v5) |
+| PM-18 | Visitante lee tablas | 42501 | Superado | `esquema.test.js`; también en producción (v5 y v6) |
 | PM-19 | Docente cambia su rol o se reactiva | 42501 | Superado | `esquema.test.js` |
 | PM-20 | Cuenta suspendida | Sin acceso | Superado | [Captura](evidencias/08-cuenta-suspendida.png) |
 | PM-21 | 31 minutos sin actividad | Cierra la sesión y avisa | Superado | `PanelDocente.test.jsx` |
@@ -56,7 +56,7 @@ No se eliminó ninguna prueba. Se adaptaron las de `PanelDocente.test.jsx` porqu
 ## 10.4 No ejecutado
 | Prueba | Motivo |
 |---|---|
-| Versión 6 en producción | La migración requiere la cuenta de Supabase del responsable |
+| Docente con sesión en producción | Requiere la cuenta del docente. Sin sesión se hicieron 10 comprobaciones en el sitio publicado, todas superadas y sin errores de consola |
 | Correo de confirmación y Supabase Auth real | Se simularon para no crear cuentas en producción |
 | Respaldo contra producción | Requiere la clave secreta |
 | Firefox, Safari y celulares físicos | No disponibles |

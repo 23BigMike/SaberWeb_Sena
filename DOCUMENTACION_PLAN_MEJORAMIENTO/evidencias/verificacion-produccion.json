@@ -1,0 +1,72 @@
+{
+    "rls": [
+        "grupos:true",
+        "perfiles:true",
+        "resultados:true"
+    ],
+    "indices": [
+        "grupos_codigo_key",
+        "grupos_docente_idx",
+        "grupos_docente_nombre_idx",
+        "grupos_pkey",
+        "perfiles_pkey",
+        "resultados_clave_envio_idx",
+        "resultados_grupo_fecha_idx",
+        "resultados_pkey"
+    ],
+    "columnas": {
+        "grupos": "codigo:text:NO, creado_en:timestamp with time zone:NO, docente_id:uuid:NO, id:uuid:NO, nombre:text:NO",
+        "perfiles": "activo:boolean:NO, creado_en:timestamp with time zone:NO, id:uuid:NO, nombre:text:NO, rol:text:NO",
+        "resultados": "clave_envio:uuid:YES, correctas:integer:NO, creado_en:timestamp with time zone:NO, estudiante:text:NO, grupo_id:uuid:NO, id:uuid:NO, modo:text:NO, por_habilidad:jsonb:NO, por_prueba:jsonb:NO, porcentaje:integer:NO, puntaje_global:integer:YES, total:integer:NO"
+    },
+    "funciones": [
+        "aciertos_validos:anon=false:docente=false",
+        "crear_perfil:anon=false:docente=false",
+        "enviar_resultado:anon=true:docente=true",
+        "es_docente_activo:anon=false:docente=true",
+        "generar_codigo:anon=false:docente=true",
+        "global_coherente:anon=false:docente=false",
+        "grupo_por_codigo:anon=true:docente=true",
+        "nombre_inicial:anon=false:docente=false",
+        "nombre_valido:anon=false:docente=true",
+        "suma_aciertos:anon=false:docente=false"
+    ],
+    "politicas": [
+        "grupos.docente borra sus grupos:DELETE",
+        "grupos.docente crea grupos:INSERT",
+        "grupos.docente edita sus grupos:UPDATE",
+        "grupos.docente ve sus grupos:SELECT",
+        "perfiles.docente activo edita su perfil:UPDATE",
+        "perfiles.usuario ve su perfil:SELECT",
+        "resultados.docente borra resultados de sus grupos:DELETE",
+        "resultados.docente ve resultados de sus grupos:SELECT"
+    ],
+    "disparador": 1,
+    "restricciones": [
+        "grupos.grupos_codigo_check:true",
+        "grupos.grupos_codigo_key:true",
+        "grupos.grupos_docente_id_fkey:true",
+        "grupos.grupos_nombre_check:true",
+        "grupos.grupos_nombre_limpio:true",
+        "grupos.grupos_pkey:true",
+        "perfiles.perfiles_id_fkey:true",
+        "perfiles.perfiles_nombre_valido:true",
+        "perfiles.perfiles_pkey:true",
+        "perfiles.perfiles_rol_valido:true",
+        "resultados.resultados_check:true",
+        "resultados.resultados_estudiante_check:true",
+        "resultados.resultados_estudiante_valido:true",
+        "resultados.resultados_grupo_id_fkey:true",
+        "resultados.resultados_modo_check:true",
+        "resultados.resultados_pkey:true",
+        "resultados.resultados_por_habilidad_check:true",
+        "resultados.resultados_por_habilidad_coherente:true",
+        "resultados.resultados_por_prueba_check:true",
+        "resultados.resultados_por_prueba_coherente:true",
+        "resultados.resultados_porcentaje_check:true",
+        "resultados.resultados_porcentaje_coherente:true",
+        "resultados.resultados_puntaje_global_check:true",
+        "resultados.resultados_total_check:true"
+    ],
+    "cuentas_sin_perfil": 0
+}

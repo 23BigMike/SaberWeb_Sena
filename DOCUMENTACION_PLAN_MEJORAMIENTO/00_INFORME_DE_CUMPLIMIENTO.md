@@ -5,20 +5,20 @@
 Fecha: 22 de diciembre de 2026.
 
 ## Matriz
-"Verificado" significa probado en el código y en PostgreSQL local. **La base de datos publicada sigue en la versión 5 hasta ejecutar la migración.**
+"Verificado" significa probado en el código y en PostgreSQL local. La versión 6 se publicó el 22 de diciembre de 2026: base de datos migrada y aplicación en línea.
 
 | Requerimiento | Actividades | Estado | Evidencia |
 |---|---|---|---|
 | 1. MER | Modelo, diccionario y correspondencia con el código | Verificado | [02](02_MODELO_ENTIDAD_RELACION.md), [modelo completo](02B_MODELO_RELACIONAL_COMPLETO.md), [diagrama](03_DIAGRAMA_MER/mer.png), `mer.test.js` |
-| | Correspondencia con producción | **Pendiente** | Requiere la migración |
+| | Correspondencia con producción | Verificado | Columnas, restricciones, índices, políticas y permisos iguales a los del esquema: [resultado](evidencias/verificacion-produccion.json) |
 | 2. Arquitectura | Documentos, diagramas, justificación y riesgos | Verificado | [04](04_ARQUITECTURA_SISTEMA.md), [05](05_PERSISTENCIA_INFORMACION.md), [06](06_MATRIZ_RIESGOS.md) |
 | | Concurrencia y recuperación | Verificado | `esquema.test.js`, `grupo.test.js`, `respaldo-bd.test.js` |
 | | Copia programada de producción | **Pendiente** | Requiere la clave secreta |
 | 3. UI | Sistema de diseño y revisión de pantallas | Verificado | [07](07_ESTANDARIZACION_UI.md), capturas |
 | 4. Validaciones | Aplicación y base de datos | Verificado | [08](08_VALIDACIONES_Y_CONTROLES.md) |
-| | Rigen en producción | **Pendiente** | Requiere la migración |
+| | Rigen en producción | Verificado | Las restricciones existen y están validadas: [resultado](evidencias/verificacion-produccion.json). El rechazo de datos inválidos se probó en local |
 | 5. Usuarios y perfiles | Identificación, roles, permisos y sesión | Verificado | [09](09_AUTENTICACION_Y_PERMISOS.md), 10 pruebas de perfiles |
-| | Perfiles en producción | **Pendiente** | Requiere la migración |
+| | Perfiles en producción | **Parcial** | Visitante comprobado en línea; falta repetirlo con una cuenta de docente |
 
 ## Componentes
 | Nuevos | Para qué |
@@ -51,13 +51,13 @@ Fecha: 22 de diciembre de 2026.
 - **supabase:** `esquema.sql`
 
 ## Migración
-`supabase/esquema.sql`: tabla `perfiles`, columna `clave_envio`, 7 restricciones, 2 índices únicos, disparador de perfiles, permisos por columna y políticas que exigen cuenta activa. **Probada en local; no ejecutada en producción.**
+`supabase/esquema.sql`: tabla `perfiles`, columna `clave_envio`, 7 restricciones, 2 índices únicos, disparador de perfiles, permisos por columna y políticas que exigen cuenta activa. **Probada en local y ejecutada en producción el 22 de diciembre de 2026.**
 
 ## Pruebas
 262 automáticas y 71 comprobaciones en Chrome, todas superadas. Lo que no se pudo ejecutar está en [10.4](10_PLAN_DE_PRUEBAS.md).
 
 ## Pendientes
-1. Ejecutar la migración en producción y verificarla.
+1. Repetir las pruebas de perfiles en producción con una cuenta de docente.
 2. Exigir contraseñas de 8 caracteres en Supabase.
 3. Configurar y programar la copia de la base.
 4. Recuperación de contraseña dentro de la app.

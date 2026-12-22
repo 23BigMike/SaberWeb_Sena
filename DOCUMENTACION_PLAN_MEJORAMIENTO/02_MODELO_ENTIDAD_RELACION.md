@@ -70,7 +70,7 @@ El estudiante no es una entidad: no tiene cuenta, y se guarda como texto en `res
 
 ## 2.5 Correspondencia con la implementación
 - **Con el código:** `supabase/pruebas/mer.test.js` crea la base con `esquema.sql` en PostgreSQL y compara tablas, columnas, tipos, claves y obligatoriedad con `mer.mmd`. Si difieren, `npm test` falla.
-- **Con producción:** el 22 de diciembre de 2026 la base publicada seguía en la versión 5 (la tabla `perfiles` respondía PGRST205). Coincidirá con este MER cuando se ejecute `esquema.sql`; se comprueba con `supabase/verificacion.sql`, que solo lee.
+- **Con producción:** `esquema.sql` se ejecutó el 22 de diciembre de 2026. Se comprobó en línea, solo leyendo, que existen `perfiles` con sus columnas y `resultados.clave_envio`. Ese día se comparó la estructura (columnas y tipos, nombres de restricciones e índices, políticas y permisos de funciones) con la del esquema en local, y es idéntica: [resultado](evidencias/verificacion-produccion.json). Para ver las definiciones completas está `supabase/verificacion.sql`, que solo lee.
 
 ## 2.6 Diferencias corregidas
 | Diferencia | Decisión |

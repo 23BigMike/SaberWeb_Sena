@@ -1,6 +1,6 @@
 # 8. Validaciones y controles
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.1.0
 
 La app valida para avisar pronto (`utils/validaciones.js`, `utils/useFormulario.js`). PostgreSQL vuelve a validar: una solicitud directa a la API recibe el mismo control.
 
@@ -13,6 +13,8 @@ La app valida para avisar pronto (`utils/validaciones.js`, `utils/useFormulario.
 | | Correo | Obligatorio, formato, máximo 254 | Supabase Auth; no permite repetirlo |
 | | Contraseña | Mínimo 8, con letras y números | Mínimo configurado en Supabase |
 | | Confirmación | Igual a la contraseña | |
+| Recuperar contraseña | Correo | Obligatorio, formato | Supabase Auth; responde igual si el correo no tiene cuenta |
+| | Contraseña nueva | Mínimo 8, con letras y números; confirmación igual | Supabase Auth; exige el enlace del correo y que sea distinta |
 | Crear grupo | Nombre | 1 a 60, sin `< >`, no repetido | `grupos_nombre_*`, `grupos_docente_nombre_idx` |
 | Unirse a un grupo | Código | 4 a 12 letras o números | `grupo_por_codigo` |
 | | Nombre | Igual que en crear cuenta | `resultados_estudiante_valido` |

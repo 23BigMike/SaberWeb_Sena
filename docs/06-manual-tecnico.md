@@ -1,6 +1,6 @@
 # 6. Manual técnico
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.1.0
 
 ## 6.1 Requisitos del entorno
 
@@ -30,7 +30,7 @@ npm run dev        # http://localhost:5173
 | `npm run preview` | Sirve la versión compilada |
 | `npm run lint` | Revisión estática con ESLint |
 | `npm run validar` | Valida las 600 preguntas del banco |
-| `npm test` | 262 pruebas automáticas con Vitest (app y base de datos) |
+| `npm test` | 274 pruebas automáticas con Vitest (app y base de datos) |
 | `npm run cobertura` | Pruebas con informe de cobertura (`coverage/index.html`) |
 | `npm run respaldo:bd` | Copia de la base de datos ([detalles](../DOCUMENTACION_PLAN_MEJORAMIENTO/05_PERSISTENCIA_INFORMACION.md)) |
 
@@ -57,7 +57,7 @@ SaberWeb_Sena/
 
 1. Crear un proyecto en Supabase.
 2. En **SQL Editor** ejecutar `sena-simulacro/supabase/esquema.sql` (tablas, funciones y políticas RLS). Para actualizar una base de la versión 5 se ejecuta el mismo archivo: ver [11.3](../DOCUMENTACION_PLAN_MEJORAMIENTO/11_MANUAL_TECNICO.md).
-3. En **Authentication → URL Configuration**: *Site URL* con la dirección publicada; en *Redirect URLs* `https://TU-APP.vercel.app/**` y `http://localhost:5173/**`.
+3. En **Authentication → URL Configuration**: *Site URL* con la dirección publicada; en *Redirect URLs* `https://TU-APP.vercel.app/**` y `http://localhost:5173/**`. Sin esto no funcionan los enlaces de confirmar la cuenta y recuperar la contraseña.
 4. Crear `sena-simulacro/.env.local` (no se sube al repositorio):
    ```
    VITE_SUPABASE_URL=https://TU-PROYECTO.supabase.co

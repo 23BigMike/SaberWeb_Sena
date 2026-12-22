@@ -1,6 +1,6 @@
 # 1. Auditoría técnica
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.1.0
 
 Estado revisado: versión 5.0.0 (commit `31490f5`), con el árbol de Git limpio. La auditoría fue de solo lectura.
 

@@ -1,6 +1,6 @@
 # 11. Manual técnico
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.1.0
 
 Complementa [docs/06-manual-tecnico.md](../docs/06-manual-tecnico.md).
 
@@ -20,8 +20,9 @@ npm run dev        # http://localhost:5173
    VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
    ```
 2. Ejecutar `supabase/esquema.sql` en **SQL Editor**.
-3. En **Authentication → URL Configuration**, agregar la dirección publicada y `http://localhost:5173/**`.
+3. En **Authentication → URL Configuration**, poner la dirección publicada en *Site URL* y agregar en *Redirect URLs* `https://TU-APP.vercel.app/**` y `http://localhost:5173/**`. Los enlaces del correo solo vuelven a esas direcciones.
 4. En **Authentication → Providers → Email**, exigir 8 caracteres con letras y números.
+5. Para uso real, configurar un servidor de correo propio (SMTP) en la configuración de correos de **Authentication**. El incluido solo escribe a los miembros del equipo del proyecto y envía 2 mensajes por hora ([documentación](https://supabase.com/docs/guides/auth/auth-smtp)).
 
 Sin estas variables la app funciona, pero sin panel docente ni grupos.
 

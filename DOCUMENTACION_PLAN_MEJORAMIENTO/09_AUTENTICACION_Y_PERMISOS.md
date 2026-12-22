@@ -1,6 +1,6 @@
 # 9. Autenticación y permisos
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.1.0
 
 ## 9.1 Identificación permanente
 La barra superior muestra en todas las páginas, también durante el simulacro, el **nombre** y el **rol**. Al pulsarla aparecen el correo o el grupo y las opciones de la cuenta.
@@ -44,8 +44,11 @@ update public.perfiles set activo = false where id = 'UUID-DE-LA-CUENTA';
 | Cerrar sesión | En todos los equipos; sin internet, solo en el actual |
 | Rutas | `?pagina=docente` sin sesión muestra el acceso |
 | Cambio de contraseña | Pide la actual |
+| Contraseña olvidada | Enlace de un solo uso al correo; no revela si la cuenta existe y al guardar cierra las demás sesiones |
 
-El cierre por inactividad lo aplica la app, no el servidor. No hay recuperación de contraseña dentro de la app (riesgo R4).
+El cierre por inactividad lo aplica la app, no el servidor. La recuperación depende de que Supabase entregue el correo (riesgo R4).
+
+Recuperación: `AccesoDocente.jsx` pide el enlace, `utils/enlaceCorreo.js` lo reconoce y `NuevaClave.jsx` guarda la contraseña. Capturas: [pedir el enlace](evidencias/15-recuperar-contrasena.png), [contraseña nueva](evidencias/16-nueva-contrasena.png).
 
 ## 9.5 Pruebas de perfiles
 | # | Prueba | Resultado | Evidencia |

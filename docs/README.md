@@ -4,7 +4,7 @@
 **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR
 **Programa:** Tecnología en Análisis y Desarrollo de Software (ADSO) · ADSO 32 · Ficha 3186698
 **Institución:** SENA — Servicio Nacional de Aprendizaje
-**Versión documentada:** 6.0.0 · Diciembre de 2026
+**Versión documentada:** 6.1.0 · Diciembre de 2026
 **Aplicación publicada:** https://saber-web-sena.vercel.app
 **Repositorio:** https://github.com/23BigMike/SaberWeb_Sena
 

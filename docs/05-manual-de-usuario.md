@@ -105,6 +105,7 @@ Pulsa **📖 Banco** en la barra superior:
 7. **🗑 Eliminar grupo** borra el grupo y todos sus resultados (pide confirmación).
 8. Tu **nombre y rol** aparecen siempre en la barra superior. Púlsalos para ir a **Mis grupos**, cambiar tu nombre o contraseña en **Mi cuenta**, o **cerrar sesión**.
 9. La sesión se cierra sola después de 30 minutos sin actividad.
+10. Si **olvidas tu contraseña**, pulsa **¿Olvidaste tu contraseña?** en el acceso, escribe tu correo y abre el enlace que recibes para crear una nueva. El enlace sirve una sola vez.
 
 ## 5.3 Preguntas frecuentes
 

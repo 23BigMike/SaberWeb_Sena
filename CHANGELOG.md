@@ -2,6 +2,17 @@
 
 Autor: **MIGUEL ANGEL NARVAEZ MONTUFAR**
 
+## [6.1.0] — 2026-12-22
+
+No cambia la base de datos.
+
+### Agregado
+- **¿Olvidaste tu contraseña?**: el docente recibe un enlace en su correo y crea una nueva. Al guardarla se cierran sus otras sesiones.
+- Aviso cuando un enlace del correo venció o ya se usó.
+
+### Corregido
+- En el servidor de desarrollo, la app borraba los datos del enlace del correo antes de leerlos.
+
 ## [6.0.0] — 2026-12-22
 
 Plan de mejoramiento SENA. **Requiere ejecutar `supabase/esquema.sql` en Supabase**; mientras tanto la app sigue funcionando con la base anterior.

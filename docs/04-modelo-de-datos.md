@@ -89,7 +89,7 @@ Adem√°s, cada intento del historial guarda `segundos`: el tiempo total que tard√
 {
   "formato": "saberweb-sena/respaldo",
   "version": 2,
-  "app": "SaberWeb SENA 6.0.0",
+  "app": "SaberWeb SENA 6.1.0",
   "autor": "MIGUEL ANGEL NARVAEZ MONTUFAR",
   "exportado": "2026-12-21T15:00:00.000Z",
   "historial": [ { "fecha": "...", "total": 10, "correctas": 7, "porcentaje": 70, "global": 352, "porPrueba": {}, "porHabilidad": {}, "modo": "estudio", "segundos": 312 } ],

@@ -16,6 +16,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup()
   localStorage.clear()
+  sessionStorage.clear()
   // Cada prueba empieza en la portada (la app guarda la página en la dirección)
   window.history.replaceState(null, '', '/')
   delete document.documentElement.dataset.texto

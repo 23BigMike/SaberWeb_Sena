@@ -1,6 +1,6 @@
 # 7. Estandarización de la interfaz
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.1.0
 
 ## 7.1 Situación inicial
 Más de 20 estilos de botón, 2 de tabla, varios de alerta y colores escritos directamente en cada archivo.

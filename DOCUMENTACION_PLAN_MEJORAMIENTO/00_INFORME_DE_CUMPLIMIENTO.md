@@ -1,6 +1,6 @@
 # Informe de cumplimiento
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.1.0
 
 Fecha: 22 de diciembre de 2026.
 
@@ -54,13 +54,13 @@ Fecha: 22 de diciembre de 2026.
 `supabase/esquema.sql`: tabla `perfiles`, columna `clave_envio`, 7 restricciones, 2 índices únicos, disparador de perfiles, permisos por columna y políticas que exigen cuenta activa. **Probada en local y ejecutada en producción el 22 de diciembre de 2026.**
 
 ## Pruebas
-262 automáticas y 71 comprobaciones en Chrome, todas superadas. Lo que no se pudo ejecutar está en [10.4](10_PLAN_DE_PRUEBAS.md).
+274 automáticas y 83 comprobaciones en Chrome (71 de la versión 6.0.0 y 12 de la recuperación de contraseña), todas superadas. Lo que no se pudo ejecutar está en [10.4](10_PLAN_DE_PRUEBAS.md).
 
 ## Pendientes
 1. Repetir las pruebas de perfiles en producción con una cuenta de docente.
 2. Exigir contraseñas de 8 caracteres en Supabase.
 3. Configurar y programar la copia de la base.
-4. Recuperación de contraseña dentro de la app.
+4. Configurar un servidor de correo propio (SMTP) en Supabase para que el registro y la recuperación lleguen a cualquier docente, y probar el correo real.
 5. Probar en celulares reales, Firefox y Safari.
 6. Actualizar la presentación de `presentacion/`, que describe la versión anterior.
 

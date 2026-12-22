@@ -1,6 +1,6 @@
 # 1. Especificación de requisitos
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.1.0
 
 ## 1.1 Problema
 
@@ -70,6 +70,7 @@ Desarrollar una aplicación web gratuita, accesible desde el computador y el cel
 | RF-39 | El estudiante debe poder imprimir o guardar como PDF sus estadísticas. | Baja |
 | RF-40 | El sistema debe mostrar siempre el nombre y el rol de quien lo usa, con acceso a su cuenta y a cerrar sesión. | Alta |
 | RF-41 | El docente debe poder cambiar su nombre y su contraseña. | Media |
+| RF-41.1 | El docente debe poder recuperar su contraseña con un enlace enviado a su correo. | Media |
 | RF-42 | El sistema debe impedir el acceso a grupos y resultados a una cuenta suspendida. | Alta |
 
 ## 1.6 Requisitos no funcionales

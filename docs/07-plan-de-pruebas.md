@@ -1,6 +1,6 @@
 # 7. Plan de pruebas
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.1.0
 
 ## 7.1 Estrategia
 
@@ -13,7 +13,7 @@
 | Integración continua | GitHub Actions | Todo lo anterior + compilación en cada cambio |
 | Manual | Navegador y celular | Diseño adaptable, instalación PWA, impresión, panel docente con Supabase |
 
-## 7.2 Archivos de prueba automática (28 archivos, 262 pruebas)
+## 7.2 Archivos de prueba automática (29 archivos, 274 pruebas)
 
 | Archivo | Qué prueba |
 |---|---|
@@ -23,6 +23,7 @@
 | `components/Recursos.test.jsx` | Tablas y gráficas |
 | `components/InstalarApp.test.jsx` | Botón de instalación |
 | `components/PanelDocente.test.jsx` | Panel docente con Supabase simulado |
+| `components/RecuperarClave.test.jsx` | Recuperar la contraseña con el enlace del correo |
 | `components/Paginas.test.jsx` | Créditos del autor, "Acerca", banco de preguntas (filtros, explicación, sin resultados) |
 | `utils/seleccion.test.js` | Selección equilibrada, mezcla de opciones |
 | `utils/puntaje.test.js` | Puntaje por prueba y global |
@@ -88,7 +89,7 @@
 ```
 npm run lint      → sin errores
 npm run validar   → Banco de preguntas: 600 en total · ✓ Todas las preguntas son válidas
-npm test          → Test Files 28 passed (28) · Tests 262 passed (262)
+npm test          → Test Files 29 passed (29) · Tests 274 passed (274)
 npm run cobertura → líneas 87 % · instrucciones 86 % · funciones 84 % · ramas 81 %
 npm run build     → ✓ compilado, sin avisos de tamaño (archivo más grande: 219 kB)
 ```

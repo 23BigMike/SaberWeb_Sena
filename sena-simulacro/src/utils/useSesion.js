@@ -5,11 +5,13 @@ import { HAY_SUPABASE, obtenerSupabase } from './conexion.js'
 import { obtenerPerfil } from './docente.js'
 import { traducirError } from './validaciones.js'
 import { leer, escribir, borrar } from './almacenamiento.js'
+import { hayRecuperacionPendiente, leerEnlace, recordarRecuperacion } from './enlaceCorreo.js'
 
 export const CLAVE_ACTIVIDAD = 'saber11.actividadDocente.v1'
 export const MINUTOS_INACTIVIDAD = 30
 const LIMITE_MS = MINUTOS_INACTIVIDAD * 60 * 1000
 const REVISAR_CADA_MS = 30 * 1000
+const ENLACE_VENCIDO = 'El enlace del correo venció o ya se usó. Si olvidaste tu contraseña, pide un enlace nuevo.'
 
 // Supabase guarda la sesión en localStorage. Mirar si existe evita descargar la
 // librería a los estudiantes, que no tienen cuenta.
@@ -26,9 +28,25 @@ export function useSesion(necesaria = false) {
   const [supabase, setSupabase] = useState(null)
   const [sesion, setSesion] = useState(undefined) // undefined = sin comprobar; null = nadie
   const [datos, setDatos] = useState({ perfil: null, error: '' })
-  const [aviso, setAviso] = useState('')
+  const [enlace] = useState(leerEnlace) // si la app se abrió desde un correo
+  const [aviso, setAviso] = useState(enlace === 'vencido' ? ENLACE_VENCIDO : '')
+  const [recuperando, setRecuperando] = useState(() => enlace === 'recuperar' || hayRecuperacionPendiente())
   const [activar] = useState(haySesionGuardada)
-  const conectar = HAY_SUPABASE && (necesaria || activar || Boolean(supabase))
+  const conectar = HAY_SUPABASE && (necesaria || activar || Boolean(enlace) || Boolean(supabase))
+
+  useEffect(() => {
+    if (!enlace) return
+    // Quien llega desde el correo acaba de demostrar quién es: no hereda el reloj de una sesión vieja
+    borrar(CLAVE_ACTIVIDAD)
+    if (enlace === 'recuperar') recordarRecuperacion(true)
+    // Los datos de un enlace vencido no sirven; los de uno válido los lee y borra Supabase
+    if (enlace === 'vencido') window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  }, [enlace])
+
+  const terminarRecuperacion = useCallback(() => {
+    recordarRecuperacion(false)
+    setRecuperando(false)
+  }, [])
 
   useEffect(() => {
     if (!conectar) return
@@ -38,11 +56,15 @@ export function useSesion(necesaria = false) {
       if (!vigente) return
       setSupabase(cliente)
       cliente.auth.getSession().then(({ data }) => { if (vigente) setSesion(data.session) })
-      const { data } = cliente.auth.onAuthStateChange((_evento, s) => { if (vigente) setSesion(s) })
+      const { data } = cliente.auth.onAuthStateChange((_evento, s) => {
+        if (!vigente) return
+        setSesion(s)
+        if (!s) terminarRecuperacion()
+      })
       cancelar = () => data.subscription.unsubscribe()
     }).catch(() => { if (vigente) setSesion(null) }) // no se pudo descargar la librería
     return () => { vigente = false; cancelar() }
-  }, [conectar])
+  }, [conectar, terminarRecuperacion])
 
   const usuario = sesion?.user ?? null
   const id = usuario?.id
@@ -108,6 +130,8 @@ export function useSesion(necesaria = false) {
     // Hay una sesión guardada o se necesita, y todavía no se sabe de quién es
     cargando: conectar && (sesion === undefined || Boolean(id && !propio)),
     aviso,
+    recuperando: Boolean(recuperando && usuario), // abrió el enlace y le falta escribir la contraseña nueva
+    terminarRecuperacion,
     cerrarSesion,
     reintentar: useCallback(() => setIntento(n => n + 1), []),
     actualizarPerfil: useCallback((perfil) => setDatos(d => ({ ...d, perfil })), []),

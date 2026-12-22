@@ -14,7 +14,7 @@ export const AUTOR = {
 export const PROYECTO = {
   nombre: 'SaberWeb SENA',
   descripcion: 'Simulacro interactivo para la preparación de las Pruebas Saber 11° (ICFES)',
-  version: '6.0.0',
+  version: '6.1.0',
   anio: 2026,
   url: 'https://saber-web-sena.vercel.app',
   repositorio: 'https://github.com/23BigMike/SaberWeb_Sena',

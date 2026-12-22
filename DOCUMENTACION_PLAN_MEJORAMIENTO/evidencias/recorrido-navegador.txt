@@ -84,3 +84,18 @@ OK    contraste 1280 acerca sin desborde
 OK    contraste 375 docente sin desborde
 OK    contraste 1280 docente sin desborde
 errores de consola: []
+
+Recuperación de contraseña, versión 6.1.0 (Supabase simulado)
+OK    mensaje neutro al pedir el enlace
+OK    Supabase recibe la petición y la dirección de regreso
+OK    el enlace al panel pide la contraseña nueva
+OK      el token ya no está en la dirección
+OK    el enlace a la portada pide la contraseña nueva
+OK      el token ya no está en la dirección
+OK    al recargar sigue pidiéndola
+OK    sin desborde a 360 px
+OK    guarda y entra al panel
+OK    cambia la contraseña y cierra otras sesiones
+OK    después entra normal
+OK    enlace vencido explicado
+errores de consola: 0 []

@@ -42,6 +42,22 @@ export async function cambiarClave(supabase, usuario, actual, nueva) {
   if (r.error) throw r.error
 }
 
+// Envía el enlace para crear una contraseña nueva. Supabase responde igual si el
+// correo no tiene cuenta, para no revelar quién está registrado.
+export async function pedirRecuperacion(supabase, correo, redirectTo) {
+  const { error } = await supabase.auth.resetPasswordForEmail(correo, { redirectTo })
+  if (error) throw error
+}
+
+// Contraseña nueva de quien abrió ese enlace. Las sesiones de otros equipos se
+// cierran, por si alguien más conocía la anterior.
+export async function restablecerClave(supabase, nueva) {
+  const { error } = await supabase.auth.updateUser({ password: nueva })
+  if (error) throw error
+  // La contraseña ya cambió: si esto falla (por ejemplo, sin internet) no es un error para el docente
+  await Promise.resolve(supabase.auth.signOut({ scope: 'others' })).catch(() => {})
+}
+
 export const listarGrupos = (supabase) =>
   resolver(supabase.from('grupos').select('id, nombre, codigo, creado_en').order('creado_en', { ascending: true }))
 

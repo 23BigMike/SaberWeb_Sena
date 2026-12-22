@@ -7,7 +7,7 @@ Tecnología en Análisis y Desarrollo de Software (ADSO) · ADSO 32 · Ficha 318
 
 Aplicación web para practicar las Pruebas Saber 11° (ICFES): **600 preguntas explicadas** en las 5 pruebas, simulacros configurables con temporizador, modo examen, puntaje estimado de 0 a 500, análisis por 18 habilidades, **estadísticas completas con meta de puntaje**, **repaso inteligente**, preguntas guardadas, banco de preguntas con buscador, logros y racha de práctica, respaldo del progreso, reporte imprimible, panel docente con grupos, tamaño de texto ajustable, modo oscuro y uso sin internet (PWA).
 
-**Versión actual: 6.0.0** · [Historial de versiones](CHANGELOG.md)
+**Versión actual: 6.1.0** · [Historial de versiones](CHANGELOG.md)
 
 ### 🌐 Pruébala en línea: **https://saber-web-sena.vercel.app**
 

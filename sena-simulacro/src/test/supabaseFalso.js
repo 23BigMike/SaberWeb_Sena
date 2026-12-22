@@ -43,8 +43,9 @@ export function crearSupabaseFalso({ sesion = null, tablas = {}, rpc = {} } = {}
       }),
       signInWithPassword: vi.fn(async () => ({ error: { message: 'Invalid login credentials' } })),
       signUp: vi.fn(async () => ({ data: { session: null }, error: null })),
+      resetPasswordForEmail: vi.fn(async () => ({ data: {}, error: null })),
       updateUser: vi.fn(async () => ({ data: {}, error: null })),
-      signOut: vi.fn(async () => { escuchar('SIGNED_OUT', null); return { error: null } }),
+      signOut: vi.fn(async ({ scope } = {}) => { if (scope !== 'others') escuchar('SIGNED_OUT', null); return { error: null } }),
     },
   }
   return cliente

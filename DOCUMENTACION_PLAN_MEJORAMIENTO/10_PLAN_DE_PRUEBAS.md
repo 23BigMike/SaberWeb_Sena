@@ -1,6 +1,6 @@
 # 10. Plan de pruebas
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.1.0
 
 ## 10.1 Entorno
 | Nivel | Herramienta | Alcance |
@@ -23,6 +23,8 @@ El proyecto usa JavaScript, así que no hay verificación de tipos.
 | Cobertura | Líneas 84 % (según docs/07) | Líneas 87 %, instrucciones 86 %, funciones 84 %, ramas 81 % |
 | Recorrido en Chrome | No existía | **71 comprobaciones superadas**, 0 errores en consola |
 | axe-core (WCAG 2.1 A y AA) | No existía | 0 incumplimientos al final |
+
+En la versión 6.1.0 son **274 pruebas en 29 archivos**, todas superadas.
 
 No se eliminó ninguna prueba. Se adaptaron las de `PanelDocente.test.jsx` porque el registro ahora pide nombre y confirmación, y el panel recibe la sesión desde `App`.
 
@@ -52,12 +54,14 @@ No se eliminó ninguna prueba. Se adaptaron las de `PanelDocente.test.jsx` porqu
 | PM-21 | 31 minutos sin actividad | Cierra la sesión y avisa | Superado | `PanelDocente.test.jsx` |
 | PM-22 | Envío y consulta de punta a punta | El docente ve el resultado | Superado | [Envío](evidencias/04-resultado-enviado.png), [panel](evidencias/05-panel-docente-resultado-recuperado.png) |
 | PM-23 | 6 páginas, 3 anchos, 3 temas | Sin desbordes | Superado | [Recorrido](evidencias/recorrido-navegador.txt) |
+| PM-24 | Recuperar la contraseña con el enlace del correo | Pide la nueva, la guarda y cierra las otras sesiones | Superado con el correo simulado | `RecuperarClave.test.jsx`, [captura](evidencias/16-nueva-contrasena.png) |
+| PM-25 | Enlace vencido o ya usado | Lo explica y permite pedir otro | Superado | `RecuperarClave.test.jsx` |
 
 ## 10.4 No ejecutado
 | Prueba | Motivo |
 |---|---|
 | Docente con sesión en producción | Requiere la cuenta del docente. Sin sesión se hicieron 10 comprobaciones en el sitio publicado, todas superadas y sin errores de consola |
-| Correo de confirmación y Supabase Auth real | Se simularon para no crear cuentas en producción |
+| Correos de confirmación y recuperación, y Supabase Auth real | Se simularon para no crear cuentas en producción |
 | Respaldo contra producción | Requiere la clave secreta |
 | Firefox, Safari y celulares físicos | No disponibles |
 | Lector de pantalla con personas | No disponible |

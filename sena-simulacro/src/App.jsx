@@ -21,6 +21,7 @@ import { preguntasDelDia, guardarReto } from './utils/retoDiario.js'
 import { CONFIG_ESTANDAR, CONFIG_COMPLETO } from './data/pruebas.js'
 import { HAY_SUPABASE } from './utils/conexion.js'
 import { useSesion } from './utils/useSesion.js'
+import { hayRecuperacionPendiente, leerEnlace } from './utils/enlaceCorreo.js'
 import { obtenerGrupo, enviarResultado, enviarPendientes } from './utils/grupo.js'
 import './App.css'
 
@@ -42,7 +43,8 @@ const URL_DE_PAGINA = { quiz: 'simulacro', result: 'resultados' }
 function paginaDeUrl() {
   const busqueda = new URLSearchParams(window.location.search)
   // Se abre el panel docente al volver del correo de confirmación (?docente)
-  if (HAY_SUPABASE && busqueda.has('docente')) return 'docente'
+  // o de un enlace para cambiar la contraseña
+  if (HAY_SUPABASE && (busqueda.has('docente') || leerEnlace() || hayRecuperacionPendiente())) return 'docente'
   const pedida = busqueda.get('pagina')
   if (pedida === 'docente' && !HAY_SUPABASE) return 'home'
   return PAGINAS_CON_URL.includes(pedida) ? pedida : 'home'
@@ -79,8 +81,7 @@ export default function App() {
   // Quién inició sesión (docente) y sección abierta de su panel: 'grupos' | 'cuenta'
   const sesion = useSesion(pagina === 'docente')
   const [seccionDocente, setSeccionDocente] = useState('grupos')
-  const primeraVez = useRef(true)
-  const desdeHistorial = useRef(false)
+  const paginaEnUrl = useRef(pagina) // última página reflejada en la dirección
 
   const abrirQuiz = () => {
     setIntento(n => n + 1)
@@ -156,14 +157,9 @@ export default function App() {
 
   // Cada cambio de página queda en el historial del navegador
   useEffect(() => {
-    if (primeraVez.current) {
-      primeraVez.current = false
-      return
-    }
-    if (desdeHistorial.current) {
-      desdeHistorial.current = false
-      return
-    }
+    // Al abrir la app la dirección no se toca: puede traer los datos de un enlace del correo
+    if (paginaEnUrl.current === pagina) return
+    paginaEnUrl.current = pagina
     const url = urlDePagina(pagina)
     if (url !== `${window.location.pathname}${window.location.search}`) {
       window.history.pushState({ pagina }, '', url)
@@ -230,8 +226,8 @@ export default function App() {
   // Botones "atrás" y "adelante" del navegador
   useEffect(() => {
     const alNavegar = () => {
-      desdeHistorial.current = true
       const destino = paginaDeUrl()
+      paginaEnUrl.current = destino // la dirección ya es la de esta página
       if (destino === 'home') {
         // Si estaba en un simulacro, el avance ya quedó guardado y aparece "Continuar"
         setEstadisticas(null)

@@ -10,6 +10,7 @@ import { HAY_SUPABASE } from '../utils/conexion.js'
 import HabilidadesReforzar from './HabilidadesReforzar.jsx'
 import AccesoDocente from './AccesoDocente.jsx'
 import MiCuenta from './MiCuenta.jsx'
+import NuevaClave from './NuevaClave.jsx'
 import Aviso from './Aviso.jsx'
 import Boton from './Boton.jsx'
 import Campo from './Campo.jsx'
@@ -292,7 +293,8 @@ function Cargando({ children }) {
 // ---------------------------------------------------------------------
 // sesion: resultado de useSesion(). seccion: 'grupos' | 'cuenta'
 export default function PanelDocente({ sesion, seccion = 'grupos', onSeccion, onVolver }) {
-  const { supabase, usuario, perfil, error, cargando, aviso, reintentar, cerrarSesion, actualizarPerfil } = sesion
+  const { supabase, usuario, perfil, error, cargando, aviso, recuperando, reintentar, cerrarSesion, terminarRecuperacion, actualizarPerfil } = sesion
+  const [claveCambiada, setClaveCambiada] = useState(false)
 
   // Si llegó desde el enlace de confirmación (?docente), limpiar la dirección
   useEffect(() => {
@@ -310,6 +312,15 @@ export default function PanelDocente({ sesion, seccion = 'grupos', onSeccion, on
     contenido = <Aviso tipo="error">No se pudo conectar. Revisa tu internet y vuelve a abrir el panel.</Aviso>
   } else if (!usuario) {
     contenido = <AccesoDocente supabase={supabase} aviso={aviso} />
+  } else if (recuperando) {
+    contenido = (
+      <NuevaClave
+        supabase={supabase}
+        usuario={usuario}
+        onListo={() => { setClaveCambiada(true); terminarRecuperacion() }}
+        onCancelar={() => cerrarSesion()}
+      />
+    )
   } else if (!perfil) {
     contenido = (
       <Aviso tipo="error">
@@ -333,6 +344,7 @@ export default function PanelDocente({ sesion, seccion = 'grupos', onSeccion, on
           </div>
           <Boton onClick={() => cerrarSesion()}>Cerrar sesión</Boton>
         </div>
+        {claveCambiada && <Aviso tipo="exito">Contraseña actualizada. Úsala la próxima vez que inicies sesión.</Aviso>}
         <div className="docente-pestanas" role="tablist" aria-label="Secciones del panel">
           <button type="button" role="tab" aria-selected={seccion === 'grupos'} className={seccion === 'grupos' ? 'activo' : ''} onClick={() => onSeccion('grupos')}>
             Mis grupos

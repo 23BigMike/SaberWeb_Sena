@@ -64,4 +64,4 @@ Recuperación: `AccesoDocente.jsx` pide el enlace, `utils/enlaceCorreo.js` lo re
 | 9 | Ruta protegida sin autenticación | Superada | `Identidad.test.jsx`, recorrido |
 | 10 | Operaciones no autorizadas desde el backend | Superada | `esquema.test.js` |
 
-Estas pruebas usan PostgreSQL local con el esquema real y un Supabase Auth simulado. En producción se comprobó el visitante; falta repetirlas con una cuenta de docente.
+Estas pruebas usan PostgreSQL local con el esquema real y un Supabase Auth simulado. En producción, el 22 de diciembre de 2026, se comprobó el visitante de forma automática y el responsable probó a mano su cuenta de docente: entrar, ver su nombre, rol y grupos, cambiar el nombre y cerrar sesión. La cuenta suspendida y el acceso a datos de otro docente solo se probaron en local.

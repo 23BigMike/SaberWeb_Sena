@@ -18,7 +18,7 @@ Fecha: 22 de diciembre de 2026.
 | 4. Validaciones | Aplicación y base de datos | Verificado | [08](08_VALIDACIONES_Y_CONTROLES.md) |
 | | Rigen en producción | Verificado | Las restricciones existen y están validadas: [resultado](evidencias/verificacion-produccion.json). El rechazo de datos inválidos se probó en local |
 | 5. Usuarios y perfiles | Identificación, roles, permisos y sesión | Verificado | [09](09_AUTENTICACION_Y_PERMISOS.md), 10 pruebas de perfiles |
-| | Perfiles en producción | **Parcial** | Visitante comprobado en línea; falta repetirlo con una cuenta de docente |
+| | Perfiles en producción | Verificado | Visitante: comprobación automática. Docente: prueba manual del responsable con su cuenta, el 22 de diciembre de 2026 ([9.5](09_AUTENTICACION_Y_PERMISOS.md)) |
 
 ## Componentes
 | Nuevos | Para qué |
@@ -57,12 +57,11 @@ Fecha: 22 de diciembre de 2026.
 274 automáticas y 83 comprobaciones en Chrome (71 de la versión 6.0.0 y 12 de la recuperación de contraseña), todas superadas. Lo que no se pudo ejecutar está en [10.4](10_PLAN_DE_PRUEBAS.md).
 
 ## Pendientes
-1. Repetir las pruebas de perfiles en producción con una cuenta de docente.
-2. Exigir contraseñas de 8 caracteres en Supabase.
-3. Configurar y programar la copia de la base.
-4. Configurar un servidor de correo propio (SMTP) en Supabase para que el registro y la recuperación lleguen a cualquier docente, y probar el correo real.
-5. Probar en celulares reales, Firefox y Safari.
-6. Actualizar la presentación de `presentacion/`, que describe la versión anterior.
+1. Exigir contraseñas de 8 caracteres en Supabase.
+2. Configurar y programar la copia de la base.
+3. Configurar un servidor de correo propio (SMTP) en Supabase para que el registro y la recuperación lleguen a cualquier docente, y probar el correo real.
+4. Probar en celulares reales, Firefox y Safari.
+5. Actualizar la presentación de `presentacion/`, que describe la versión anterior.
 
 ## Ejecutar
 ```bash

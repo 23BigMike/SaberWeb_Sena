@@ -1,5 +1,6 @@
 import { Component } from 'react'
 import { AUTOR } from '../data/autor.js'
+import Boton from './Boton.jsx'
 
 // Si alguna pantalla falla, se muestra un mensaje amable en lugar de una página en blanco.
 // El historial del estudiante no se pierde: está guardado en el navegador.
@@ -26,7 +27,7 @@ export default class ErrorBoundary extends Component {
         <div className="error-icono" aria-hidden="true">⚠️</div>
         <h2>Algo salió mal</h2>
         <p>Ocurrió un error inesperado. Tu progreso está a salvo en este navegador.</p>
-        <button className="btn-start-main" onClick={this.reiniciar}>Volver al inicio</button>
+        <Boton variante="acento" tamano="grande" onClick={this.reiniciar}>Volver al inicio</Boton>
         <p className="error-autor">SaberWeb SENA · {AUTOR.nombre}</p>
       </div>
     )

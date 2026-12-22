@@ -97,12 +97,14 @@ Pulsa **📖 Banco** en la barra superior:
 ## 5.2 Para docentes
 
 1. Pulsa **👩‍🏫 Docentes** en la barra superior.
-2. **Crea tu cuenta** con correo y contraseña y confírmala desde el correo que recibes.
+2. **Crea tu cuenta** con tu nombre, correo y contraseña (mínimo 8 caracteres, con letras y números) y confírmala desde el correo que recibes.
 3. **Crea un grupo** con un nombre. El sistema genera un código de 6 caracteres.
 4. **Comparte** el código o el enlace (botones para copiar).
 5. Abre el grupo para ver los **resultados** de cada estudiante, el promedio y las **habilidades que más le cuestan al grupo**.
 6. Pulsa **⬇️ Descargar para Excel** para obtener un archivo CSV.
 7. **🗑 Eliminar grupo** borra el grupo y todos sus resultados (pide confirmación).
+8. Tu **nombre y rol** aparecen siempre en la barra superior. Púlsalos para ir a **Mis grupos**, cambiar tu nombre o contraseña en **Mi cuenta**, o **cerrar sesión**.
+9. La sesión se cierra sola después de 30 minutos sin actividad.
 
 ## 5.3 Preguntas frecuentes
 

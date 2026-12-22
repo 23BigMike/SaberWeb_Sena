@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { obtenerMarcadas, CLAVE_MARCADAS } from '../utils/marcadas.js'
 import { useDatos } from '../utils/useDatos.js'
-import { obtenerHistorial, borrarHistorial, resumirHistorial } from '../utils/historial.js'
+import { obtenerHistorial, borrarHistorial, resumirHistorial, CLAVE_HISTORIAL } from '../utils/historial.js'
 import { PRUEBAS, getPrueba } from '../data/pruebas.js'
+import { textoPorcentaje } from '../utils/puntaje.js'
 import { habilidadesAReforzar } from '../data/habilidades.js'
 import HabilidadesReforzar from './HabilidadesReforzar.jsx'
 import Logros from './Logros.jsx'
 import RespaldoProgreso from './RespaldoProgreso.jsx'
+import Boton from './Boton.jsx'
 import '../styles/Progreso.css'
 
 const formatoFecha = new Intl.DateTimeFormat('es-CO', {
@@ -18,10 +20,11 @@ function colorPorcentaje(pct) {
 }
 
 const CLAVES_MARCADAS = [CLAVE_MARCADAS]
+const CLAVES_HISTORIAL = [CLAVE_HISTORIAL]
 
 // Sección "Tu progreso" de la portada. Solo aparece si hay intentos guardados.
 export default function Progreso({ onPracticar, onRepasoInteligente, onPracticarMarcadas, onEstadisticas }) {
-  const [historial, setHistorial] = useState(obtenerHistorial)
+  const historial = useDatos(obtenerHistorial, CLAVES_HISTORIAL)
   const [confirmando, setConfirmando] = useState(false)
   const resumen = resumirHistorial(historial)
   const marcadas = useDatos(obtenerMarcadas, CLAVES_MARCADAS)
@@ -33,7 +36,6 @@ export default function Progreso({ onPracticar, onRepasoInteligente, onPracticar
 
   const borrar = () => {
     borrarHistorial()
-    setHistorial([])
     setConfirmando(false)
   }
 
@@ -49,13 +51,13 @@ export default function Progreso({ onPracticar, onRepasoInteligente, onPracticar
         <div className="progreso-card animate-fade">
           {onRepasoInteligente && (
             <div className="progreso-acciones">
-              <button className="progreso-accion principal" onClick={() => onRepasoInteligente(10)}>
+              <Boton variante="primario" onClick={() => onRepasoInteligente(10)}>
                 🧠 Repaso inteligente
-              </button>
-              <button className="progreso-accion" onClick={onPracticarMarcadas} disabled={!marcadas.length}>
+              </Boton>
+              <Boton onClick={onPracticarMarcadas} disabled={!marcadas.length}>
                 ⭐ Practicar guardadas ({marcadas.length})
-              </button>
-              <button className="progreso-accion" onClick={onEstadisticas}>📊 Ver estadísticas completas</button>
+              </Boton>
+              <Boton onClick={onEstadisticas}>📊 Ver estadísticas completas</Boton>
             </div>
           )}
           <div className="progreso-stats">
@@ -64,11 +66,11 @@ export default function Progreso({ onPracticar, onRepasoInteligente, onPracticar
               <div className="progreso-label">Simulacros</div>
             </div>
             <div className="progreso-stat">
-              <div className="progreso-num" style={{ color: colorPorcentaje(resumen.mejor) }}>{resumen.mejor}%</div>
+              <div className="progreso-num" style={{ color: textoPorcentaje(resumen.mejor) }}>{resumen.mejor}%</div>
               <div className="progreso-label">Mejor puntaje</div>
             </div>
             <div className="progreso-stat">
-              <div className="progreso-num" style={{ color: colorPorcentaje(resumen.promedio) }}>{resumen.promedio}%</div>
+              <div className="progreso-num" style={{ color: textoPorcentaje(resumen.promedio) }}>{resumen.promedio}%</div>
               <div className="progreso-label">Promedio</div>
             </div>
             {resumen.mejorGlobal !== null && (
@@ -132,15 +134,15 @@ export default function Progreso({ onPracticar, onRepasoInteligente, onPracticar
           )}
 
           <div className="progreso-borrar">
-            <RespaldoProgreso onImportado={setHistorial} />
+            <RespaldoProgreso />
             {confirmando ? (
               <>
                 <span>¿Borrar todo tu historial? No se puede deshacer.</span>
-                <button className="btn-borrar confirmar" onClick={borrar}>Sí, borrar</button>
-                <button className="btn-borrar" onClick={() => setConfirmando(false)}>Cancelar</button>
+                <Boton variante="peligro" tamano="pequeno" onClick={borrar}>Sí, borrar</Boton>
+                <Boton tamano="pequeno" onClick={() => setConfirmando(false)}>Cancelar</Boton>
               </>
             ) : (
-              <button className="btn-borrar" onClick={() => setConfirmando(true)}>🗑 Borrar historial</button>
+              <Boton variante="peligro-suave" tamano="pequeno" onClick={() => setConfirmando(true)}>🗑 Borrar historial</Boton>
             )}
           </div>
         </div>

@@ -2,6 +2,7 @@ import { PRUEBAS, getPrueba } from '../data/pruebas.js'
 import { HABILIDADES } from '../data/habilidades.js'
 import { PESOS } from '../utils/puntaje.js'
 import { AUTOR } from '../data/autor.js'
+import Boton from './Boton.jsx'
 import '../styles/Banco.css'
 import '../styles/Acerca.css'
 import '../styles/Guia.css'
@@ -37,7 +38,7 @@ export default function GuiaExamen({ onVolver, onIniciarCompleto }) {
   return (
     <div className="banco-page guia-page">
       <div className="container-simulacro">
-        <button className="banco-volver" onClick={onVolver}>← Volver al inicio</button>
+        <Boton variante="texto" className="btn-volver" onClick={onVolver}>← Volver al inicio</Boton>
         <h1 className="section-title banco-titulo">🧭 Guía del examen Saber 11°</h1>
         <p className="section-subtitle">Lo que necesitas saber para presentar el examen con confianza.</p>
 
@@ -58,7 +59,7 @@ export default function GuiaExamen({ onVolver, onIniciarCompleto }) {
           <p className="acerca-texto">
             Es un promedio ponderado: cada prueba se multiplica por su peso, se suman, se dividen entre {sumaPesos} y el resultado se multiplica por 5.
           </p>
-          <table className="acerca-tabla">
+          <table className="tabla">
             <thead><tr><th scope="col">Prueba</th><th scope="col">Peso</th></tr></thead>
             <tbody>
               {Object.entries(PESOS).map(([p, w]) => <tr key={p}><td>{getPrueba(p).icono} {p}</td><td>{w}</td></tr>)}
@@ -102,7 +103,7 @@ export default function GuiaExamen({ onVolver, onIniciarCompleto }) {
 
         <div className="guia-cta">
           <p>¿Listo para medirte? Haz el simulacro completo: 50 preguntas en 50 minutos, como en el examen.</p>
-          <button className="btn-start-main" onClick={onIniciarCompleto}>📝 Hacer el simulacro completo</button>
+          <Boton variante="acento" tamano="grande" onClick={onIniciarCompleto}>📝 Hacer el simulacro completo</Boton>
         </div>
         <p className="acerca-credito guia-credito">Guía elaborada por {AUTOR.nombre}. No reemplaza la información oficial del ICFES.</p>
       </div>

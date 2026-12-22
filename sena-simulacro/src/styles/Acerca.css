@@ -5,7 +5,7 @@
 .acerca-hero {
   text-align: center;
   color: #fff;
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #1e5fa8 100%);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
   border-radius: var(--radius-xl);
   padding: 2.5rem 1.5rem;
   box-shadow: var(--shadow-lg);
@@ -13,12 +13,12 @@
 .acerca-logo {
   width: 64px; height: 64px; margin: 0 auto .75rem;
   display: grid; place-items: center; font-size: 2rem;
-  border-radius: 16px; background: linear-gradient(135deg, var(--accent), #ff8c42);
+  border-radius: var(--radius-md); background: linear-gradient(135deg, var(--accent), var(--accent-2));
 }
 .acerca-hero h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 800; }
 .acerca-hero p { color: rgba(255,255,255,.8); margin-top: .4rem; }
 .acerca-version {
-  display: inline-block; margin-top: .9rem; padding: .25rem .8rem; border-radius: 99px;
+  display: inline-block; margin-top: .9rem; padding: .25rem .8rem; border-radius: var(--radius-pill);
   background: rgba(245,166,35,.25); border: 1px solid rgba(245,166,35,.5); color: #ffd166;
   font-size: .75rem; font-weight: 700;
 }
@@ -51,13 +51,6 @@
 .acerca-modulo > span { font-size: 1.5rem; }
 .acerca-modulo strong { color: var(--titulo); }
 .acerca-modulo p { font-size: .8rem; color: var(--text-muted); line-height: 1.45; }
-
-.acerca-tabla {
-  width: 100%; border-collapse: collapse; background: var(--bg-card);
-  border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--borde); font-size: .86rem;
-}
-.acerca-tabla th, .acerca-tabla td { padding: .6rem .85rem; text-align: left; border-bottom: 1px solid var(--borde-suave); }
-.acerca-tabla th { background: var(--bg-light); color: var(--titulo); font-size: .78rem; text-transform: uppercase; letter-spacing: .5px; }
 
 .acerca-texto { font-size: .9rem; color: var(--text-muted); margin-bottom: .8rem; }
 .acerca-credito { font-size: .8rem; font-weight: 700; color: var(--titulo); }

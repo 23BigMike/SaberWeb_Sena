@@ -1,0 +1,76 @@
+# Informe de cumplimiento
+
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.0.0
+
+Fecha: 22 de diciembre de 2026.
+
+## Matriz
+"Verificado" significa probado en el código y en PostgreSQL local. **La base de datos publicada sigue en la versión 5 hasta ejecutar la migración.**
+
+| Requerimiento | Actividades | Estado | Evidencia |
+|---|---|---|---|
+| 1. MER | Modelo, diccionario y correspondencia con el código | Verificado | [02](02_MODELO_ENTIDAD_RELACION.md), [modelo completo](02B_MODELO_RELACIONAL_COMPLETO.md), [diagrama](03_DIAGRAMA_MER/mer.png), `mer.test.js` |
+| | Correspondencia con producción | **Pendiente** | Requiere la migración |
+| 2. Arquitectura | Documentos, diagramas, justificación y riesgos | Verificado | [04](04_ARQUITECTURA_SISTEMA.md), [05](05_PERSISTENCIA_INFORMACION.md), [06](06_MATRIZ_RIESGOS.md) |
+| | Concurrencia y recuperación | Verificado | `esquema.test.js`, `grupo.test.js`, `respaldo-bd.test.js` |
+| | Copia programada de producción | **Pendiente** | Requiere la clave secreta |
+| 3. UI | Sistema de diseño y revisión de pantallas | Verificado | [07](07_ESTANDARIZACION_UI.md), capturas |
+| 4. Validaciones | Aplicación y base de datos | Verificado | [08](08_VALIDACIONES_Y_CONTROLES.md) |
+| | Rigen en producción | **Pendiente** | Requiere la migración |
+| 5. Usuarios y perfiles | Identificación, roles, permisos y sesión | Verificado | [09](09_AUTENTICACION_Y_PERMISOS.md), 10 pruebas de perfiles |
+| | Perfiles en producción | **Pendiente** | Requiere la migración |
+
+## Componentes
+| Nuevos | Para qué |
+|---|---|
+| `Boton`, `Campo`, `Aviso` | Sistema de diseño |
+| `IdentidadUsuario` | Usuario y rol en la barra |
+| `AccesoDocente`, `MiCuenta` | Acceso, registro y datos de la cuenta |
+| `AvisoAlmacenamiento` | Avisar si no se puede guardar |
+
+**Corregidos:** `PanelDocente`, `UnirseGrupo`, `Navbar`, `Footer`, `Result`, `Progreso`, `RespaldoProgreso`, `BancoPreguntas`, `EstadoConexion`, `NotaPregunta`, `Quiz`, `QuestionCard`, `Logros` y `GraficaEvolucion`. En los demás cambió solo el botón o la tabla.
+
+## Archivos
+**Nuevos** (en `sena-simulacro/`)
+- **scripts:** `respaldo-bd.js`, `respaldo-bd.test.js`
+- **src/components:** `AccesoDocente.jsx`, `Aviso.jsx`, `AvisoAlmacenamiento.jsx`, `Boton.jsx`, `Campo.jsx`, `Identidad.test.jsx`, `IdentidadUsuario.jsx`, `MiCuenta.jsx`
+- **src/styles:** `Identidad.css`, `Sistema.css`
+- **src/utils:** `docente.js`, `permisos.js`, `persistencia.test.jsx`, `useFormulario.js`, `useSesion.js`, `validaciones.js`, `validaciones.test.js`
+- **supabase/pruebas:** `baseDePrueba.js`, `esquema-v5.sql`, `esquema.test.js`, `mer.test.js`
+- **supabase:** `verificacion.sql`
+
+**Modificados** (69, sin contar la documentación)
+- **raíz:** `.gitignore`, `package-lock.json`, `package.json`, `vite.config.js`
+- **public:** `sw.js`
+- **src:** `App.jsx`, `main.jsx`
+- **src/components:** `AcercaDe.jsx`, `AvisoActualizacion.jsx`, `AyudaAtajos.jsx`, `BancoPreguntas.jsx`, `Bienvenida.jsx`, `Configurador.jsx`, `ErrorBoundary.jsx`, `Estadisticas.jsx`, `EstadoConexion.jsx`, `GraficaEvolucion.jsx`, `GuiaExamen.jsx`, `HabilidadesReforzar.jsx`, `Home.jsx`, `InstalarApp.jsx`, `Logros.jsx`, `Navbar.jsx`, `NotaPregunta.jsx`, `PanelDocente.jsx`, `PanelDocente.test.jsx`, `Progreso.jsx`, `QuestionCard.jsx`, `Quiz.jsx`, `RespaldoProgreso.jsx`, `Result.jsx`, `RetoDiario.jsx`, `UnirseGrupo.jsx`
+- **src/data:** `autor.js`, `pruebas.js`
+- **src/styles:** `Acerca.css`, `Banco.css`, `Configurador.css`, `Docente.css`, `Estadisticas.css`, `Footer.css`, `Global.css`, `Guia.css`, `HabilidadesReforzar.css`, `Home.css`, `InstalarApp.css`, `Logros.css`, `Navbar.css`, `Progreso.css`, `Quiz.css`, `Result.css`, `RetoDiario.css`, `index.css`, `questionCard.css`
+- **src/test:** `setup.js`, `supabaseFalso.js`
+- **src/utils:** `almacenamiento.js`, `enCurso.js`, `grupo.js`, `grupo.test.js`, `historial.js`, `marcadas.js`, `notas.js`, `preferencias.js`, `puntaje.js`, `respaldo.js`, `retoDiario.js`, `seguimiento.js`
+- **supabase:** `esquema.sql`
+
+## Migración
+`supabase/esquema.sql`: tabla `perfiles`, columna `clave_envio`, 7 restricciones, 2 índices únicos, disparador de perfiles, permisos por columna y políticas que exigen cuenta activa. **Probada en local; no ejecutada en producción.**
+
+## Pruebas
+262 automáticas y 71 comprobaciones en Chrome, todas superadas. Lo que no se pudo ejecutar está en [10.4](10_PLAN_DE_PRUEBAS.md).
+
+## Pendientes
+1. Ejecutar la migración en producción y verificarla.
+2. Exigir contraseñas de 8 caracteres en Supabase.
+3. Configurar y programar la copia de la base.
+4. Recuperación de contraseña dentro de la app.
+5. Probar en celulares reales, Firefox y Safari.
+6. Actualizar la presentación de `presentacion/`, que describe la versión anterior.
+
+## Ejecutar
+```bash
+cd sena-simulacro
+npm install
+npm run dev
+npm test
+```
+
+## Evidencias para la sustentación
+Seguir la [guía](12_GUIA_DE_SUSTENTACION.md). Capturas y resultados en [`evidencias/`](evidencias/).

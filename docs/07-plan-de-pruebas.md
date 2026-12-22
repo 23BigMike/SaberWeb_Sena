@@ -1,6 +1,6 @@
 # 7. Plan de pruebas
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 5.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.0.0
 
 ## 7.1 Estrategia
 
@@ -13,7 +13,7 @@
 | Integración continua | GitHub Actions | Todo lo anterior + compilación en cada cambio |
 | Manual | Navegador y celular | Diseño adaptable, instalación PWA, impresión, panel docente con Supabase |
 
-## 7.2 Archivos de prueba automática (22 archivos, 173 pruebas)
+## 7.2 Archivos de prueba automática (28 archivos, 262 pruebas)
 
 | Archivo | Qué prueba |
 |---|---|
@@ -38,6 +38,12 @@
 | `components/Version4.test.jsx` | ⭐ en el simulacro, tiempo por respuesta, estadísticas, repaso inteligente, botón atrás, tamaño de texto, banco por estado |
 | `components/Version5.test.jsx` | Simulacro completo y reloj general, reto del día, bienvenida, atajos con ?, alto contraste, sin conexión, guía, notas, compartir |
 | `utils/retoDiario.test.js` | Preguntas del día, racha de retos, notas, texto para compartir y lectura en voz alta |
+| `components/Identidad.test.jsx` | Usuario y rol visibles con cada perfil, unirse a un grupo |
+| `utils/validaciones.test.js` | Reglas de los formularios, mensajes y permisos por rol |
+| `utils/persistencia.test.jsx` | Guardado todo o nada, datos alterados y aviso de fallo |
+| `supabase/pruebas/esquema.test.js` | Permisos, RLS, restricciones, concurrencia y migración en PostgreSQL |
+| `supabase/pruebas/mer.test.js` | El MER coincide con la base de datos |
+| `scripts/respaldo-bd.test.js` | Copiar, verificar y restaurar la base |
 | `seguridad.test.js` | La CSP de `vercel.json` autoriza el script de `index.html` y bloquea marcos y objetos |
 
 ## 7.3 Casos de prueba principales
@@ -82,10 +88,12 @@
 ```
 npm run lint      → sin errores
 npm run validar   → Banco de preguntas: 600 en total · ✓ Todas las preguntas son válidas
-npm test          → Test Files 22 passed (22) · Tests 173 passed (173)
-npm run cobertura → líneas 84 % · instrucciones 82 % · funciones 82 % · ramas 77 %
+npm test          → Test Files 28 passed (28) · Tests 262 passed (262)
+npm run cobertura → líneas 87 % · instrucciones 86 % · funciones 84 % · ramas 81 %
 npm run build     → ✓ compilado, sin avisos de tamaño (archivo más grande: 219 kB)
 ```
+
+Casos del plan de mejoramiento (PM-01 a PM-23): [10_PLAN_DE_PRUEBAS.md](../DOCUMENTACION_PLAN_MEJORAMIENTO/10_PLAN_DE_PRUEBAS.md).
 
 ## 7.5 Pruebas manuales recomendadas
 

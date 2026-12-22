@@ -4,6 +4,7 @@
 import { leer, escribir } from './almacenamiento.js'
 import { diaLocal, calcularRacha } from './logros.js'
 import { PRUEBAS } from '../data/pruebas.js'
+import { esConteo } from './validaciones.js'
 
 export const CLAVE_RETOS = 'saber11.retos.v1'
 export const PREGUNTAS_POR_RETO = Object.keys(PRUEBAS).length
@@ -26,8 +27,9 @@ export function preguntasDelDia(banco, fecha = new Date()) {
   }).filter(Boolean)
 }
 
+export const esReto = (dia, r) => /^\d{4}-\d{2}-\d{2}$/.test(dia) && esConteo(r)
 const esRegistro = d => d && typeof d === 'object' && !Array.isArray(d) &&
-  Object.values(d).every(r => r && Number.isFinite(r.correctas) && Number.isFinite(r.total))
+  Object.entries(d).every(([dia, r]) => esReto(dia, r))
 
 export function obtenerRetos() {
   return leer(CLAVE_RETOS, {}, esRegistro)

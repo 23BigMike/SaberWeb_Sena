@@ -16,7 +16,7 @@
   background: var(--bg-card); border: 1px solid var(--borde); border-radius: var(--radius-sm);
   padding: .6rem .75rem .6rem 2.1rem; position: relative; font-size: .85rem;
 }
-.guia-lista-chequeo li::before { content: '☐'; position: absolute; left: .75rem; color: var(--accent-dark); font-weight: 800; }
+.guia-lista-chequeo li::before { content: '☐'; position: absolute; left: .75rem; color: var(--acento-texto); font-weight: 800; }
 .guia-cta {
   margin-top: 2rem; text-align: center; padding: 1.5rem; border-radius: var(--radius-lg);
   background: var(--bg-card); border: 1px solid var(--borde);

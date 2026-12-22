@@ -3,6 +3,7 @@ import { RESUMEN_PRUEBAS, TOTAL_PREGUNTAS } from '../data/resumen.js'
 import { HABILIDADES } from '../data/habilidades.js'
 import { obtenerHistorial } from '../utils/historial.js'
 import RespaldoProgreso from './RespaldoProgreso.jsx'
+import Boton from './Boton.jsx'
 import '../styles/Banco.css'
 import '../styles/Acerca.css'
 
@@ -49,7 +50,7 @@ export default function AcercaDe({ onVolver }) {
   return (
     <div className="acerca-page">
       <div className="container-simulacro">
-        <button className="banco-volver" onClick={onVolver}>← Volver al inicio</button>
+        <Boton variante="texto" className="btn-volver" onClick={onVolver}>← Volver al inicio</Boton>
 
         <section className="acerca-hero animate-fade">
           <div className="acerca-logo" aria-hidden="true">🎓</div>
@@ -94,7 +95,7 @@ export default function AcercaDe({ onVolver }) {
 
         <section className="acerca-seccion" aria-labelledby="titulo-banco">
           <h2 id="titulo-banco" className="acerca-subtitulo">Contenido: {TOTAL_PREGUNTAS} preguntas</h2>
-          <table className="acerca-tabla">
+          <table className="tabla">
             <thead><tr><th scope="col">Prueba</th><th scope="col">Preguntas</th><th scope="col">Habilidades</th></tr></thead>
             <tbody>
               {RESUMEN_PRUEBAS.map(p => (
@@ -110,7 +111,7 @@ export default function AcercaDe({ onVolver }) {
 
         <section className="acerca-seccion" aria-labelledby="titulo-tecnologias">
           <h2 id="titulo-tecnologias" className="acerca-subtitulo">Tecnologías</h2>
-          <table className="acerca-tabla">
+          <table className="tabla">
             <thead><tr><th scope="col">Tecnología</th><th scope="col">Uso en el proyecto</th></tr></thead>
             <tbody>
               {TECNOLOGIAS.map(t => <tr key={t.nombre}><td><strong>{t.nombre}</strong></td><td>{t.uso}</td></tr>)}

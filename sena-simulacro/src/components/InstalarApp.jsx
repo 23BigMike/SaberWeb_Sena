@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { suscribirInstalacion, puedeInstalar, instalar, estaInstalada, esIOS, esAndroid } from '../utils/instalacion.js'
+import Boton from './Boton.jsx'
 import '../styles/InstalarApp.css'
 
 // Botón "Instalar app" de la portada.
@@ -37,9 +38,9 @@ export default function InstalarApp() {
 
   return (
     <div className="instalar-app">
-      <button className="btn-instalar" onClick={pulsar} aria-expanded={disponible ? undefined : ayuda}>
+      <Boton variante="claro" className="btn-instalar" onClick={pulsar} aria-expanded={disponible ? undefined : ayuda}>
         <span aria-hidden="true">📲</span> Instalar app
-      </button>
+      </Boton>
 
       {ayuda && ios && (
         <div className="instalar-ayuda" role="note">

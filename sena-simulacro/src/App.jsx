@@ -5,6 +5,7 @@ import Quiz from './components/Quiz.jsx'
 import Result from './components/Result.jsx'
 import Footer from './components/Footer.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
+import AvisoAlmacenamiento from './components/AvisoAlmacenamiento.jsx'
 import AvisoActualizacion from './components/AvisoActualizacion.jsx'
 import EstadoConexion from './components/EstadoConexion.jsx'
 import Bienvenida from './components/Bienvenida.jsx'
@@ -19,6 +20,7 @@ import { aplicarPreferencias } from './utils/preferencias.js'
 import { preguntasDelDia, guardarReto } from './utils/retoDiario.js'
 import { CONFIG_ESTANDAR, CONFIG_COMPLETO } from './data/pruebas.js'
 import { HAY_SUPABASE } from './utils/conexion.js'
+import { useSesion } from './utils/useSesion.js'
 import { obtenerGrupo, enviarResultado, enviarPendientes } from './utils/grupo.js'
 import './App.css'
 
@@ -74,6 +76,9 @@ export default function App() {
   // Ventanas: bienvenida (primera visita) y ayuda de atajos (tecla ?)
   const [bienvenida, setBienvenida] = useState(debeMostrarBienvenida)
   const [atajos, setAtajos] = useState(false)
+  // Quién inició sesión (docente) y sección abierta de su panel: 'grupos' | 'cuenta'
+  const sesion = useSesion(pagina === 'docente')
+  const [seccionDocente, setSeccionDocente] = useState('grupos')
   const primeraVez = useRef(true)
   const desdeHistorial = useRef(false)
 
@@ -142,7 +147,11 @@ export default function App() {
   // Al abrir la app: tamaño de texto elegido y resultados pendientes de enviar (por falta de internet)
   useEffect(() => {
     aplicarPreferencias()
-    if (HAY_SUPABASE && obtenerGrupo()) enviarPendientes()
+    if (!HAY_SUPABASE) return
+    const reintentar = () => { if (obtenerGrupo()) enviarPendientes() }
+    reintentar()
+    window.addEventListener('online', reintentar) // también al recuperar la conexión
+    return () => window.removeEventListener('online', reintentar)
   }, [])
 
   // Cada cambio de página queda en el historial del navegador
@@ -204,6 +213,16 @@ export default function App() {
   // Páginas que se abren desde la barra superior o el pie de página
   const navegar = (destino) => {
     if (destino === 'home') return volverAInicio()
+    // Opciones del usuario en la barra superior
+    if (destino === 'grupo') {
+      volverAInicio()
+      setTimeout(() => document.getElementById('grupo')?.scrollIntoView?.({ behavior: 'smooth', block: 'center' }), 50)
+      return
+    }
+    if (destino === 'docente' || destino === 'cuenta') {
+      setSeccionDocente(destino === 'cuenta' ? 'cuenta' : 'grupos')
+      destino = 'docente'
+    }
     setPagina(destino)
     window.scrollTo(0, 0)
   }
@@ -228,18 +247,20 @@ export default function App() {
     return () => window.removeEventListener('popstate', alNavegar)
   }, [])
 
-  const cargando = <p className="docente-cargando container-simulacro">Cargando…</p>
+  const cargando = <p className="cargando container-simulacro" role="status"><span className="btn-indicador" aria-hidden="true" /> Cargando…</p>
 
   return (
     <div className="app-wrapper">
       <a className="saltar-contenido" href="#contenido">Saltar al contenido</a>
       <Navbar
         onDocente={HAY_SUPABASE && pagina !== 'docente' && pagina !== 'quiz' ? () => navegar('docente') : null}
+        sesion={HAY_SUPABASE ? sesion : null}
         onNavegar={pagina !== 'quiz' ? navegar : null}
         pagina={pagina}
         onAtajos={() => setAtajos(true)}
       />
       <EstadoConexion />
+      <AvisoAlmacenamiento />
       <main className="app-main" id="contenido">
         <ErrorBoundary key={pagina} onReiniciar={volverAInicio}>
           <Suspense fallback={cargando}>
@@ -261,7 +282,9 @@ export default function App() {
                 onPracticarMarcadas={practicarMarcadas}
               />
             )}
-            {pagina === 'docente' && <PanelDocente onVolver={volverAInicio} />}
+            {pagina === 'docente' && (
+              <PanelDocente sesion={sesion} seccion={seccionDocente} onSeccion={setSeccionDocente} onVolver={volverAInicio} />
+            )}
           </Suspense>
           {pagina === 'home' && (
             <Home

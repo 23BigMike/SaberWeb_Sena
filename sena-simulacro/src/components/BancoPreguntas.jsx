@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import questions from '../data/questions.js'
-import { PRUEBAS, DIFICULTADES, getPrueba } from '../data/pruebas.js'
+import { PRUEBAS, DIFICULTADES, getPrueba, textoDePrueba } from '../data/pruebas.js'
 import { HABILIDADES, getHabilidad } from '../data/habilidades.js'
 import { buscarPreguntas, contarPor, paginar, habilidadDePregunta } from '../utils/busqueda.js'
 import RevisionPregunta from './RevisionPregunta.jsx'
@@ -10,6 +10,8 @@ import { obtenerMarcadas, CLAVE_MARCADAS } from '../utils/marcadas.js'
 import { obtenerNotas, CLAVE_NOTAS } from '../utils/notas.js'
 import { mezclar } from '../utils/seleccion.js'
 import { useDatos } from '../utils/useDatos.js'
+import Boton from './Boton.jsx'
+import Campo from './Campo.jsx'
 import '../styles/Banco.css'
 
 const POR_PAGINA = 15
@@ -60,7 +62,7 @@ export default function BancoPreguntas({ onPracticar, onPracticarPreguntas, onVo
   return (
     <div className="banco-page">
       <div className="container-simulacro">
-        <button className="banco-volver" onClick={onVolver}>← Volver al inicio</button>
+        <Boton variante="texto" className="btn-volver" onClick={onVolver}>← Volver al inicio</Boton>
         <h1 className="section-title banco-titulo">📖 Banco de preguntas</h1>
         <p className="section-subtitle">
           Explora las {questions.length} preguntas, filtra por prueba, dificultad o habilidad
@@ -68,49 +70,34 @@ export default function BancoPreguntas({ onPracticar, onPracticarPreguntas, onVo
         </p>
 
         <div className="banco-filtros" role="search">
-          <label className="banco-campo banco-busqueda">
-            <span>Buscar</span>
-            <input
-              type="search"
-              value={filtros.texto}
-              placeholder="Palabra clave, tema o número de pregunta…"
-              onChange={e => cambiar('texto', e.target.value)}
-            />
-          </label>
-          <label className="banco-campo">
-            <span>Prueba</span>
-            <select value={filtros.prueba} onChange={e => cambiar('prueba', e.target.value)}>
-              <option value="Todas">Todas</option>
-              {Object.keys(PRUEBAS).map(p => <option key={p} value={p}>{p}</option>)}
-            </select>
-          </label>
-          <label className="banco-campo">
-            <span>Dificultad</span>
-            <select value={filtros.dificultad} onChange={e => cambiar('dificultad', e.target.value)}>
-              {DIFICULTADES.map(d => <option key={d} value={d}>{d}</option>)}
-            </select>
-          </label>
-          <label className="banco-campo">
-            <span>Habilidad</span>
-            <select value={filtros.habilidad} onChange={e => cambiar('habilidad', e.target.value)}>
-              <option value="Todas">Todas</option>
-              {habilidades.map(([clave, h]) => <option key={clave} value={clave}>{h.nombre}</option>)}
-            </select>
-          </label>
-          <label className="banco-campo">
-            <span>Estado</span>
-            <select value={filtros.estado} onChange={e => cambiar('estado', e.target.value)}>
-              {ESTADOS.map(([valor, texto]) => <option key={valor} value={valor}>{texto}</option>)}
-            </select>
-          </label>
-          <label className="banco-campo">
-            <span>Recursos</span>
-            <select value={filtros.recurso} onChange={e => cambiar('recurso', e.target.value)}>
-              <option value="todas">Todas</option>
-              <option value="tabla">Con tabla</option>
-              <option value="grafica">Con gráfica</option>
-            </select>
-          </label>
+          <Campo
+            className="banco-busqueda"
+            etiqueta="Buscar"
+            type="search"
+            value={filtros.texto}
+            placeholder="Palabra clave, tema o número de pregunta…"
+            onChange={e => cambiar('texto', e.target.value)}
+            maxLength={100}
+          />
+          <Campo como="select" etiqueta="Prueba" value={filtros.prueba} onChange={e => cambiar('prueba', e.target.value)}>
+            <option value="Todas">Todas</option>
+            {Object.keys(PRUEBAS).map(p => <option key={p} value={p}>{p}</option>)}
+          </Campo>
+          <Campo como="select" etiqueta="Dificultad" value={filtros.dificultad} onChange={e => cambiar('dificultad', e.target.value)}>
+            {DIFICULTADES.map(d => <option key={d} value={d}>{d}</option>)}
+          </Campo>
+          <Campo como="select" etiqueta="Habilidad" value={filtros.habilidad} onChange={e => cambiar('habilidad', e.target.value)}>
+            <option value="Todas">Todas</option>
+            {habilidades.map(([clave, h]) => <option key={clave} value={clave}>{h.nombre}</option>)}
+          </Campo>
+          <Campo como="select" etiqueta="Estado" value={filtros.estado} onChange={e => cambiar('estado', e.target.value)}>
+            {ESTADOS.map(([valor, texto]) => <option key={valor} value={valor}>{texto}</option>)}
+          </Campo>
+          <Campo como="select" etiqueta="Recursos" value={filtros.recurso} onChange={e => cambiar('recurso', e.target.value)}>
+            <option value="todas">Todas</option>
+            <option value="tabla">Con tabla</option>
+            <option value="grafica">Con gráfica</option>
+          </Campo>
         </div>
 
         <div className="banco-resumen" id="banco-resultados" aria-live="polite">
@@ -120,25 +107,25 @@ export default function BancoPreguntas({ onPracticar, onPracticarPreguntas, onVo
           ))}
           <span>📊 Con tabla o gráfica: {conRecursos}</span>
           {hayFiltros && (
-            <button className="banco-limpiar" onClick={() => { setFiltros(FILTROS_INICIALES); setPagina(1) }}>
+            <Boton tamano="pequeno" onClick={() => { setFiltros(FILTROS_INICIALES); setPagina(1) }}>
               Limpiar filtros
-            </button>
+            </Boton>
           )}
           {hayFiltros && resultados.length > 0 && onPracticarPreguntas && (
-            <button
-              className="banco-practicar"
+            <Boton
+              variante="acento" tamano="pequeno" className="banco-practicar"
               onClick={() => onPracticarPreguntas(mezclar(resultados).slice(0, MAXIMO_PRACTICA))}
             >
               ▶ Practicar estas ({Math.min(resultados.length, MAXIMO_PRACTICA)})
-            </button>
+            </Boton>
           )}
           {filtros.habilidad !== 'Todas' && onPracticar && (
-            <button
-              className="banco-practicar"
+            <Boton
+              variante="acento" tamano="pequeno" className="banco-practicar"
               onClick={() => onPracticar({ clave: filtros.habilidad, ...getHabilidad(filtros.habilidad) })}
             >
               🎯 Practicar esta habilidad
-            </button>
+            </Boton>
           )}
         </div>
 
@@ -159,7 +146,7 @@ export default function BancoPreguntas({ onPracticar, onPracticarPreguntas, onVo
                     aria-expanded={estaAbierta}
                     onClick={() => setAbierta(estaAbierta ? null : q.id)}
                   >
-                    <span className="banco-id" style={{ background: cfg.bg, color: cfg.color }}>#{q.id}</span>
+                    <span className="banco-id" style={{ background: cfg.bg, color: textoDePrueba(cfg) }}>#{q.id}</span>
                     <span className="banco-info">
                       <span className="banco-enunciado">{q.enunciado}</span>
                       <span className="banco-meta">
@@ -184,9 +171,9 @@ export default function BancoPreguntas({ onPracticar, onPracticarPreguntas, onVo
 
         {totalPaginas > 1 && (
           <nav className="banco-paginas" aria-label="Páginas de resultados">
-            <button disabled={actual === 1} onClick={() => irAPagina(actual - 1)}>← Anterior</button>
+            <Boton tamano="pequeno" disabled={actual === 1} onClick={() => irAPagina(actual - 1)}>← Anterior</Boton>
             <span>Página {actual} de {totalPaginas}</span>
-            <button disabled={actual === totalPaginas} onClick={() => irAPagina(actual + 1)}>Siguiente →</button>
+            <Boton tamano="pequeno" disabled={actual === totalPaginas} onClick={() => irAPagina(actual + 1)}>Siguiente →</Boton>
           </nav>
         )}
       </div>

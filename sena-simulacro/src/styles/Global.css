@@ -2,7 +2,6 @@
    GLOBAL.CSS — Variables y base
    ============================ */
 
-
 :root {
   /* Paleta principal */
   --primary:       #1a3c6e;
@@ -14,13 +13,24 @@
   --danger:        #ef4444;
   --warning:       #f59e0b;
   --info:          #3b82f6;
+  --accent-2:      #ff8c42;                /* segundo tono del degradado naranja */
+  --danger-fuerte: #dc2626;                /* fondo rojo con texto blanco legible */
+  --sobre-primario: #ffffff;               /* texto encima del color primario */
+  --enlace:        var(--primary-light);   /* enlaces y bordes al pasar el cursor */
+  --acento-texto:  #8a5206;                /* naranja legible como texto */
+
+  /* Estados: fondo, borde y texto de avisos, errores y etiquetas */
+  --exito-fondo: rgba(34,197,94,.1);        --exito-borde: rgba(34,197,94,.4);        --exito-texto: #166534;
+  --advertencia-fondo: rgba(245,158,11,.14); --advertencia-borde: rgba(245,158,11,.5); --advertencia-texto: #854d0e;
+  --error-fondo: rgba(239,68,68,.08);       --error-borde: rgba(239,68,68,.35);       --error-texto: #b91c1c;
+  --info-fondo: rgba(59,130,246,.1);        --info-borde: rgba(59,130,246,.35);       --info-texto: #1d4ed8;
 
   /* Pruebas */
-  --color-lectura:  #e74c3c;
+  --color-lectura:  #c0392b;
   --color-mate:     #8e44ad;
-  --color-sociales: #16a085;
-  --color-ciencias: #27ae60;
-  --color-ingles:   #2980b9;
+  --color-sociales: #117a65;
+  --color-ciencias: #1e8449;
+  --color-ingles:   #2471a3;
 
   /* Fondo */
   --bg-main:   #f0f4f9;
@@ -37,6 +47,7 @@
   /* Líneas y bordes */
   --borde:       #e2e8f0;
   --borde-suave: #f1f5f9;
+  --borde-control: #8291a7;                /* contraste 3:1 en campos y botones */
 
   color-scheme: light;
 
@@ -48,6 +59,8 @@
 
   /* Bordes */
   --radius-sm: 8px;
+  --radius-control: 10px;                  /* botones, campos y avisos */
+  --radius-pill: 999px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 28px;
@@ -60,6 +73,17 @@
   /* Tipografía */
   --font-display: 'Sora', sans-serif;
   --font-body:    'Space Grotesk', sans-serif;
+  --texto-xs: .76rem;
+  --texto-s:  .82rem;
+  --texto-m:  .9rem;
+  --texto-l:  1.02rem;
+
+  /* Espacios */
+  --esp-1: .25rem;
+  --esp-2: .5rem;
+  --esp-3: .75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -83,7 +107,7 @@ h1, h2, h3, h4, h5 {
 /* Scroll */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg-light); }
-::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: var(--radius-control); }
 
 /* Animaciones base */
 @keyframes fadeIn {
@@ -132,6 +156,14 @@ h1, h2, h3, h4, h5 {
 
   --borde:       #2a3650;
   --borde-suave: #1f2a40;
+  --borde-control: #64748f;
+
+  --enlace: #8fb4ff;
+  --acento-texto: #ffd166;
+  --exito-texto: #86efac;
+  --advertencia-texto: #fcd34d;
+  --error-texto: #fca5a5;
+  --info-texto: #93c5fd;
 
   --shadow-sm:  0 1px 3px rgba(0,0,0,.4);
   --shadow-md:  0 4px 16px rgba(0,0,0,.45);
@@ -203,8 +235,3 @@ h1, h2, h3, h4, h5 {
   border-radius: var(--radius-md); box-shadow: var(--shadow-xl); font-size: .85rem;
   animation: fadeIn .3s ease both;
 }
-.aviso-actualizacion button {
-  background: var(--accent); color: var(--primary-dark); border: none; border-radius: 8px;
-  padding: .35rem .8rem; font-weight: 800; cursor: pointer;
-}
-.aviso-actualizacion .cerrar { background: none; color: rgba(255,255,255,.7); padding: .2rem .4rem; }

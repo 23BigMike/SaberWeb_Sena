@@ -1,6 +1,6 @@
 # 6. Manual técnico
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 5.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.0.0
 
 ## 6.1 Requisitos del entorno
 
@@ -30,8 +30,9 @@ npm run dev        # http://localhost:5173
 | `npm run preview` | Sirve la versión compilada |
 | `npm run lint` | Revisión estática con ESLint |
 | `npm run validar` | Valida las 600 preguntas del banco |
-| `npm test` | 173 pruebas automáticas con Vitest |
+| `npm test` | 262 pruebas automáticas con Vitest (app y base de datos) |
 | `npm run cobertura` | Pruebas con informe de cobertura (`coverage/index.html`) |
+| `npm run respaldo:bd` | Copia de la base de datos ([detalles](../DOCUMENTACION_PLAN_MEJORAMIENTO/05_PERSISTENCIA_INFORMACION.md)) |
 
 ## 6.4 Estructura
 
@@ -55,7 +56,7 @@ SaberWeb_Sena/
 ## 6.5 Configuración del panel docente (Supabase)
 
 1. Crear un proyecto en Supabase.
-2. En **SQL Editor** ejecutar `sena-simulacro/supabase/esquema.sql` (tablas, funciones y políticas RLS).
+2. En **SQL Editor** ejecutar `sena-simulacro/supabase/esquema.sql` (tablas, funciones y políticas RLS). Para actualizar una base de la versión 5 se ejecuta el mismo archivo: ver [11.3](../DOCUMENTACION_PLAN_MEJORAMIENTO/11_MANUAL_TECNICO.md).
 3. En **Authentication → URL Configuration**: *Site URL* con la dirección publicada; en *Redirect URLs* `https://TU-APP.vercel.app/**` y `http://localhost:5173/**`.
 4. Crear `sena-simulacro/.env.local` (no se sube al repositorio):
    ```
@@ -81,7 +82,7 @@ SaberWeb_Sena/
 Editar `src/data/autor.js`. El pie de página, "Acerca del proyecto", los respaldos y el reporte impreso toman los datos de ahí.
 
 ### Publicar una versión nueva de la caché sin internet
-Cambiar `VERSION` en `public/sw.js` (por ejemplo `saber11-v5`) para que los usuarios reciban los archivos nuevos.
+Cambiar `VERSION` en `public/sw.js` (por ejemplo `saber11-v6`) para que los usuarios reciban los archivos nuevos.
 
 ### Guardar un dato nuevo en el navegador
 Usar `leer(clave, porDefecto, validar)` y `escribir(clave, valor)` de `src/utils/almacenamiento.js`, nunca `localStorage` directamente. Para que una pantalla se actualice sola cuando el dato cambie, leerlo con el hook `useDatos(funcionQueLee, [CLAVE])`.

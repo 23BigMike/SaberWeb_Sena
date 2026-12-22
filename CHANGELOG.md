@@ -2,6 +2,33 @@
 
 Autor: **MIGUEL ANGEL NARVAEZ MONTUFAR**
 
+## [6.0.0] — 2026-12-22
+
+Plan de mejoramiento SENA. **Requiere ejecutar `supabase/esquema.sql` en Supabase**; mientras tanto la app sigue funcionando con la base anterior.
+
+### Agregado
+- **Usuario y rol siempre visibles** en la barra superior, con acceso a la cuenta y a cerrar sesión.
+- **Mi cuenta**: el docente cambia su nombre y su contraseña.
+- **Perfiles** con rol y estado: una cuenta suspendida pierde el acceso.
+- **Cierre de sesión** a los 30 minutos sin actividad.
+- **Copia de la base de datos** con verificación y restauración (`npm run respaldo:bd`).
+- **Aviso** cuando el navegador no permite guardar el progreso.
+- **Sistema de diseño**: `Boton`, `Campo` y `Aviso`.
+- Pruebas de la base de datos en PostgreSQL real; 262 pruebas en total.
+- Documentación en `DOCUMENTACION_PLAN_MEJORAMIENTO/`.
+
+### Cambiado
+- Los formularios muestran todos los errores junto a cada campo.
+- Las contraseñas nuevas exigen 8 caracteres, con letras y números.
+- Los colores de las pruebas son un poco más oscuros para que el texto se lea mejor.
+
+### Corregido
+- El servidor aceptaba resultados incoherentes, envíos duplicados y grupos repetidos.
+- El panel mostraba solo los primeros 1000 resultados de un grupo.
+- Un resultado pendiente podía perderse; ahora también se reintenta al volver el internet.
+- El panel podía mostrar mensajes internos del servidor.
+- Importar un respaldo podía quedar a medias.
+
 ## [5.0.0] — 2026-12-21
 
 ### Agregado

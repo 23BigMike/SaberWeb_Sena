@@ -6,6 +6,7 @@ import UnirseGrupo from './UnirseGrupo.jsx'
 import InstalarApp from './InstalarApp.jsx'
 import RetoDiario from './RetoDiario.jsx'
 import { HAY_SUPABASE } from '../utils/conexion.js'
+import Boton from './Boton.jsx'
 import '../styles/Home.css'
 
 const features = [
@@ -60,22 +61,22 @@ export default function Home({ onIniciar, enCurso, onContinuar, onDescartar, onP
             </div>
           </div>
 
-          <button className="btn-start-main" onClick={() => onIniciar(CONFIG_ESTANDAR)}>
+          <Boton variante="acento" tamano="grande" onClick={() => onIniciar(CONFIG_ESTANDAR)}>
             <span aria-hidden="true">🚀</span>
             Comenzar Simulacro
-          </button>
+          </Boton>
 
           {(onCompleto || onGuia) && (
             <div className="hero-secundarios">
               {onCompleto && (
-                <button className="btn-hero-secundario" onClick={onCompleto}>
+                <Boton variante="claro" onClick={onCompleto}>
                   <span aria-hidden="true">📝</span> Simulacro completo tipo ICFES <small>50 preguntas · 50 min</small>
-                </button>
+                </Boton>
               )}
               {onGuia && (
-                <button className="btn-hero-secundario" onClick={onGuia}>
+                <Boton variante="claro" onClick={onGuia}>
                   <span aria-hidden="true">🧭</span> Guía del examen
-                </button>
+                </Boton>
               )}
             </div>
           )}
@@ -106,10 +107,10 @@ export default function Home({ onIniciar, enCurso, onContinuar, onDescartar, onP
                 </p>
               </div>
               <div className="continuar-acciones">
-                <button className="btn-continuar" onClick={onContinuar}>
+                <Boton variante="acento" onClick={onContinuar}>
                   <span aria-hidden="true">▶</span> Continuar
-                </button>
-                <button className="btn-descartar" onClick={onDescartar}>Descartar</button>
+                </Boton>
+                <Boton onClick={onDescartar}>Descartar</Boton>
               </div>
             </div>
           </div>

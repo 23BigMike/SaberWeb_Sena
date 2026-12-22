@@ -11,6 +11,7 @@ import { useDatos } from '../utils/useDatos.js'
 import GraficaEvolucion from './GraficaEvolucion.jsx'
 import RespaldoProgreso from './RespaldoProgreso.jsx'
 import { AUTOR, PROYECTO } from '../data/autor.js'
+import Boton from './Boton.jsx'
 import '../styles/Banco.css'
 import '../styles/Estadisticas.css'
 
@@ -52,11 +53,11 @@ export default function Estadisticas({ onVolver, onIniciar, onPracticar, onRepas
     return (
       <div className="banco-page">
         <div className="container-simulacro">
-          <button className="banco-volver" onClick={onVolver}>← Volver al inicio</button>
+          <Boton variante="texto" className="btn-volver" onClick={onVolver}>← Volver al inicio</Boton>
           <h1 className="section-title banco-titulo">📊 Mis estadísticas</h1>
           <div className="banco-vacio est-vacio">
             <p>Aún no tienes simulacros. Haz el primero y aquí verás tu evolución, tus habilidades y tu avance en el banco.</p>
-            <button className="btn-start-main" onClick={onIniciar}>🚀 Hacer mi primer simulacro</button>
+            <Boton variante="acento" tamano="grande" onClick={onIniciar}>🚀 Hacer mi primer simulacro</Boton>
             <RespaldoProgreso hayHistorial={false} />
           </div>
         </div>
@@ -85,7 +86,7 @@ export default function Estadisticas({ onVolver, onIniciar, onPracticar, onRepas
   return (
     <div className="banco-page est-page">
       <div className="container-simulacro">
-        <button className="banco-volver" onClick={onVolver}>← Volver al inicio</button>
+        <Boton variante="texto" className="btn-volver" onClick={onVolver}>← Volver al inicio</Boton>
         <div className="solo-impresion reporte-encabezado">
           <strong>{PROYECTO.nombre} — Mis estadísticas</strong>
           <span>{formatoFecha.format(new Date())}</span>
@@ -104,11 +105,11 @@ export default function Estadisticas({ onVolver, onIniciar, onPracticar, onRepas
         </div>
 
         <div className="est-acciones">
-          <button className="est-btn principal" onClick={() => onRepasoInteligente(10)}>🧠 Repaso inteligente</button>
-          <button className="est-btn" disabled={!marcadas.length} onClick={onPracticarMarcadas}>
+          <Boton variante="primario" onClick={() => onRepasoInteligente(10)}>🧠 Repaso inteligente</Boton>
+          <Boton disabled={!marcadas.length} onClick={onPracticarMarcadas}>
             ⭐ Practicar guardadas ({marcadas.length})
-          </button>
-          <button className="est-btn" onClick={() => window.print()}>🖨️ Imprimir / PDF</button>
+          </Boton>
+          <Boton onClick={() => window.print()}>🖨️ Imprimir / PDF</Boton>
         </div>
 
         {/* Evolución y meta */}
@@ -132,12 +133,12 @@ export default function Estadisticas({ onVolver, onIniciar, onPracticar, onRepas
               : ` Te faltan ${preferencias.meta - ultimoGlobal} puntos según tu último puntaje global (${ultimoGlobal}).`)}
           </p>
           <GraficaEvolucion intentos={evolucion} metaPorcentaje={metaPorcentaje} />
-          <button className="est-tabla-toggle" aria-expanded={verTabla} onClick={() => setVerTabla(v => !v)}>
+          <Boton variante="texto" aria-expanded={verTabla} onClick={() => setVerTabla(v => !v)}>
             {verTabla ? 'Ocultar tabla' : 'Ver datos en tabla'}
-          </button>
+          </Boton>
           {verTabla && (
             <div className="est-tabla-contenedor">
-              <table className="acerca-tabla est-tabla">
+              <table className="tabla">
                 <thead><tr><th scope="col">Fecha</th><th scope="col">Correctas</th><th scope="col">%</th><th scope="col">Global</th><th scope="col">Modo</th></tr></thead>
                 <tbody>
                   {historial.map(i => (
@@ -193,7 +194,7 @@ export default function Estadisticas({ onVolver, onIniciar, onPracticar, onRepas
               etiqueta={<>{getPrueba(h.prueba).icono} {h.nombre}</>}
               valor={h.porcentaje}
               detalle={`${h.correctas}/${h.total}`}
-              accion={<button className="est-practicar" onClick={() => onPracticar(h)} aria-label={`Practicar ${h.nombre}`}>Practicar</button>}
+              accion={<Boton tamano="pequeno" className="est-practicar" onClick={() => onPracticar(h)} aria-label={`Practicar ${h.nombre}`}>Practicar</Boton>}
             />
           ))}
         </section>

@@ -23,6 +23,7 @@ npm run dev      # 2. Iniciar en http://localhost:5173
 | `npm run lint` | Revisa el código con ESLint |
 | `npm run validar` | Revisa que todas las preguntas estén bien construidas |
 | `npm test` | Ejecuta las pruebas automáticas (Vitest) |
+| `npm run respaldo:bd` | Copia de la base de datos |
 | `npm run cobertura` | Pruebas con informe de cobertura (`coverage/index.html`) |
 
 ## ✨ Características
@@ -110,6 +111,10 @@ src/
 │   ├── Footer.jsx        ← Pie de página con créditos del autor
 │   ├── ErrorBoundary.jsx ← Recuperación ante errores
 │   ├── PanelDocente.jsx  ← Panel del docente (Supabase)
+│   ├── AccesoDocente.jsx ← Inicio de sesión y registro
+│   ├── MiCuenta.jsx      ← Nombre y contraseña del docente
+│   ├── IdentidadUsuario.jsx ← Usuario y rol en la barra superior
+│   ├── Boton, Campo, Aviso ← Sistema de diseño
 │   ├── UnirseGrupo.jsx   ← El estudiante se une a un grupo
 │   └── InstalarApp.jsx   ← Botón para instalar la PWA
 ├── data/
@@ -133,6 +138,10 @@ src/
 │   ├── respaldo.js       ← Exportar / importar el historial
 │   ├── busqueda.js       ← Búsqueda, filtros y paginación del banco
 │   ├── grupo.js          ← Grupo del docente y envío de resultados
+│   ├── docente.js        ← Consultas del panel docente
+│   ├── useSesion.js      ← Usuario, perfil y cierre por inactividad
+│   ├── permisos.js       ← Qué puede hacer cada rol
+│   ├── validaciones.js   ← Reglas y mensajes de los formularios
 │   └── resumenGrupo.js   ← Estadísticas del grupo para el docente
 ├── styles/               ← Estilos por componente (Global.css tiene el tema)
 ├── test/                 ← Configuración de las pruebas

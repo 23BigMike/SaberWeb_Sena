@@ -1,0 +1,104 @@
+/* =====================================================================
+   SISTEMA.CSS — Sistema de diseño de SaberWeb SENA
+   Botones, campos, avisos y tablas de TODA la aplicación. Los colores, radios,
+   espacios y tamaños de letra son variables de Global.css.
+   Componentes: Boton.jsx, Campo.jsx, Aviso.jsx · Guía completa en
+   DOCUMENTACION_PLAN_MEJORAMIENTO/07_ESTANDARIZACION_UI.md
+   ===================================================================== */
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  min-height: 42px; padding: var(--esp-2) var(--esp-4);
+  border: 1px solid transparent; border-radius: var(--radius-control);
+  font-family: var(--font-body); font-size: var(--texto-m); font-weight: 700; line-height: 1.25;
+  text-align: center; text-decoration: none; cursor: pointer; transition: var(--trans-fast);
+}
+.btn-pequeno { min-height: 34px; padding: var(--esp-1) var(--esp-3); font-size: var(--texto-s); }
+.btn-grande  { min-height: 52px; padding: var(--esp-3) var(--esp-5); font-size: var(--texto-l); border-radius: var(--radius-md); }
+
+.btn:hover:not(:disabled)  { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn:active:not(:disabled) { transform: none; box-shadow: none; filter: brightness(.94); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn[aria-busy="true"] { cursor: progress; }
+
+.btn-primario { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--sobre-primario); }
+.btn-acento   { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--primary-dark); }
+.btn-peligro  { background: var(--danger-fuerte); color: #fff; }
+.btn-primario:hover:not(:disabled), .btn-acento:hover:not(:disabled), .btn-peligro:hover:not(:disabled) { filter: brightness(1.07); }
+
+.btn-secundario { background: var(--bg-card); color: var(--text-main); border-color: var(--borde-control); }
+.btn-secundario:hover:not(:disabled) { border-color: var(--enlace); color: var(--enlace); }
+
+.btn-peligro-suave { background: var(--error-fondo); color: var(--error-texto); border-color: var(--error-borde); }
+.btn-peligro-suave:hover:not(:disabled) { border-color: var(--error-texto); }
+
+/* Sobre fondos oscuros (portada y avisos flotantes) */
+.btn-claro { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.45); }
+.btn-claro:hover:not(:disabled) { background: rgba(255,255,255,.22); border-color: #fff; }
+
+/* Enlaces de acción dentro del contenido */
+.btn-texto { min-height: 0; padding: var(--esp-1) 0; background: none; color: var(--enlace); }
+.btn-texto:hover:not(:disabled) { text-decoration: underline; transform: none; box-shadow: none; }
+
+.btn-volver { margin-bottom: var(--esp-4); }
+.btn-indicador {
+  width: 1em; height: 1em; flex-shrink: 0; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite;
+}
+
+/* ---------- Campos de formulario ---------- */
+.formulario { display: flex; flex-direction: column; gap: var(--esp-4); }
+.formulario-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
+
+.campo { display: flex; flex-direction: column; gap: var(--esp-1); min-width: 0; }
+.campo > label { font-size: var(--texto-s); font-weight: 700; color: var(--titulo); }
+.campo-requerido::after { content: ' *'; color: var(--error-texto); }
+.campo-control {
+  width: 100%; min-width: 0; min-height: 42px; padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--borde-control); border-radius: var(--radius-control);
+  background: var(--bg-light); color: var(--text-main); font-size: var(--texto-m); transition: var(--trans-fast);
+}
+textarea.campo-control { resize: vertical; }
+.campo-control::placeholder { color: var(--text-light); opacity: 1; }
+.campo-control:hover:not(:disabled) { border-color: var(--enlace); }
+.campo-control:disabled { opacity: .55; cursor: not-allowed; }
+.campo.con-error .campo-control { border-color: var(--error-texto); background: var(--error-fondo); }
+.campo-error { font-size: var(--texto-s); font-weight: 600; color: var(--error-texto); }
+.campo-error::before { content: '⚠ '; }
+.campo-ayuda { font-size: var(--texto-xs); color: var(--text-muted); }
+
+/* Casilla con texto largo */
+.casilla { display: flex; align-items: flex-start; gap: var(--esp-2); font-size: var(--texto-s); line-height: 1.5; color: var(--text-muted); cursor: pointer; }
+.casilla input { margin-top: .2rem; width: 1.1rem; height: 1.1rem; flex-shrink: 0; accent-color: var(--primary-light); }
+
+/* ---------- Avisos ---------- */
+.aviso {
+  display: flex; align-items: flex-start; gap: var(--esp-2); margin: var(--esp-3) 0;
+  padding: var(--esp-3) var(--esp-4); border: 1px solid; border-radius: var(--radius-control);
+  font-size: var(--texto-m); line-height: 1.5; text-align: left;
+}
+.aviso-texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.aviso-error       { background: var(--error-fondo);       border-color: var(--error-borde);       color: var(--error-texto); }
+.aviso-exito       { background: var(--exito-fondo);       border-color: var(--exito-borde);       color: var(--exito-texto); }
+.aviso-advertencia { background: var(--advertencia-fondo); border-color: var(--advertencia-borde); color: var(--advertencia-texto); }
+.aviso-info        { background: var(--info-fondo);        border-color: var(--info-borde);        color: var(--info-texto); }
+/* A todo el ancho, debajo de la barra superior */
+.aviso-franja { margin: 0; border-width: 0 0 1px; border-radius: 0; justify-content: center; font-size: var(--texto-s); font-weight: 600; }
+.aviso-franja .aviso-texto { flex: 0 1 auto; }
+
+/* Carga de datos */
+.cargando { display: flex; align-items: center; gap: var(--esp-2); padding: var(--esp-4) 0; color: var(--text-muted); }
+
+/* ---------- Tablas ---------- */
+.tabla-scroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: var(--texto-m); }
+.tabla th, .tabla td { padding: var(--esp-2) var(--esp-3); text-align: left; border-bottom: 1px solid var(--borde); }
+.tabla thead th { background: var(--bg-light); color: var(--text-muted); font-size: var(--texto-xs); text-transform: uppercase; letter-spacing: .04em; }
+.tabla tbody th { color: var(--titulo); }
+.tabla tbody tr:hover { background: var(--bg-light); }
+.tabla small { color: var(--text-muted); margin-left: .3rem; }
+
+@media print {
+  .btn { display: none !important; }
+}

@@ -1,6 +1,6 @@
 # 3. Arquitectura del sistema
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 5.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.0.0
 
 ## 3.1 Vista general
 
@@ -64,7 +64,10 @@ flowchart TB
 | `Progreso` + `Logros` + `RespaldoProgreso` + `HabilidadesReforzar` | Seguimiento del estudiante. |
 | `BancoPreguntas` | Explorador del banco. |
 | `AcercaDe` | Información del proyecto y del autor. |
-| `PanelDocente` + `UnirseGrupo` | Funciones con Supabase. |
+| `PanelDocente` + `AccesoDocente` + `MiCuenta` + `UnirseGrupo` | Funciones con Supabase. |
+| `IdentidadUsuario` | Nombre y rol del usuario en la barra, con las opciones de su cuenta. |
+| `Boton`, `Campo`, `Aviso` | Sistema de diseño: los usan todas las pantallas. |
+| `AvisoAlmacenamiento` | Avisa si el navegador no permite guardar. |
 | `InstalarApp` | Instalación de la PWA. |
 
 ## 3.4 Módulos de lógica (`src/utils`)
@@ -89,6 +92,10 @@ flowchart TB
 | `respaldo.js` | Crea, valida, combina e importa respaldos `.json`. |
 | `busqueda.js` | Búsqueda sin tildes, filtros, conteos y paginación del banco. |
 | `grupo.js` | Unirse a un grupo, enviar resultados y reintentar los pendientes. |
+| `docente.js` | Consultas del panel docente: perfil, grupos y resultados por páginas. |
+| `useSesion.js` | Usuario, perfil y cierre de sesión por inactividad. |
+| `permisos.js` | Qué puede hacer cada rol en la interfaz. |
+| `validaciones.js` + `useFormulario.js` | Reglas, mensajes y comportamiento de los formularios. |
 | `resumenGrupo.js` | Estadísticas del grupo y exportación CSV. |
 | `instalacion.js` | Detecta si la app se puede instalar. |
 

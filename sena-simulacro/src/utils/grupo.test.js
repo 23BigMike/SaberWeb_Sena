@@ -107,3 +107,60 @@ describe('Enviar resultados', () => {
     expect(contarPendientes()).toBe(0)
   })
 })
+
+describe('Integridad de los envíos', () => {
+  const sinRed = () => cliente.rpc.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+  const pendientes = () => JSON.parse(localStorage.getItem('saber11.pendientes.v1') ?? '[]')
+
+  it('cada resultado lleva una clave única, y es la misma al reintentar', async () => {
+    await unirseAGrupo('K7M2QX', 'Ana')
+    sinRed()
+    await enviarResultado(stats)
+    const [{ p_clave: clave }] = pendientes()
+    expect(clave).toMatch(/^[0-9a-f-]{36}$/)
+    await enviarPendientes()
+    expect(cliente.rpc).toHaveBeenLastCalledWith('enviar_resultado', expect.objectContaining({ p_clave: clave }))
+  })
+
+  it('no pierde un resultado que se agrega mientras se envían los pendientes', async () => {
+    await unirseAGrupo('K7M2QX', 'Ana')
+    sinRed()
+    await enviarResultado(stats)
+    // Otra pestaña agrega uno justo durante el envío
+    cliente.rpc.mockImplementationOnce(async () => {
+      localStorage.setItem('saber11.pendientes.v1', JSON.stringify([...pendientes(), { p_clave: 'otra', p_codigo: 'K7M2QX' }]))
+      return { data: null, error: null }
+    })
+    expect(await enviarPendientes()).toBe(1)
+    expect(pendientes().map(p => p.p_clave)).toEqual(['otra'])
+  })
+
+  it('dos reintentos a la vez no envían dos veces lo mismo', async () => {
+    await unirseAGrupo('K7M2QX', 'Ana')
+    sinRed()
+    await enviarResultado(stats)
+    cliente.rpc.mockClear()
+    await Promise.all([enviarPendientes(), enviarPendientes()])
+    expect(cliente.rpc).toHaveBeenCalledTimes(1)
+  })
+
+  it('si el servidor rechaza los datos, avisa y no insiste', async () => {
+    await unirseAGrupo('K7M2QX', 'Ana')
+    cliente.rpc.mockResolvedValueOnce({ data: null, error: { code: '23514', message: 'check' } })
+    expect(await enviarResultado(stats)).toBe('rechazado')
+    expect(contarPendientes()).toBe(0)
+  })
+
+  it('si el servidor pide esperar (429), queda pendiente', async () => {
+    await unirseAGrupo('K7M2QX', 'Ana')
+    cliente.rpc.mockResolvedValueOnce({ data: null, error: { code: 'PT429', message: 'x' } })
+    expect(await enviarResultado(stats)).toBe('pendiente')
+  })
+
+  it('funciona con la base de datos anterior, sin clave de envío', async () => {
+    await unirseAGrupo('K7M2QX', 'Ana')
+    cliente.rpc.mockResolvedValueOnce({ data: null, error: { code: 'PGRST202', message: 'x' } })
+    expect(await enviarResultado(stats)).toBe('enviado')
+    expect(cliente.rpc.mock.lastCall[1]).not.toHaveProperty('p_clave')
+  })
+})

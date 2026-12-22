@@ -9,7 +9,8 @@
   font-size: .82rem;
 }
 
-.footer-contenido {
+/* Dos clases: el ancho común (.container-simulacro) anula el relleno vertical si va solo */
+.footer-app .footer-contenido {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1.3fr;
   gap: 1.5rem;
@@ -22,8 +23,8 @@
 .footer-logo {
   width: 40px; height: 40px; flex-shrink: 0;
   display: grid; place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), #ff8c42);
+  border-radius: var(--radius-control);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
   font-size: 1.2rem;
 }
 .footer-nombre { font-family: var(--font-display); font-weight: 800; color: #fff; font-size: 1rem; }
@@ -49,7 +50,7 @@
 }
 
 @media (max-width: 720px) {
-  .footer-contenido { grid-template-columns: 1fr; gap: 1.1rem; }
+  .footer-app .footer-contenido { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 }
 
 /* Pantalla de error */

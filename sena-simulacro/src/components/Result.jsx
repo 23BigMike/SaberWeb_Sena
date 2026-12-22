@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { getPrueba } from '../data/pruebas.js'
-import { aciertosPorPrueba, puntajeGlobal } from '../utils/puntaje.js'
+import { getPrueba, textoDePrueba } from '../data/pruebas.js'
+import { aciertosPorPrueba, puntajeGlobal, textoPorcentaje } from '../utils/puntaje.js'
 import RevisionPregunta from './RevisionPregunta.jsx'
 import { AUTOR, PROYECTO } from '../data/autor.js'
 import { compartirResultado } from '../utils/compartir.js'
 import HabilidadesReforzar from './HabilidadesReforzar.jsx'
 import { aciertosPorHabilidad, habilidadesAReforzar } from '../data/habilidades.js'
+import Aviso from './Aviso.jsx'
+import Boton from './Boton.jsx'
 import '../styles/Result.css'
 import '../styles/Docente.css'
 
@@ -23,6 +25,7 @@ const MENSAJES_ENVIO = {
   enviado: '✅ Resultado enviado a tu docente',
   pendiente: '⏳ Sin conexión: tu resultado se enviará a tu docente la próxima vez que abras la app',
   'grupo-invalido': '⚠️ No se pudo enviar: el grupo ya no existe. Revisa el código con tu docente',
+  rechazado: '⚠️ El servidor no aceptó el resultado. Sal del grupo, vuelve a unirte con tu nombre completo e inténtalo de nuevo',
 }
 
 export default function Result({ estadisticas, envio, onReintentar, onRepasar, onPracticar, onInicio }) {
@@ -107,7 +110,7 @@ export default function Result({ estadisticas, envio, onReintentar, onRepasar, o
                 />
               </svg>
               <div className="score-inner">
-                <div className="score-number" style={{ color: scoreColor }}>{porcentaje}%</div>
+                <div className="score-number" style={{ color: textoPorcentaje(porcentaje) }}>{porcentaje}%</div>
                 <div className="score-label">Puntaje</div>
               </div>
             </div>
@@ -116,15 +119,15 @@ export default function Result({ estadisticas, envio, onReintentar, onRepasar, o
           {/* Stats */}
           <div className="stats-grid">
             <div className="stat-item">
-              <div className="stat-num" style={{ color: '#22c55e' }}>{correctas}</div>
+              <div className="stat-num" style={{ color: 'var(--exito-texto)' }}>{correctas}</div>
               <div className="stat-label">✅ Correctas</div>
             </div>
             <div className="stat-item">
-              <div className="stat-num" style={{ color: '#ef4444' }}>{incorrectas}</div>
+              <div className="stat-num" style={{ color: 'var(--error-texto)' }}>{incorrectas}</div>
               <div className="stat-label">❌ Incorrectas</div>
             </div>
             <div className="stat-item">
-              <div className="stat-num" style={{ color: '#3b82f6' }}>{total}</div>
+              <div className="stat-num" style={{ color: 'var(--info-texto)' }}>{total}</div>
               <div className="stat-label">📋 Total</div>
             </div>
           </div>
@@ -184,7 +187,7 @@ export default function Result({ estadisticas, envio, onReintentar, onRepasar, o
                     />
                   </div>
                 </div>
-                <div className="prueba-stat-pct" style={{ color: cfg.color }} title="Puntaje estimado de 0 a 100">
+                <div className="prueba-stat-pct" style={{ color: textoDePrueba(cfg) }} title="Puntaje estimado de 0 a 100">
                   {pct}<span className="prueba-stat-escala">/100</span>
                 </div>
               </div>
@@ -222,7 +225,7 @@ export default function Result({ estadisticas, envio, onReintentar, onRepasar, o
                 >
                   <div
                     className="detail-num"
-                    style={{ background: cfg.bg, color: cfg.color }}
+                    style={{ background: cfg.bg, color: textoDePrueba(cfg) }}
                   >
                     {i + 1}
                   </div>
@@ -246,35 +249,34 @@ export default function Result({ estadisticas, envio, onReintentar, onRepasar, o
         </div>
 
         {compartido && compartido !== 'cancelado' && (
-          <p className="result-compartido" role="status">
-            {compartido === 'copiado' ? '📋 Resultado copiado: pégalo donde quieras compartirlo.'
-              : compartido === 'compartido' ? '✅ ¡Resultado compartido!'
+          <Aviso tipo={compartido === 'error' ? 'error' : 'exito'}>
+            {compartido === 'copiado' ? 'Resultado copiado: pégalo donde quieras compartirlo.'
+              : compartido === 'compartido' ? '¡Resultado compartido!'
               : 'No se pudo compartir en este navegador.'}
-          </p>
+          </Aviso>
         )}
 
         {/* Acciones */}
         <div className="result-actions animate-fade" style={{ animationDelay: '.3s' }}>
           {preguntasFalladas.length > 0 && (
-            <button className="btn-repasar" onClick={() => onRepasar(preguntasFalladas)}>
+            <Boton variante="acento" className="btn-repasar" onClick={() => onRepasar(preguntasFalladas)}>
               <span>🎯</span> Repasar mis errores ({preguntasFalladas.length})
-            </button>
+            </Boton>
           )}
-          <button className="btn-reintentar" onClick={onReintentar}>
+          <Boton variante="primario" onClick={onReintentar}>
             <span>🔄</span> Nuevo simulacro
-          </button>
-          <button
-            className="btn-inicio"
+          </Boton>
+          <Boton
             onClick={async () => setCompartido(await compartirResultado({ porcentaje, correctas, total, global }))}
           >
             <span>📤</span> Compartir
-          </button>
-          <button className="btn-inicio" onClick={imprimir}>
+          </Boton>
+          <Boton onClick={imprimir}>
             <span>🖨️</span> Imprimir / PDF
-          </button>
-          <button className="btn-inicio" onClick={onInicio}>
+          </Boton>
+          <Boton onClick={onInicio}>
             <span>🏠</span> Inicio
-          </button>
+          </Boton>
         </div>
 
       </div>

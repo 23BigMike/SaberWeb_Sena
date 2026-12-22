@@ -1,114 +1,24 @@
 import { useCallback, useEffect, useState } from 'react'
-import { obtenerSupabase } from '../utils/conexion.js'
+import { crearGrupo, eliminarGrupo, listarGrupos, listarResultados } from '../utils/docente.js'
+import { puede } from '../utils/permisos.js'
+import { MAXIMO_NOMBRE, traducirError, validarNombreGrupo } from '../utils/validaciones.js'
+import { useFormulario } from '../utils/useFormulario.js'
 import { resumirGrupo, resultadosACsv } from '../utils/resumenGrupo.js'
 import { habilidadesAReforzar } from '../data/habilidades.js'
 import { PRUEBAS, getPrueba } from '../data/pruebas.js'
+import { HAY_SUPABASE } from '../utils/conexion.js'
 import HabilidadesReforzar from './HabilidadesReforzar.jsx'
+import AccesoDocente from './AccesoDocente.jsx'
+import MiCuenta from './MiCuenta.jsx'
+import Aviso from './Aviso.jsx'
+import Boton from './Boton.jsx'
+import Campo from './Campo.jsx'
 import '../styles/Progreso.css'
 import '../styles/Docente.css'
 
 const formatoFecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
 const fecha = (iso) => formatoFecha.format(new Date(iso))
-
-// Dirección a la que vuelve el docente al confirmar su correo
-const urlPanel = () => `${window.location.origin}${window.location.pathname}?docente`
 const enlaceGrupo = (codigo) => `${window.location.origin}${window.location.pathname}?grupo=${codigo}`
-
-function traducirError(error) {
-  const m = error?.message ?? ''
-  if (/invalid login credentials/i.test(m)) return 'Correo o contraseña incorrectos.'
-  if (/email not confirmed/i.test(m)) return 'Primero confirma tu correo con el enlace que te enviamos.'
-  if (/already registered|already been registered/i.test(m)) return 'Ese correo ya tiene cuenta. Inicia sesión.'
-  if (/password should be at least/i.test(m)) return 'La contraseña debe tener al menos 6 caracteres.'
-  if (/rate limit|too many/i.test(m)) return 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.'
-  if (/fetch|network/i.test(m)) return 'No se pudo conectar. Revisa tu internet.'
-  return m || 'Ocurrió un error. Inténtalo de nuevo.'
-}
-
-// ---------------------------------------------------------------------
-// Inicio de sesión y registro
-// ---------------------------------------------------------------------
-function AccesoDocente({ supabase }) {
-  const [modo, setModo] = useState('entrar') // 'entrar' | 'registrar'
-  const [correo, setCorreo] = useState('')
-  const [clave, setClave] = useState('')
-  const [cargando, setCargando] = useState(false)
-  const [mensaje, setMensaje] = useState(null) // { tipo: 'error' | 'ok', texto }
-
-  const enviar = async (e) => {
-    e.preventDefault()
-    setCargando(true)
-    setMensaje(null)
-    try {
-      if (modo === 'entrar') {
-        const { error } = await supabase.auth.signInWithPassword({ email: correo.trim(), password: clave })
-        if (error) throw error
-      } else {
-        const { data, error } = await supabase.auth.signUp({
-          email: correo.trim(),
-          password: clave,
-          options: { emailRedirectTo: urlPanel() },
-        })
-        if (error) throw error
-        if (!data.session) {
-          setMensaje({ tipo: 'ok', texto: `Te enviamos un correo a ${correo.trim()}. Abre el enlace para confirmar tu cuenta y luego inicia sesión.` })
-          setModo('entrar')
-        }
-      }
-    } catch (error) {
-      setMensaje({ tipo: 'error', texto: traducirError(error) })
-    } finally {
-      setCargando(false)
-    }
-  }
-
-  return (
-    <div className="docente-acceso">
-      <h1>Panel docente</h1>
-      <p className="docente-desc">
-        Crea grupos, comparte el código con tus estudiantes y sigue sus resultados y las habilidades en las que más fallan.
-      </p>
-
-      <div className="docente-pestanas" role="tablist">
-        <button role="tab" aria-selected={modo === 'entrar'} className={modo === 'entrar' ? 'activo' : ''} onClick={() => setModo('entrar')}>
-          Iniciar sesión
-        </button>
-        <button role="tab" aria-selected={modo === 'registrar'} className={modo === 'registrar' ? 'activo' : ''} onClick={() => setModo('registrar')}>
-          Crear cuenta
-        </button>
-      </div>
-
-      <form className="docente-form" onSubmit={enviar}>
-        <label>
-          Correo
-          <input type="email" value={correo} onChange={e => setCorreo(e.target.value)} autoComplete="email" required />
-        </label>
-        <label>
-          Contraseña
-          <input
-            type="password"
-            value={clave}
-            onChange={e => setClave(e.target.value)}
-            autoComplete={modo === 'entrar' ? 'current-password' : 'new-password'}
-            minLength={6}
-            required
-          />
-        </label>
-        {mensaje && (
-          <p className={mensaje.tipo === 'error' ? 'grupo-error' : 'docente-ok'} role={mensaje.tipo === 'error' ? 'alert' : 'status'}>
-            {mensaje.texto}
-          </p>
-        )}
-        <button type="submit" className="btn-grupo principal" disabled={cargando}>
-          {cargando ? 'Un momento…' : modo === 'entrar' ? 'Entrar' : 'Crear cuenta'}
-        </button>
-      </form>
-      <p className="docente-nota">
-        Solo los docentes necesitan cuenta. Los estudiantes se unen con el código del grupo y su nombre, sin contraseña.
-      </p>
-    </div>
-  )
-}
 
 // ---------------------------------------------------------------------
 // Detalle de un grupo
@@ -118,26 +28,20 @@ function DetalleGrupo({ supabase, grupo, onEliminado }) {
   const [error, setError] = useState('')
   const [copiado, setCopiado] = useState('')
   const [confirmando, setConfirmando] = useState(false)
+  const [ocupado, setOcupado] = useState('') // 'cargar' | 'eliminar'
 
-  const consultar = useCallback(() => supabase
-    .from('resultados')
-    .select('*')
-    .eq('grupo_id', grupo.id)
-    .order('creado_en', { ascending: false })
-    .limit(2000), [supabase, grupo.id])
+  const consultar = useCallback(() => listarResultados(supabase, grupo.id).then(
+    data => { setError(''); setResultados(data) },
+    e => setError(traducirError(e)),
+  ), [supabase, grupo.id])
 
-  const aplicar = ({ data, error }) => {
-    setError(error ? traducirError(error) : '')
-    if (!error) setResultados(data)
+  useEffect(() => { consultar() }, [consultar])
+
+  const cargar = async () => {
+    setOcupado('cargar')
+    await consultar()
+    setOcupado('')
   }
-
-  useEffect(() => {
-    let activo = true
-    consultar().then(r => { if (activo) aplicar(r) })
-    return () => { activo = false }
-  }, [consultar])
-
-  const cargar = () => consultar().then(aplicar)
 
   const copiar = async (texto, que) => {
     try {
@@ -145,7 +49,7 @@ function DetalleGrupo({ supabase, grupo, onEliminado }) {
       setCopiado(que)
       setTimeout(() => setCopiado(''), 2000)
     } catch {
-      setCopiado('')
+      setError('El navegador no permitió copiar. Selecciona el código y cópialo a mano.')
     }
   }
 
@@ -159,9 +63,14 @@ function DetalleGrupo({ supabase, grupo, onEliminado }) {
   }
 
   const eliminar = async () => {
-    const { error } = await supabase.from('grupos').delete().eq('id', grupo.id)
-    if (error) setError(traducirError(error))
-    else onEliminado(grupo.id)
+    setOcupado('eliminar')
+    try {
+      await eliminarGrupo(supabase, grupo.id)
+      onEliminado(grupo.id)
+    } catch (e) {
+      setOcupado('')
+      setError(traducirError(e))
+    }
   }
 
   const resumen = resultados ? resumirGrupo(resultados) : null
@@ -175,26 +84,26 @@ function DetalleGrupo({ supabase, grupo, onEliminado }) {
           <div className="docente-codigo-valor">{grupo.codigo}</div>
         </div>
         <div className="docente-codigo-acciones">
-          <button className="btn-grupo" onClick={() => copiar(grupo.codigo, 'codigo')}>
+          <Boton onClick={() => copiar(grupo.codigo, 'codigo')}>
             {copiado === 'codigo' ? '✓ Copiado' : '📋 Copiar código'}
-          </button>
-          <button className="btn-grupo principal" onClick={() => copiar(enlaceGrupo(grupo.codigo), 'enlace')}>
+          </Boton>
+          <Boton variante="primario" onClick={() => copiar(enlaceGrupo(grupo.codigo), 'enlace')}>
             {copiado === 'enlace' ? '✓ Enlace copiado' : '🔗 Copiar enlace para estudiantes'}
-          </button>
+          </Boton>
         </div>
         <p className="docente-nota">
           Comparte el enlace por WhatsApp o en clase. Al abrirlo, el estudiante solo escribe su nombre.
         </p>
       </div>
 
-      {error && <p className="grupo-error" role="alert">{error}</p>}
-      {!resultados && !error && <p className="docente-cargando">Cargando resultados…</p>}
+      {error && <Aviso tipo="error">{error} <Boton variante="texto" onClick={cargar}>Reintentar</Boton></Aviso>}
+      {!resultados && !error && <Cargando>Cargando resultados…</Cargando>}
 
       {resumen && resumen.simulacros === 0 && (
         <div className="docente-vacio">
           <span aria-hidden="true">📭</span>
           <p>Aún no hay resultados. Cuando tus estudiantes se unan y terminen un simulacro, aparecerán aquí.</p>
-          <button className="btn-grupo" onClick={cargar}>🔄 Actualizar</button>
+          <Boton cargando={ocupado === 'cargar'} onClick={cargar}>🔄 Actualizar</Boton>
         </div>
       )}
 
@@ -211,8 +120,8 @@ function DetalleGrupo({ supabase, grupo, onEliminado }) {
           </div>
 
           <div className="docente-barra-acciones">
-            <button className="btn-grupo" onClick={cargar}>🔄 Actualizar</button>
-            <button className="btn-grupo" onClick={descargarCsv}>⬇️ Descargar para Excel</button>
+            <Boton cargando={ocupado === 'cargar'} onClick={cargar}>🔄 Actualizar</Boton>
+            <Boton onClick={descargarCsv}>⬇️ Descargar para Excel</Boton>
           </div>
 
           <h3 className="docente-subtitulo">Aciertos del grupo por prueba</h3>
@@ -244,8 +153,8 @@ function DetalleGrupo({ supabase, grupo, onEliminado }) {
           )}
 
           <h3 className="docente-subtitulo">Estudiantes</h3>
-          <div className="docente-tabla-scroll">
-            <table className="docente-tabla">
+          <div className="tabla-scroll">
+            <table className="tabla">
               <thead>
                 <tr>
                   <th scope="col">Estudiante</th>
@@ -288,11 +197,11 @@ function DetalleGrupo({ supabase, grupo, onEliminado }) {
         {confirmando ? (
           <>
             <span>¿Eliminar el grupo <b>{grupo.nombre}</b> y todos sus resultados? No se puede deshacer.</span>
-            <button className="btn-grupo peligro" onClick={eliminar}>Sí, eliminar</button>
-            <button className="btn-grupo" onClick={() => setConfirmando(false)}>Cancelar</button>
+            <Boton variante="peligro" cargando={ocupado === 'eliminar'} onClick={eliminar}>Sí, eliminar</Boton>
+            <Boton onClick={() => setConfirmando(false)}>Cancelar</Boton>
           </>
         ) : (
-          <button className="btn-grupo peligro-suave" onClick={() => setConfirmando(true)}>🗑 Eliminar grupo</button>
+          <Boton variante="peligro-suave" onClick={() => setConfirmando(true)}>🗑 Eliminar grupo</Boton>
         )}
       </div>
     </div>
@@ -302,43 +211,38 @@ function DetalleGrupo({ supabase, grupo, onEliminado }) {
 // ---------------------------------------------------------------------
 // Grupos del docente
 // ---------------------------------------------------------------------
-function GruposDocente({ supabase, usuario }) {
+function GruposDocente({ supabase }) {
   const [grupos, setGrupos] = useState(null)
   const [seleccionado, setSeleccionado] = useState(null)
-  const [nombre, setNombre] = useState('')
   const [error, setError] = useState('')
-  const [creando, setCreando] = useState(false)
+  const f = useFormulario({ nombre: '' }, v => ({ nombre: validarNombreGrupo(v.nombre, grupos ?? []) }))
 
-  useEffect(() => {
-    let activo = true
-    supabase.from('grupos').select('*').order('creado_en', { ascending: true }).then(({ data, error }) => {
-      if (!activo) return
-      if (error) {
-        setError(traducirError(error))
-        return
-      }
+  const cargar = useCallback(() => listarGrupos(supabase).then(
+    data => {
+      setError('')
       setGrupos(data)
-      setSeleccionado(s => s ?? data[0]?.id ?? null)
-    })
-    return () => { activo = false }
-  }, [supabase])
+      setSeleccionado(s => (data.some(g => g.id === s) ? s : data[0]?.id ?? null))
+    },
+    e => setError(traducirError(e)),
+  ), [supabase])
 
-  const crear = async (e) => {
-    e.preventDefault()
-    const limpio = nombre.trim().replace(/\s+/g, ' ')
-    if (!limpio) return
-    setCreando(true)
+  useEffect(() => { cargar() }, [cargar])
+
+  const crear = f.alEnviar(async ({ nombre }) => {
     setError('')
-    const { data, error } = await supabase.from('grupos').insert({ nombre: limpio }).select().single()
-    setCreando(false)
-    if (error) {
-      setError(traducirError(error))
-      return
+    try {
+      const nuevo = await crearGrupo(supabase, nombre)
+      setGrupos(g => [...(g ?? []), nuevo])
+      setSeleccionado(nuevo.id)
+      f.reiniciar()
+    } catch (e) {
+      // Lo creó en otra pestaña: se muestra junto al campo y se actualiza la lista
+      if (e.code === '23505') {
+        f.ponerErrores({ nombre: 'Ya tienes un grupo con ese nombre.' })
+        cargar()
+      } else setError(traducirError(e))
     }
-    setGrupos(g => [...(g ?? []), data])
-    setSeleccionado(data.id)
-    setNombre('')
-  }
+  })
 
   const alEliminar = (id) => {
     const restantes = grupos.filter(g => g.id !== id)
@@ -349,18 +253,11 @@ function GruposDocente({ supabase, usuario }) {
   const grupo = grupos?.find(g => g.id === seleccionado)
 
   return (
-    <div className="docente-panel">
-      <div className="docente-cabecera">
-        <div>
-          <h1>Panel docente</h1>
-          <p className="docente-desc">Sesión iniciada como <b>{usuario.email}</b></p>
-        </div>
-        <button className="btn-grupo" onClick={() => supabase.auth.signOut()}>Cerrar sesión</button>
-      </div>
-
+    <>
       <div className="docente-grupos">
         {grupos?.map(g => (
           <button
+            type="button"
             key={g.id}
             className={`docente-grupo-chip ${g.id === seleccionado ? 'activo' : ''}`}
             aria-pressed={g.id === seleccionado}
@@ -369,22 +266,14 @@ function GruposDocente({ supabase, usuario }) {
             👥 {g.nombre}
           </button>
         ))}
-        <form className="docente-nuevo" onSubmit={crear}>
-          <input
-            value={nombre}
-            onChange={e => setNombre(e.target.value)}
-            placeholder="Nombre del grupo, ej: 11-A"
-            maxLength={60}
-            aria-label="Nombre del nuevo grupo"
-          />
-          <button type="submit" className="btn-grupo principal" disabled={creando || !nombre.trim()}>
-            + Crear grupo
-          </button>
+        <form className="docente-nuevo" onSubmit={crear} noValidate>
+          <Campo etiqueta="Nombre del nuevo grupo" {...f.campo('nombre')} placeholder="Ej: 11-A" maxLength={MAXIMO_NOMBRE} required />
+          <Boton type="submit" variante="primario" cargando={f.enviando} disabled={!grupos}>+ Crear grupo</Boton>
         </form>
       </div>
 
-      {error && <p className="grupo-error" role="alert">{error}</p>}
-      {!grupos && !error && <p className="docente-cargando">Cargando tus grupos…</p>}
+      {error && <Aviso tipo="error">{error} <Boton variante="texto" onClick={cargar}>Reintentar</Boton></Aviso>}
+      {!grupos && !error && <Cargando>Cargando tus grupos…</Cargando>}
       {grupos?.length === 0 && (
         <div className="docente-vacio">
           <span aria-hidden="true">👋</span>
@@ -392,50 +281,78 @@ function GruposDocente({ supabase, usuario }) {
         </div>
       )}
       {grupo && <DetalleGrupo key={grupo.id} supabase={supabase} grupo={grupo} onEliminado={alEliminar} />}
-    </div>
+    </>
   )
 }
 
-// ---------------------------------------------------------------------
-export default function PanelDocente({ onVolver }) {
-  const [supabase, setSupabase] = useState(null)
-  const [sesion, setSesion] = useState(undefined) // undefined = cargando
+function Cargando({ children }) {
+  return <p className="cargando" role="status"><span className="btn-indicador" aria-hidden="true" /> {children}</p>
+}
 
-  useEffect(() => {
-    let cancelar = () => {}
-    let activo = true
-    obtenerSupabase().then(cliente => {
-      if (!activo) return
-      if (!cliente) {
-        setSesion(null)
-        return
-      }
-      setSupabase(cliente)
-      cliente.auth.getSession().then(({ data }) => { if (activo) setSesion(data.session) })
-      const { data } = cliente.auth.onAuthStateChange((_evento, s) => { if (activo) setSesion(s) })
-      cancelar = () => data.subscription.unsubscribe()
-    })
-    return () => { activo = false; cancelar() }
-  }, [])
+// ---------------------------------------------------------------------
+// sesion: resultado de useSesion(). seccion: 'grupos' | 'cuenta'
+export default function PanelDocente({ sesion, seccion = 'grupos', onSeccion, onVolver }) {
+  const { supabase, usuario, perfil, error, cargando, aviso, reintentar, cerrarSesion, actualizarPerfil } = sesion
 
   // Si llegó desde el enlace de confirmación (?docente), limpiar la dirección
   useEffect(() => {
-    if (sesion && /[?&]docente\b/.test(window.location.search)) {
-      window.history.replaceState(null, '', window.location.pathname)
+    if (usuario && /[?&]docente\b/.test(window.location.search)) {
+      window.history.replaceState(null, '', `${window.location.pathname}?pagina=docente`)
     }
-  }, [sesion])
+  }, [usuario])
+
+  let contenido
+  if (!HAY_SUPABASE) {
+    contenido = <Aviso tipo="error">Esta versión de la app no tiene configurada la conexión con Supabase.</Aviso>
+  } else if (cargando) {
+    contenido = <Cargando>Comprobando tu sesión…</Cargando>
+  } else if (!supabase) {
+    contenido = <Aviso tipo="error">No se pudo conectar. Revisa tu internet y vuelve a abrir el panel.</Aviso>
+  } else if (!usuario) {
+    contenido = <AccesoDocente supabase={supabase} aviso={aviso} />
+  } else if (!perfil) {
+    contenido = (
+      <Aviso tipo="error">
+        {error} <Boton variante="texto" onClick={reintentar}>Reintentar</Boton>
+      </Aviso>
+    )
+  } else if (!puede(perfil, 'administrar-grupos')) {
+    contenido = (
+      <Aviso tipo="error">
+        No tienes permisos para realizar esta operación: tu cuenta está suspendida. Escribe al administrador de la aplicación.{' '}
+        <Boton variante="texto" onClick={() => cerrarSesion()}>Cerrar sesión</Boton>
+      </Aviso>
+    )
+  } else {
+    contenido = (
+      <div className="docente-panel">
+        <div className="docente-cabecera">
+          <div>
+            <h1>Panel docente</h1>
+            <p className="docente-desc"><b>{perfil.nombre}</b> · {usuario.email}</p>
+          </div>
+          <Boton onClick={() => cerrarSesion()}>Cerrar sesión</Boton>
+        </div>
+        <div className="docente-pestanas" role="tablist" aria-label="Secciones del panel">
+          <button type="button" role="tab" aria-selected={seccion === 'grupos'} className={seccion === 'grupos' ? 'activo' : ''} onClick={() => onSeccion('grupos')}>
+            Mis grupos
+          </button>
+          <button type="button" role="tab" aria-selected={seccion === 'cuenta'} className={seccion === 'cuenta' ? 'activo' : ''} onClick={() => onSeccion('cuenta')}>
+            Mi cuenta
+          </button>
+        </div>
+        {seccion === 'cuenta'
+          ? <MiCuenta supabase={supabase} usuario={usuario} perfil={perfil} onPerfil={actualizarPerfil} />
+          : <GruposDocente key={usuario.id} supabase={supabase} />}
+      </div>
+    )
+  }
 
   return (
     <div className="docente-page">
       <div className="container-simulacro">
-        <button className="btn-volver" onClick={onVolver}>← Volver al simulacro</button>
-
-        {sesion === undefined && <p className="docente-cargando">Cargando…</p>}
-        {sesion === null && !supabase && (
-          <p className="grupo-error">Esta versión de la app no tiene configurada la conexión con Supabase.</p>
-        )}
-        {sesion === null && supabase && <AccesoDocente supabase={supabase} />}
-        {sesion && supabase && <GruposDocente supabase={supabase} usuario={sesion.user} />}
+        <Boton variante="texto" className="btn-volver" onClick={onVolver}>← Volver al inicio</Boton>
+        {contenido}
       </div>
     </div>
   )

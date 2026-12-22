@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import '../styles/Navbar.css'
-import '../styles/Docente.css'
 import Ajustes from './Ajustes.jsx'
+import IdentidadUsuario from './IdentidadUsuario.jsx'
 
 const CLAVE_TEMA = 'saber11.tema'
 
@@ -9,7 +9,8 @@ function temaActual() {
   return document.documentElement.dataset.tema === 'oscuro' ? 'oscuro' : 'claro'
 }
 
-export default function Navbar({ onDocente, onNavegar, pagina, onAtajos }) {
+// sesion: resultado de useSesion(), o null si la app no tiene Supabase configurado
+export default function Navbar({ onDocente, onNavegar, pagina, onAtajos, sesion = null }) {
   const [tema, setTema] = useState(temaActual)
 
   const alternarTema = () => {
@@ -74,11 +75,12 @@ export default function Navbar({ onDocente, onNavegar, pagina, onAtajos }) {
             </button>
           </>
         )}
-        {onDocente && (
+        {onDocente && !sesion?.usuario && (
           <button className="navbar-badge navbar-docente" onClick={onDocente} title="Panel para docentes" aria-label="Panel para docentes">
             <span aria-hidden="true">👩‍🏫</span> <span className="hide-mobile" aria-hidden="true">Docentes</span>
           </button>
         )}
+        {sesion && <IdentidadUsuario sesion={sesion} onNavegar={onNavegar} />}
         <div className="navbar-badge navbar-icfes-badge">
           SENA
         </div>

@@ -9,7 +9,8 @@ import { mezclar } from './seleccion.js'
 
 export const CLAVE_SEGUIMIENTO = 'saber11.seguimiento.v1'
 
-const esRegistro = r => r && Number.isFinite(r.v) && Number.isFinite(r.a) && Number.isFinite(r.f)
+const esCantidad = n => Number.isInteger(n) && n >= 0
+const esRegistro = r => Boolean(r) && esCantidad(r.v) && esCantidad(r.a) && esCantidad(r.f)
 const esSeguimiento = d => d && typeof d === 'object' && !Array.isArray(d) && Object.values(d).every(esRegistro)
 
 export function obtenerSeguimiento() {
@@ -31,10 +32,6 @@ export function registrarRespuestas(respuestas, fecha = new Date().toISOString()
   }
   escribir(CLAVE_SEGUIMIENTO, seguimiento)
   return seguimiento
-}
-
-export function guardarSeguimiento(seguimiento) {
-  return escribir(CLAVE_SEGUIMIENTO, seguimiento)
 }
 
 export function borrarSeguimiento() {

@@ -1,6 +1,6 @@
 # 1. Especificación de requisitos
 
-**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 5.0.0
+**Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · **Versión:** 6.0.0
 
 ## 1.1 Problema
 
@@ -68,6 +68,9 @@ Desarrollar una aplicación web gratuita, accesible desde el computador y el cel
 | RF-37 | El estudiante debe poder compartir su resultado o copiarlo al portapapeles. | Baja |
 | RF-38 | El sistema debe mostrar una bienvenida en la primera visita y una ayuda de atajos con la tecla "?". | Baja |
 | RF-39 | El estudiante debe poder imprimir o guardar como PDF sus estadísticas. | Baja |
+| RF-40 | El sistema debe mostrar siempre el nombre y el rol de quien lo usa, con acceso a su cuenta y a cerrar sesión. | Alta |
+| RF-41 | El docente debe poder cambiar su nombre y su contraseña. | Media |
+| RF-42 | El sistema debe impedir el acceso a grupos y resultados a una cuenta suspendida. | Alta |
 
 ## 1.6 Requisitos no funcionales
 
@@ -90,3 +93,6 @@ Desarrollar una aplicación web gratuita, accesible desde el computador y el cel
 | RNF-15 | Seguridad | La versión publicada envía cabeceras de seguridad (CSP sin `unsafe-inline` en scripts, `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS). |
 | RNF-16 | Calidad | La cobertura de las pruebas automáticas se mide con `npm run cobertura` (más del 80 % de las líneas). |
 | RNF-17 | Disponibilidad | La app avisa cuando no hay conexión y sigue funcionando. |
+| RNF-18 | Seguridad | La sesión del docente se cierra tras 30 minutos sin actividad. |
+| RNF-19 | Integridad | El servidor rechaza resultados incoherentes y no guarda dos veces el mismo envío. |
+| RNF-20 | Recuperación | Debe existir una copia verificable de la base de datos que se pueda restaurar sin sobrescribir. |

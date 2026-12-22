@@ -7,7 +7,7 @@ Tecnología en Análisis y Desarrollo de Software (ADSO) · ADSO 32 · Ficha 318
 
 Aplicación web para practicar las Pruebas Saber 11° (ICFES): **600 preguntas explicadas** en las 5 pruebas, simulacros configurables con temporizador, modo examen, puntaje estimado de 0 a 500, análisis por 18 habilidades, **estadísticas completas con meta de puntaje**, **repaso inteligente**, preguntas guardadas, banco de preguntas con buscador, logros y racha de práctica, respaldo del progreso, reporte imprimible, panel docente con grupos, tamaño de texto ajustable, modo oscuro y uso sin internet (PWA).
 
-**Versión actual: 5.0.0** · [Historial de versiones](CHANGELOG.md)
+**Versión actual: 6.0.0** · [Historial de versiones](CHANGELOG.md)
 
 ### 🌐 Pruébala en línea: **https://saber-web-sena.vercel.app**
 
@@ -16,6 +16,7 @@ Aplicación web para practicar las Pruebas Saber 11° (ICFES): **600 preguntas e
 | Carpeta / archivo | Qué es |
 |---|---|
 | [`sena-simulacro/`](sena-simulacro/) | La aplicación (React 19 + Vite 8). Instrucciones en su [README](sena-simulacro/README.md). |
+| [`DOCUMENTACION_PLAN_MEJORAMIENTO/`](DOCUMENTACION_PLAN_MEJORAMIENTO/00_INFORME_DE_CUMPLIMIENTO.md) | Plan de mejoramiento SENA: auditoría, MER, arquitectura, riesgos, validaciones, permisos, pruebas y guía de sustentación. |
 | [`docs/`](docs/) | Documentación del proyecto: requisitos, casos de uso, arquitectura, modelo de datos, manuales y plan de pruebas. |
 | [`presentacion/`](presentacion/) | Presentación del proyecto (HTML y PDF). |
 | [`.github/workflows/revision.yml`](.github/workflows/revision.yml) | Integración continua: ESLint, validación del banco de preguntas, pruebas automáticas y compilación. |

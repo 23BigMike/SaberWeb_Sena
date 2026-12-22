@@ -38,7 +38,7 @@ export default function Logros({ historial }) {
             <span className="logro-titulo">{l.titulo}</span>
             <span className="logro-desc">{l.desc}</span>
             {!l.obtenido && l.meta > 1 && (
-              <span className="logro-barra" aria-label={`Avance ${l.valor} de ${l.meta}`}>
+              <span className="logro-barra" role="img" aria-label={`Avance ${l.valor} de ${l.meta}`}>
                 <span style={{ width: `${(l.valor / l.meta) * 100}%` }} />
               </span>
             )}

@@ -13,10 +13,5 @@
 .reto-info { flex: 1; min-width: 220px; }
 .reto-info h2 { font-size: 1.05rem; color: var(--titulo); margin-bottom: .2rem; }
 .reto-info p { font-size: .85rem; color: var(--text-muted); }
-.reto-racha { display: inline-block; margin-top: .35rem; font-size: .75rem; font-weight: 700; color: var(--accent-dark); }
+.reto-racha { display: inline-block; margin-top: .35rem; font-size: .75rem; font-weight: 700; color: var(--acento-texto); }
 :root[data-tema="oscuro"] .reto-racha { color: #ffd166; }
-.reto-boton {
-  padding: .65rem 1.2rem; border-radius: var(--radius-md); border: none; cursor: pointer;
-  background: var(--accent); color: var(--primary-dark); font-weight: 800; font-size: .9rem;
-}
-.reto-boton:hover { filter: brightness(1.05); transform: translateY(-1px); }

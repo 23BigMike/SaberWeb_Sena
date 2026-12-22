@@ -46,3 +46,7 @@ export function puntajeGlobal(porPrueba) {
   const ponderado = pruebas.reduce((s, p) => s + puntajes[p] * PESOS[p], 0) / sumaPesos
   return Math.round(ponderado * 5)
 }
+
+// Color del texto de un porcentaje: verde desde 70, azul desde 50 y naranja por debajo
+export const textoPorcentaje = (pct) =>
+  `var(--${pct >= 70 ? 'exito' : pct >= 50 ? 'info' : 'advertencia'}-texto)`

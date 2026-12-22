@@ -19,7 +19,3 @@ export function guardarNota(id, texto) {
   escribir(CLAVE_NOTAS, notas)
   return limpio
 }
-
-export function guardarNotas(notas) {
-  return escribir(CLAVE_NOTAS, esNotas(notas) ? notas : {})
-}

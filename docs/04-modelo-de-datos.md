@@ -10,64 +10,58 @@ Script completo: [`sena-simulacro/supabase/esquema.sql`](../sena-simulacro/supab
 
 ```mermaid
 erDiagram
-  AUTH_USERS ||--o{ GRUPOS : "crea"
-  GRUPOS ||--o{ RESULTADOS : "recibe"
-  AUTH_USERS { uuid id PK }
+  AUTH_USERS ||--o| PERFILES : "tiene (perfiles.id = users.id)"
+  AUTH_USERS ||--o{ GRUPOS : "crea (docente_id)"
+  GRUPOS ||--o{ RESULTADOS : "recibe (grupo_id)"
+  AUTH_USERS {
+    uuid id PK "Cuenta del docente. Tabla de Supabase Auth"
+    text email "Correo"
+    jsonb raw_user_meta_data "Nombre escrito al registrarse"
+  }
+  PERFILES {
+    uuid id PK, FK "FK a auth.users, ON DELETE CASCADE"
+    text nombre "NOT NULL, nombre_valido()"
+    text rol "NOT NULL, solo docente"
+    boolean activo "NOT NULL, por defecto true"
+    timestamptz creado_en "NOT NULL, now()"
+  }
   GRUPOS {
-    uuid id PK
-    uuid docente_id FK
-    text nombre
-    text codigo UK
-    timestamptz creado_en
+    uuid id PK "gen_random_uuid()"
+    uuid docente_id FK "NOT NULL, FK a auth.users, CASCADE"
+    text nombre "NOT NULL, 1-60, unico por docente"
+    text codigo UK "NOT NULL, 4-12 A-Z 0-9"
+    timestamptz creado_en "NOT NULL, now()"
   }
   RESULTADOS {
-    uuid id PK
-    uuid grupo_id FK
-    text estudiante
-    int total
-    int correctas
-    int porcentaje
-    int puntaje_global
-    text modo
-    jsonb por_prueba
-    jsonb por_habilidad
-    timestamptz creado_en
+    uuid id PK "gen_random_uuid()"
+    uuid grupo_id FK "NOT NULL, FK a grupos, CASCADE"
+    text estudiante "NOT NULL, 2-60, nombre_valido()"
+    integer total "NOT NULL, 1-100"
+    integer correctas "NOT NULL, 0 a total"
+    integer porcentaje "NOT NULL, coherente con aciertos"
+    integer puntaje_global "Opcional, 0-500, coherente"
+    text modo "NOT NULL, estudio o examen"
+    jsonb por_prueba "NOT NULL, suma = total"
+    jsonb por_habilidad "NOT NULL, suma hasta total"
+    timestamptz creado_en "NOT NULL, now()"
+    uuid clave_envio UK "Opcional, evita duplicados"
   }
 ```
 
-### Tabla `grupos`
-| Campo | Tipo | Restricciones |
-|---|---|---|
-| `id` | uuid | PK, `gen_random_uuid()` |
-| `docente_id` | uuid | FK → `auth.users(id)`, `ON DELETE CASCADE`, por defecto `auth.uid()` |
-| `nombre` | text | 1 a 60 caracteres |
-| `codigo` | text | Único, `^[A-Z0-9]{4,12}$`, generado por `generar_codigo()` (6 caracteres sin letras confusas) |
-| `creado_en` | timestamptz | `now()` |
-
-### Tabla `resultados`
-| Campo | Tipo | Restricciones |
-|---|---|---|
-| `id` | uuid | PK |
-| `grupo_id` | uuid | FK → `grupos(id)`, `ON DELETE CASCADE` |
-| `estudiante` | text | 2 a 60 caracteres |
-| `total` | int | 1 a 100 |
-| `correctas` | int | 0 a `total` |
-| `porcentaje` | int | 0 a 100 |
-| `puntaje_global` | int | 0 a 500, opcional |
-| `modo` | text | `estudio` o `examen` |
-| `por_prueba` | jsonb | < 4000 bytes |
-| `por_habilidad` | jsonb | < 8000 bytes |
-| `creado_en` | timestamptz | `now()` |
+Diccionario completo, relaciones y restricciones: [02_MODELO_ENTIDAD_RELACION.md](../DOCUMENTACION_PLAN_MEJORAMIENTO/02_MODELO_ENTIDAD_RELACION.md).
 
 ### Funciones
 | Función | Quién la usa | Qué hace |
 |---|---|---|
 | `generar_codigo()` | Docente | Genera el código del grupo. |
 | `grupo_por_codigo(p_codigo)` | Estudiante (anónimo) | Devuelve solo el nombre del grupo si el código existe. |
-| `enviar_resultado(...)` | Estudiante (anónimo) | Inserta un resultado en el grupo del código. |
+| `enviar_resultado(...)` | Estudiante (anónimo) | Valida e inserta un resultado en el grupo del código; no repite un envío y limita los masivos. |
+| `es_docente_activo()` | Políticas RLS | Indica si la cuenta tiene perfil de docente activo. |
+| `crear_perfil()` | Disparador | Crea el perfil al registrarse una cuenta. |
 
 ### Políticas de seguridad (RLS)
 - El docente ve, crea, edita y borra **solo sus grupos** (`docente_id = auth.uid()`).
+- Las políticas de grupos y resultados exigen además una **cuenta activa**. Cada cuenta solo ve su perfil y solo puede cambiar su nombre.
 - El docente ve y borra **solo resultados de sus grupos**.
 - El estudiante no tiene acceso directo a las tablas: solo a las dos funciones.
 
@@ -79,6 +73,7 @@ erDiagram
 | `saber11.enCurso.v1` | Simulacro sin terminar: preguntas, respuestas, índice actual, configuración. |
 | `saber11.grupo.v1` | Grupo al que se unió el estudiante (código, nombre del grupo, nombre del estudiante). |
 | `saber11.pendientes.v1` | Resultados que no se pudieron enviar por falta de internet. |
+| `saber11.actividadDocente.v1` | Última actividad del docente, para cerrar la sesión por inactividad. |
 | `saber11.tema` | `claro` u `oscuro`. |
 | `saber11.seguimiento.v1` | Registro por pregunta: `{ "<id>": { v, a, f, u, c } }` — veces vista, aciertos, fallos, fecha de la última vez y si acertó la última vez. |
 | `saber11.marcadas.v1` | Lista de ids de preguntas guardadas (máx. 300). |
@@ -94,7 +89,7 @@ Además, cada intento del historial guarda `segundos`: el tiempo total que tard�
 {
   "formato": "saberweb-sena/respaldo",
   "version": 2,
-  "app": "SaberWeb SENA 5.0.0",
+  "app": "SaberWeb SENA 6.0.0",
   "autor": "MIGUEL ANGEL NARVAEZ MONTUFAR",
   "exportado": "2026-12-21T15:00:00.000Z",
   "historial": [ { "fecha": "...", "total": 10, "correctas": 7, "porcentaje": 70, "global": 352, "porPrueba": {}, "porHabilidad": {}, "modo": "estudio", "segundos": 312 } ],

@@ -3,12 +3,13 @@ import { getPrueba } from '../data/pruebas.js'
 import Recursos from './Recursos.jsx'
 import BotonMarcar from './BotonMarcar.jsx'
 import LeerEnVozAlta from './LeerEnVozAlta.jsx'
+import Boton from './Boton.jsx'
 import '../styles/questionCard.css'
 
 const DIFICULTAD_CONFIG = {
-  Alta:  { color: '#dc2626', bg: 'rgba(239,68,68,.1)',   label: 'Alta',  punto: '🔴' },
-  Media: { color: '#b45309', bg: 'rgba(245,158,11,.12)', label: 'Media', punto: '🟡' },
-  Baja:  { color: '#15803d', bg: 'rgba(34,197,94,.1)',   label: 'Baja',  punto: '🟢' },
+  Alta:  { color: 'var(--error-texto)', borde: 'var(--error-borde)', bg: 'var(--error-fondo)',   label: 'Alta',  punto: '🔴' },
+  Media: { color: 'var(--advertencia-texto)', borde: 'var(--advertencia-borde)', bg: 'var(--advertencia-fondo)', label: 'Media', punto: '🟡' },
+  Baja:  { color: 'var(--exito-texto)', borde: 'var(--exito-borde)', bg: 'var(--exito-fondo)',   label: 'Baja',  punto: '🟢' },
 }
 
 // La opción elegida la guarda el simulacro (Quiz), para poder continuar después.
@@ -91,7 +92,7 @@ export default function QuestionCard({
         </span>
         <span
           className="dificultad-badge"
-          style={{ background: dif.bg, color: dif.color, border: `1px solid ${dif.color}40` }}
+          style={{ background: dif.bg, color: dif.color, border: `1px solid ${dif.borde}` }}
         >
           <span aria-hidden="true">{dif.punto}</span> Dificultad {dif.label.toLowerCase()}
         </span>
@@ -178,9 +179,9 @@ export default function QuestionCard({
       </div>
 
       {elegida && (
-        <button
+        <Boton
           ref={siguienteRef}
-          className="btn-siguiente"
+          variante="primario" tamano="grande" className="btn-siguiente"
           onClick={() => onSiguiente()}
           disabled={bloqueada}
         >
@@ -189,7 +190,7 @@ export default function QuestionCard({
             : <><span>Siguiente pregunta</span><span aria-hidden="true">→</span></>
           }
           <kbd className="kbd-enter" aria-hidden="true">Enter</kbd>
-        </button>
+        </Boton>
       )}
     </article>
   )

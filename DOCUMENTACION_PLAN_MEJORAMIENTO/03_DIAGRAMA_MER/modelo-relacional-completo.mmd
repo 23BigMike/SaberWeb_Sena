@@ -1,0 +1,241 @@
+%% Modelo relacional completo de SaberWeb SENA 6.0.0. Autor: MIGUEL ANGEL NARVAEZ MONTUFAR
+%% Azul: PostgreSQL. Morado: columnas jsonb. Verde: archivos. Naranja: navegador.
+erDiagram
+  auth_users ||--o| perfiles : "tiene"
+  auth_users ||--o{ grupos : "crea"
+  grupos ||--o{ resultados : "recibe"
+  resultados ||--o{ resultado_pruebas : "se detalla en"
+  resultados ||--o{ resultado_habilidades : "se detalla en"
+  pruebas ||--o{ resultado_pruebas : "clasifica"
+  habilidades ||--o{ resultado_habilidades : "clasifica"
+  pruebas ||--|{ habilidades : "agrupa"
+  pruebas ||--|{ preguntas : "contiene"
+  habilidades ||--|{ preguntas : "evalúa"
+  preguntas ||--|{ opciones : "ofrece"
+  preguntas ||--o| tablas_pregunta : "muestra"
+  preguntas ||--o| graficas_pregunta : "muestra"
+  graficas_pregunta ||--|{ series_grafica : "contiene"
+  modos ||--o{ resultados : "define"
+  modos ||--o{ intentos : "define"
+  modos ||--o{ simulacro_en_curso : "define"
+  modos ||--o{ envios_pendientes : "define"
+  intentos ||--|{ intento_pruebas : "se detalla en"
+  intentos ||--o{ intento_habilidades : "se detalla en"
+  pruebas ||--o{ intento_pruebas : "clasifica"
+  habilidades ||--o{ intento_habilidades : "clasifica"
+  simulacro_en_curso ||--|{ simulacro_preguntas : "incluye"
+  preguntas ||--o{ simulacro_preguntas : "aparece en"
+  simulacro_preguntas ||--o| respuestas : "se responde en"
+  preguntas ||--o{ respuestas : "se responde en"
+  preguntas ||--o| seguimiento : "se registra en"
+  preguntas ||--o| marcadas : "se guarda en"
+  preguntas ||--o| notas : "se anota en"
+  grupos ||--o{ membresia_grupo : "admite"
+  grupos ||--o{ envios_pendientes : "espera"
+  auth_users {
+    uuid id PK "Identificador de la cuenta"
+    text email "Correo"
+    jsonb raw_user_meta_data "Nombre escrito al registrarse"
+  }
+  perfiles {
+    uuid id PK, FK "auth_users.id"
+    text nombre "2 a 60 caracteres"
+    text rol "Solo docente"
+    boolean activo "true por defecto"
+    timestamptz creado_en "Fecha de creación"
+  }
+  grupos {
+    uuid id PK "Identificador"
+    uuid docente_id FK "auth_users.id"
+    text nombre "1 a 60, único por docente"
+    text codigo UK "4 a 12 letras o números"
+    timestamptz creado_en "Fecha de creación"
+  }
+  resultados {
+    uuid id PK "Identificador"
+    uuid grupo_id FK "grupos.id"
+    text estudiante "2 a 60 caracteres"
+    integer total "1 a 100"
+    integer correctas "0 a total"
+    integer porcentaje "0 a 100"
+    integer puntaje_global "Opcional, 0 a 500"
+    text modo FK "modos.clave"
+    timestamptz creado_en "Fecha de envío"
+    uuid clave_envio UK "Opcional, evita duplicados"
+  }
+  resultado_pruebas {
+    uuid resultado_id PK, FK "resultados.id"
+    text prueba PK, FK "pruebas.nombre"
+    integer correctas "0 a total"
+    integer total "Mayor que 0"
+  }
+  resultado_habilidades {
+    uuid resultado_id PK, FK "resultados.id"
+    text habilidad PK, FK "habilidades.clave"
+    integer correctas "0 a total"
+    integer total "Mayor que 0"
+  }
+  pruebas {
+    text nombre PK "Nombre de la prueba"
+    text icono "Emoji"
+    text color "Color principal"
+    text bg "Color de fondo"
+    integer peso "3, o 1 en Inglés"
+  }
+  habilidades {
+    text clave PK "Por ejemplo lc-contenido"
+    text prueba FK "pruebas.nombre"
+    text nombre "Nombre visible"
+    text consejo "Cómo mejorar"
+  }
+  preguntas {
+    integer id PK "Número único"
+    text prueba FK "pruebas.nombre"
+    text habilidad FK "habilidades.clave"
+    text dificultad "Baja, Media o Alta"
+    text contexto "Opcional"
+    text fuente "Opcional"
+    text enunciado "La pregunta"
+    text respuestaCorrecta FK "opciones.letra"
+    text explicacion "Por qué es correcta"
+    text evalua "Qué evalúa"
+  }
+  opciones {
+    integer pregunta_id PK, FK "preguntas.id"
+    text letra PK "A, B, C o D"
+    text texto "Texto de la opción"
+    text explicacion "Opcional, por qué no es correcta"
+  }
+  tablas_pregunta {
+    integer pregunta_id PK, FK "preguntas.id"
+    text titulo "Título"
+    lista encabezados "Columnas"
+    matriz filas "Datos"
+  }
+  graficas_pregunta {
+    integer pregunta_id PK, FK "preguntas.id"
+    text tipo "Tipo de gráfica"
+    text titulo "Título"
+    lista etiquetas "Eje horizontal"
+    text ejeY "Opcional"
+    text unidad "Opcional"
+  }
+  series_grafica {
+    integer pregunta_id PK, FK "graficas_pregunta.pregunta_id"
+    text nombre PK "Nombre de la serie"
+    lista valores "Números"
+  }
+  modos {
+    text clave PK "estudio o examen"
+    text nombre "Nombre visible"
+    text icono "Emoji"
+    text descripcion "Cómo funciona"
+  }
+  logros {
+    text clave PK "Por ejemplo racha-7"
+    text icono "Emoji"
+    text titulo "Nombre visible"
+    text desc "Qué hay que hacer"
+    integer meta "Valor para obtenerlo"
+  }
+  intentos {
+    datetime fecha PK "Momento en que terminó"
+    integer total "Mayor que 0"
+    integer correctas "0 a total"
+    integer porcentaje "0 a 100"
+    integer global "Opcional, 0 a 500"
+    text modo FK "modos.clave"
+    integer segundos "Tiempo total"
+  }
+  intento_pruebas {
+    datetime intento_fecha PK, FK "intentos.fecha"
+    text prueba PK, FK "pruebas.nombre"
+    integer correctas "0 a total"
+    integer total "Mayor que 0"
+  }
+  intento_habilidades {
+    datetime intento_fecha PK, FK "intentos.fecha"
+    text habilidad PK, FK "habilidades.clave"
+    integer correctas "0 a total"
+    integer total "Mayor que 0"
+  }
+  simulacro_en_curso {
+    datetime fecha PK "Último guardado"
+    text modo FK "modos.clave (config)"
+    objeto config "Pruebas, dificultad, cantidad, tiempo"
+    boolean esRepaso "Si es un repaso"
+    integer indice "Pregunta actual"
+    text seleccion "Opcional, letra marcada"
+    integer restante "Opcional, segundos"
+  }
+  simulacro_preguntas {
+    datetime simulacro_fecha PK, FK "simulacro_en_curso.fecha"
+    integer orden PK "Posición"
+    integer pregunta_id FK "preguntas.id"
+    lista opciones "En el orden mostrado"
+  }
+  respuestas {
+    datetime simulacro_fecha PK, FK "simulacro_preguntas"
+    integer orden PK, FK "simulacro_preguntas"
+    integer pregunta_id FK "preguntas.id"
+    text seleccionada "Opcional, letra elegida"
+    text respuestaCorrecta "Letra correcta"
+    boolean correcta "Si acertó"
+    integer segundos "0 a 600"
+  }
+  seguimiento {
+    integer pregunta_id PK, FK "preguntas.id"
+    integer v "Veces vista"
+    integer a "Aciertos"
+    integer f "Fallos"
+    datetime u "Última vez"
+    boolean c "Si acertó la última vez"
+  }
+  marcadas {
+    integer pregunta_id PK, FK "preguntas.id"
+  }
+  notas {
+    integer pregunta_id PK, FK "preguntas.id"
+    text texto "Máximo 500 caracteres"
+  }
+  retos {
+    date dia PK "AAAA-MM-DD"
+    integer correctas "0 a total"
+    integer total "Mayor que 0"
+  }
+  preferencias {
+    integer meta "0 a 500, por defecto 300"
+    text texto "normal, grande o muy-grande"
+    boolean contraste "Alto contraste"
+    boolean voz "Botón de escuchar"
+  }
+  membresia_grupo {
+    text codigo PK, FK "grupos.codigo"
+    text grupo "Nombre del grupo"
+    text estudiante "Nombre del estudiante"
+  }
+  envios_pendientes {
+    uuid p_clave PK "Pasa a resultados.clave_envio"
+    text p_codigo FK "grupos.codigo"
+    text p_estudiante "Nombre"
+    integer p_total "Preguntas"
+    integer p_correctas "Aciertos"
+    integer p_porcentaje "0 a 100"
+    integer p_global "Opcional"
+    text p_modo FK "modos.clave"
+    objeto p_por_prueba "Aciertos por prueba"
+    objeto p_por_habilidad "Aciertos por habilidad"
+  }
+  estado_local {
+    text tema "claro u oscuro"
+    text bienvenida "Si ya se mostró"
+    integer actividadDocente "Última actividad, para cerrar sesión"
+  }
+  classDef bd fill:#dbeafe,stroke:#1d4ed8,color:#0f2447
+  class auth_users,perfiles,grupos,resultados bd
+  classDef json fill:#ede9fe,stroke:#6d28d9,color:#0f2447
+  class resultado_pruebas,resultado_habilidades json
+  classDef arch fill:#dcfce7,stroke:#15803d,color:#0f2447
+  class pruebas,habilidades,preguntas,opciones,tablas_pregunta,graficas_pregunta,series_grafica,modos,logros arch
+  classDef nav fill:#ffedd5,stroke:#c2410c,color:#0f2447
+  class intentos,intento_pruebas,intento_habilidades,simulacro_en_curso,simulacro_preguntas,respuestas,seguimiento,marcadas,notas,retos,preferencias,membresia_grupo,envios_pendientes,estado_local nav

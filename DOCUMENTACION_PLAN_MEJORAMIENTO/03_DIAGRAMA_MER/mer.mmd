@@ -1,0 +1,37 @@
+erDiagram
+  AUTH_USERS ||--o| PERFILES : "tiene (perfiles.id = users.id)"
+  AUTH_USERS ||--o{ GRUPOS : "crea (docente_id)"
+  GRUPOS ||--o{ RESULTADOS : "recibe (grupo_id)"
+  AUTH_USERS {
+    uuid id PK "Cuenta del docente. Tabla de Supabase Auth"
+    text email "Correo"
+    jsonb raw_user_meta_data "Nombre escrito al registrarse"
+  }
+  PERFILES {
+    uuid id PK, FK "FK a auth.users, ON DELETE CASCADE"
+    text nombre "NOT NULL, nombre_valido()"
+    text rol "NOT NULL, solo docente"
+    boolean activo "NOT NULL, por defecto true"
+    timestamptz creado_en "NOT NULL, now()"
+  }
+  GRUPOS {
+    uuid id PK "gen_random_uuid()"
+    uuid docente_id FK "NOT NULL, FK a auth.users, CASCADE"
+    text nombre "NOT NULL, 1-60, unico por docente"
+    text codigo UK "NOT NULL, 4-12 A-Z 0-9"
+    timestamptz creado_en "NOT NULL, now()"
+  }
+  RESULTADOS {
+    uuid id PK "gen_random_uuid()"
+    uuid grupo_id FK "NOT NULL, FK a grupos, CASCADE"
+    text estudiante "NOT NULL, 2-60, nombre_valido()"
+    integer total "NOT NULL, 1-100"
+    integer correctas "NOT NULL, 0 a total"
+    integer porcentaje "NOT NULL, coherente con aciertos"
+    integer puntaje_global "Opcional, 0-500, coherente"
+    text modo "NOT NULL, estudio o examen"
+    jsonb por_prueba "NOT NULL, suma = total"
+    jsonb por_habilidad "NOT NULL, suma hasta total"
+    timestamptz creado_en "NOT NULL, now()"
+    uuid clave_envio UK "Opcional, evita duplicados"
+  }

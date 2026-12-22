@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Aviso from './Aviso.jsx'
 
 // Aviso discreto cuando el equipo se queda sin internet
 export default function EstadoConexion() {
@@ -17,8 +18,8 @@ export default function EstadoConexion() {
 
   if (enLinea) return null
   return (
-    <div className="estado-conexion" role="status">
-      📴 Sin conexión: puedes seguir practicando. Tus resultados se guardan y se envían cuando vuelva el internet.
-    </div>
+    <Aviso tipo="advertencia" icono="📴" className="aviso-franja">
+      Sin conexión: puedes seguir practicando. Tus resultados se guardan y se envían cuando vuelva el internet.
+    </Aviso>
   )
 }

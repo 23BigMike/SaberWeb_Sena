@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { obtenerNotas, guardarNota, CLAVE_NOTAS, MAXIMO_CARACTERES } from '../utils/notas.js'
 import { useDatos } from '../utils/useDatos.js'
+import Boton from './Boton.jsx'
+import Campo from './Campo.jsx'
 
 const CLAVES = [CLAVE_NOTAS]
 
@@ -23,9 +25,9 @@ export default function NotaPregunta({ preguntaId }) {
   if (editando) {
     return (
       <div className="nota-pregunta">
-        <label className="nota-etiqueta" htmlFor={`nota-${preguntaId}`}>📝 Mi nota</label>
-        <textarea
-          id={`nota-${preguntaId}`}
+        <Campo
+          como="textarea"
+          etiqueta="📝 Mi nota"
           value={texto}
           maxLength={MAXIMO_CARACTERES}
           rows={3}
@@ -34,8 +36,8 @@ export default function NotaPregunta({ preguntaId }) {
         />
         <div className="nota-acciones">
           <span className="nota-contador">{texto.length}/{MAXIMO_CARACTERES}</span>
-          <button type="button" className="btn-marcar" onClick={() => setEditando(false)}>Cancelar</button>
-          <button type="button" className="btn-marcar marcada" onClick={guardar}>Guardar nota</button>
+          <Boton tamano="pequeno" onClick={() => setEditando(false)}>Cancelar</Boton>
+          <Boton variante="primario" tamano="pequeno" onClick={guardar}>Guardar nota</Boton>
         </div>
       </div>
     )
@@ -45,7 +47,7 @@ export default function NotaPregunta({ preguntaId }) {
     <div className="nota-pregunta nota-guardada">
       <span className="nota-etiqueta">📝 Mi nota</span>
       <p>{guardada}</p>
-      <button type="button" className="btn-marcar compacto" onClick={abrir}>Editar nota</button>
+      <Boton tamano="pequeno" onClick={abrir}>Editar nota</Boton>
     </div>
   ) : (
     <button type="button" className="btn-marcar" onClick={abrir}>

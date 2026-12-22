@@ -23,8 +23,11 @@ export function alternarMarcada(id) {
   return !marcada
 }
 
+// Lista sin repetidos ni valores extraños, con el máximo permitido
+export const depurarMarcadas = (ids) => [...new Set(ids.filter(Number.isInteger))].slice(0, MAXIMO)
+
 export function guardarMarcadas(ids) {
-  return escribir(CLAVE_MARCADAS, [...new Set(ids.filter(Number.isInteger))].slice(0, MAXIMO))
+  return escribir(CLAVE_MARCADAS, depurarMarcadas(ids))
 }
 
 export function borrarMarcadas() {

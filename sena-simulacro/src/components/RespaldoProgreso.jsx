@@ -1,19 +1,26 @@
 import { useRef, useState } from 'react'
 import { descargarRespaldo, importarRespaldo } from '../utils/respaldo.js'
+import { validarArchivoRespaldo } from '../utils/validaciones.js'
+import Aviso from './Aviso.jsx'
+import Boton from './Boton.jsx'
 
 // Botones para descargar el progreso en un archivo y recuperarlo en otro equipo
-export default function RespaldoProgreso({ hayHistorial = true, onImportado }) {
+export default function RespaldoProgreso({ hayHistorial = true }) {
   const entrada = useRef(null)
-  const [mensaje, setMensaje] = useState(null) // { tipo: 'ok' | 'error', texto }
+  const [mensaje, setMensaje] = useState(null) // { tipo: 'exito' | 'error', texto }
 
   const alElegirArchivo = async (e) => {
     const archivo = e.target.files?.[0]
     e.target.value = ''
     if (!archivo) return
+    const invalido = validarArchivoRespaldo(archivo)
+    if (invalido) {
+      setMensaje({ tipo: 'error', texto: invalido })
+      return
+    }
     try {
-      const { importados, total, historial } = importarRespaldo(await archivo.text())
-      setMensaje({ tipo: 'ok', texto: `Se importaron ${importados} simulacros. Ahora tienes ${total} en tu historial.` })
-      onImportado?.(historial)
+      const { importados, total } = importarRespaldo(await archivo.text())
+      setMensaje({ tipo: 'exito', texto: `Se importaron ${importados} simulacros. Ahora tienes ${total} en tu historial.` })
     } catch (err) {
       setMensaje({ tipo: 'error', texto: err.message })
     }
@@ -22,13 +29,13 @@ export default function RespaldoProgreso({ hayHistorial = true, onImportado }) {
   return (
     <div className="respaldo">
       {hayHistorial && (
-        <button type="button" className="btn-borrar" onClick={descargarRespaldo}>
+        <Boton tamano="pequeno" onClick={descargarRespaldo}>
           ⬇️ Descargar mi progreso
-        </button>
+        </Boton>
       )}
-      <button type="button" className="btn-borrar" onClick={() => entrada.current?.click()}>
+      <Boton tamano="pequeno" onClick={() => entrada.current?.click()}>
         ⬆️ Importar progreso
-      </button>
+      </Boton>
       <input
         ref={entrada}
         type="file"
@@ -39,7 +46,7 @@ export default function RespaldoProgreso({ hayHistorial = true, onImportado }) {
         onChange={alElegirArchivo}
       />
       {mensaje && (
-        <p className={`respaldo-mensaje ${mensaje.tipo}`} role="status">{mensaje.texto}</p>
+        <Aviso tipo={mensaje.tipo} className="respaldo-aviso">{mensaje.texto}</Aviso>
       )}
     </div>
   )

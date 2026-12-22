@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Dialogo from './Dialogo.jsx'
 import { AUTOR, PROYECTO } from '../data/autor.js'
 import { marcarBienvenidaVista } from '../utils/primeraVisita.js'
+import Boton from './Boton.jsx'
 
 const PASOS = [
   { icono: '🎓', titulo: `Bienvenido a ${PROYECTO.nombre}`, texto: 'Practica las 5 pruebas del Saber 11° con 600 preguntas explicadas. No necesitas cuenta: tu progreso se guarda en este navegador.' },
@@ -28,10 +29,10 @@ export default function Bienvenida({ onCerrar }) {
           {PASOS.map((_, i) => <span key={i} className={i === paso ? 'activo' : ''} />)}
         </div>
         <div className="bienvenida-acciones">
-          {!ultimo && <button type="button" className="btn-borrar" onClick={cerrar}>Saltar</button>}
-          <button type="button" className="btn-start-main bienvenida-siguiente" onClick={() => (ultimo ? cerrar() : setPaso(paso + 1))}>
+          {!ultimo && <Boton tamano="pequeno" onClick={cerrar}>Saltar</Boton>}
+          <Boton variante="acento" onClick={() => (ultimo ? cerrar() : setPaso(paso + 1))}>
             {ultimo ? '¡Empezar a practicar!' : 'Siguiente →'}
-          </button>
+          </Boton>
         </div>
         <p className="bienvenida-autor">Desarrollado por {AUTOR.nombre}</p>
       </div>

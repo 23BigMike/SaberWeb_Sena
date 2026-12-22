@@ -4,6 +4,7 @@ import './utils/instalacion.js' // escucha desde el inicio el aviso de "se puede
 import App from './App.jsx'
 import './styles/Global.css'
 import './styles/index.css'
+import './styles/Sistema.css'
 
 // Uso sin internet: solo en la versión publicada (en desarrollo estorbaría las recargas)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

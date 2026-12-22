@@ -24,8 +24,8 @@
 .navbar-logo {
   width: 42px;
   height: 42px;
-  background: linear-gradient(135deg, var(--accent), #ff8c42);
-  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-radius: var(--radius-control);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -61,7 +61,7 @@
   background: rgba(255,255,255,.12);
   color: rgba(255,255,255,.9);
   border: 1px solid rgba(255,255,255,.2);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: .3rem .65rem;
   font-size: .75rem;
   font-weight: 600;
@@ -104,10 +104,10 @@
   .navbar-badge { padding: .3rem .45rem; }
 }
 
-/* Tamaño del texto */
-.navbar-texto { font-weight: 800; letter-spacing: -.5px; }
-.navbar-texto small { font-size: .7em; }
-
+/* En tablet los enlaces quedan solo con el icono (conservan title y aria-label) */
+@media (max-width: 960px) {
+  .navbar-badges .hide-mobile { display: none; }
+}
 @media (max-width: 720px) {
   .navbar-badges { flex-wrap: wrap; justify-content: flex-end; }
 }

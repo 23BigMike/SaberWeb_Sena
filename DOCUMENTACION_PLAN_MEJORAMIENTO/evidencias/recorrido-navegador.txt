@@ -1,0 +1,86 @@
+Recorrido en Google Chrome sin ventana, 22 de diciembre de 2026.
+Aplicacion compilada + cabeceras de vercel.json + supabase/esquema.sql en PostgreSQL (PGlite).
+Supabase Auth y la API REST se simularon; tablas, funciones, permisos y RLS son los reales.
+
+== flujos
+OK    acceso vacío: campos obligatorios
+OK    registro crea perfil y entra
+OK    barra muestra nombre y rol
+OK    grupo creado
+OK    grupo repetido rechazado
+OK    estudiante: formulario incompleto
+OK    estudiante unido
+OK    resultado enviado y aceptado por la base real
+OK    docente recupera el resultado
+OK    otro docente no ve grupos ajenos
+OK    cuenta suspendida: acceso denegado
+OK    clave actual incorrecta
+OK    identidad tras recargar y en el banco
+OK    cerrar sesión
+OK    panel protegido tras cerrar
+OK    contraseña incorrecta: acceso denegado
+OK    inicio de sesión correcto: recupera su grupo
+errores de consola: []
+
+== claro
+OK    claro 768 inicio sin desborde
+OK    claro 1280 inicio sin desborde
+OK    claro 375 inicio sin desborde
+OK    claro 768 estadisticas sin desborde
+OK    claro 1280 estadisticas sin desborde
+OK    claro 375 estadisticas sin desborde
+OK    claro 768 banco sin desborde
+OK    claro 1280 banco sin desborde
+OK    claro 768 guia sin desborde
+OK    claro 375 banco sin desborde
+OK    claro 768 acerca sin desborde
+OK    claro 1280 guia sin desborde
+OK    claro 375 guia sin desborde
+OK    claro 768 docente sin desborde
+OK    claro 1280 acerca sin desborde
+OK    claro 375 acerca sin desborde
+OK    claro 1280 docente sin desborde
+OK    claro 375 docente sin desborde
+errores de consola: []
+
+== oscuro
+OK    oscuro 768 inicio sin desborde
+OK    oscuro 1280 inicio sin desborde
+OK    oscuro 375 inicio sin desborde
+OK    oscuro 768 estadisticas sin desborde
+OK    oscuro 375 estadisticas sin desborde
+OK    oscuro 768 banco sin desborde
+OK    oscuro 1280 estadisticas sin desborde
+OK    oscuro 375 banco sin desborde
+OK    oscuro 768 guia sin desborde
+OK    oscuro 1280 banco sin desborde
+OK    oscuro 375 guia sin desborde
+OK    oscuro 768 acerca sin desborde
+OK    oscuro 1280 guia sin desborde
+OK    oscuro 768 docente sin desborde
+OK    oscuro 375 acerca sin desborde
+OK    oscuro 1280 acerca sin desborde
+OK    oscuro 375 docente sin desborde
+OK    oscuro 1280 docente sin desborde
+errores de consola: []
+
+== contraste
+OK    contraste 1280 inicio sin desborde
+OK    contraste 375 inicio sin desborde
+OK    contraste 768 inicio sin desborde
+OK    contraste 768 estadisticas sin desborde
+OK    contraste 375 estadisticas sin desborde
+OK    contraste 768 banco sin desborde
+OK    contraste 1280 estadisticas sin desborde
+OK    contraste 375 banco sin desborde
+OK    contraste 768 guia sin desborde
+OK    contraste 1280 banco sin desborde
+OK    contraste 375 guia sin desborde
+OK    contraste 768 acerca sin desborde
+OK    contraste 1280 guia sin desborde
+OK    contraste 768 docente sin desborde
+OK    contraste 375 acerca sin desborde
+OK    contraste 1280 acerca sin desborde
+OK    contraste 375 docente sin desborde
+OK    contraste 1280 docente sin desborde
+errores de consola: []

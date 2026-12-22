@@ -4,13 +4,13 @@
 // Versión 2 del formato: además del historial incluye el registro de cada
 // pregunta, las preguntas guardadas, las notas, los retos del día y la meta. Los respaldos de la
 // versión 1 (solo historial) se siguen pudiendo importar.
-import { obtenerHistorial, guardarHistorial, esIntentoValido, MAXIMO_INTENTOS } from './historial.js'
-import { obtenerSeguimiento, guardarSeguimiento, combinarSeguimientos } from './seguimiento.js'
-import { obtenerMarcadas, guardarMarcadas } from './marcadas.js'
-import { obtenerPreferencias, guardarPreferencias } from './preferencias.js'
-import { obtenerNotas, guardarNotas } from './notas.js'
-import { obtenerRetos, CLAVE_RETOS } from './retoDiario.js'
-import { escribir } from './almacenamiento.js'
+import { obtenerHistorial, esIntentoValido, MAXIMO_INTENTOS, CLAVE_HISTORIAL } from './historial.js'
+import { obtenerSeguimiento, combinarSeguimientos, CLAVE_SEGUIMIENTO } from './seguimiento.js'
+import { obtenerMarcadas, depurarMarcadas, CLAVE_MARCADAS } from './marcadas.js'
+import { obtenerPreferencias, esMeta, CLAVE_PREFERENCIAS } from './preferencias.js'
+import { obtenerNotas, CLAVE_NOTAS, MAXIMO_CARACTERES } from './notas.js'
+import { obtenerRetos, esReto, CLAVE_RETOS } from './retoDiario.js'
+import { escribirVarios } from './almacenamiento.js'
 import { AUTOR, PROYECTO } from '../data/autor.js'
 
 export const FORMATO = 'saberweb-sena/respaldo'
@@ -76,13 +76,24 @@ export function combinarHistoriales(actual, importado, maximo = MAXIMO_INTENTOS)
 export function importarRespaldo(texto) {
   const datos = leerRespaldoCompleto(texto)
   const combinado = combinarHistoriales(obtenerHistorial(), datos.historial)
-  if (!guardarHistorial(combinado)) throw new Error('El navegador no permitió guardar el progreso.')
-  guardarSeguimiento(combinarSeguimientos(obtenerSeguimiento(), datos.seguimiento))
-  guardarMarcadas([...obtenerMarcadas(), ...datos.marcadas])
-  if (datos.preferencias?.meta !== undefined) guardarPreferencias({ meta: datos.preferencias.meta })
-  const notas = Object.fromEntries(Object.entries(datos.notas).filter(([, t]) => typeof t === 'string'))
-  guardarNotas({ ...notas, ...obtenerNotas() })
-  escribir(CLAVE_RETOS, { ...Object.fromEntries(Object.entries(datos.retos).filter(([, r]) => Number.isFinite(r?.correctas) && Number.isFinite(r?.total))), ...obtenerRetos() })
+  const filtrar = (objeto, valido) => Object.fromEntries(Object.entries(objeto).filter(([k, v]) => valido(k, v)))
+  const notas = Object.fromEntries(
+    Object.entries(filtrar(datos.notas, (id, t) => /^\d+$/.test(id) && typeof t === 'string'))
+      .map(([id, t]) => [id, t.slice(0, MAXIMO_CARACTERES)])
+  )
+  const preferencias = obtenerPreferencias()
+  if (esMeta(datos.preferencias?.meta)) preferencias.meta = datos.preferencias.meta
+
+  // Todo o nada: si algo no cabe, el progreso queda como estaba
+  const guardado = escribirVarios({
+    [CLAVE_HISTORIAL]: combinado,
+    [CLAVE_SEGUIMIENTO]: combinarSeguimientos(obtenerSeguimiento(), datos.seguimiento),
+    [CLAVE_MARCADAS]: depurarMarcadas([...obtenerMarcadas(), ...datos.marcadas]),
+    [CLAVE_PREFERENCIAS]: preferencias,
+    [CLAVE_NOTAS]: { ...notas, ...obtenerNotas() },
+    [CLAVE_RETOS]: { ...filtrar(datos.retos, esReto), ...obtenerRetos() },
+  })
+  if (!guardado) throw new Error('El navegador no permitió guardar el progreso. No se cambió nada.')
   return { importados: datos.historial.length, total: combinado.length, historial: combinado, marcadas: datos.marcadas.length }
 }
 

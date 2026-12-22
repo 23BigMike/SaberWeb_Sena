@@ -1,5 +1,6 @@
 import { obtenerRetos, retoDeHoy, rachaDeRetos, PREGUNTAS_POR_RETO, CLAVE_RETOS } from '../utils/retoDiario.js'
 import { useDatos } from '../utils/useDatos.js'
+import Boton from './Boton.jsx'
 import '../styles/RetoDiario.css'
 
 const CLAVES = [CLAVE_RETOS]
@@ -24,9 +25,9 @@ export default function RetoDiario({ onEmpezar }) {
             )}
             {racha.actual > 0 && <span className="reto-racha">🔥 {racha.actual} {racha.actual === 1 ? 'día' : 'días'} seguidos con el reto</span>}
           </div>
-          <button className="reto-boton" onClick={onEmpezar}>
+          <Boton variante="acento" onClick={onEmpezar}>
             {hoy ? 'Repetir reto' : 'Empezar reto'}
-          </button>
+          </Boton>
         </div>
       </div>
     </section>

@@ -1,0 +1,38 @@
+flowchart LR
+  E([Estudiante<br/>sin cuenta])
+  D([Docente<br/>con cuenta])
+  subgraph NAV[Navegador: aplicación React 19]
+    direction TB
+    UI[Vistas<br/>src/components] --> LOG[Lógica<br/>src/utils]
+    UI --> SIS[Sistema de diseño<br/>Boton, Campo, Aviso, Sistema.css]
+    LOG --> VAL[validaciones.js<br/>permisos.js]
+    LOG --> SES[useSesion.js<br/>identidad y vencimiento]
+    LOG --> BAN[Banco de 600 preguntas<br/>src/data, archivos JS]
+    LOG --> ALM[almacenamiento.js]
+    ALM --> LS[(localStorage<br/>JSON por clave)]
+    LOG --> GRU[grupo.js<br/>envíos y pendientes]
+    LOG --> DOC[docente.js<br/>consultas del panel]
+    SW[Service Worker<br/>caché sin internet]
+  end
+  subgraph SUP[Supabase: backend]
+    direction TB
+    AUTH[Auth<br/>cuentas, bcrypt, JWT]
+    API[API REST<br/>PostgREST]
+    FUN[Funciones<br/>grupo_por_codigo<br/>enviar_resultado]
+    RLS{Permisos por columna<br/>y políticas RLS}
+    BD[(PostgreSQL<br/>perfiles, grupos, resultados<br/>restricciones CHECK)]
+    API --> FUN --> BD
+    API --> RLS --> BD
+    AUTH -- disparador crear_perfil --> BD
+  end
+  VER[Vercel<br/>archivos estáticos + CSP]
+  GH[GitHub Actions<br/>lint, pruebas, compilación]
+  RES[scripts/respaldo-bd.js<br/>copia .json con SHA-256]
+  E --> UI
+  D --> UI
+  VER --> SW --> UI
+  GRU -- rol anon --> API
+  DOC -- rol authenticated + JWT --> API
+  SES -- iniciar y cerrar sesión --> AUTH
+  RES -- clave secreta, equipo del administrador --> API
+  GH -. revisa cada cambio .-> VER

@@ -12,7 +12,7 @@ const ATAJOS = [
 export default function AyudaAtajos({ onCerrar }) {
   return (
     <Dialogo titulo="⌨️ Atajos de teclado" onCerrar={onCerrar}>
-      <table className="atajos-tabla">
+      <table className="tabla atajos-tabla">
         <tbody>
           {ATAJOS.map(([teclas, que]) => (
             <tr key={que}>

@@ -9,7 +9,7 @@
 
 /* Hero */
 .home-hero {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, #1e5fa8 100%);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
   color: #fff;
   padding: 4rem 1.5rem 5rem;
   position: relative;
@@ -55,7 +55,7 @@
   border: 1px solid rgba(245,166,35,.5);
   color: #ffd166;
   padding: .35rem .9rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: .8rem;
   font-weight: 700;
   letter-spacing: .5px;
@@ -73,7 +73,7 @@
 }
 
 .hero-title span {
-  background: linear-gradient(90deg, var(--accent), #ff8c42);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -121,33 +121,6 @@
   margin-top: .25rem;
 }
 
-.btn-start-main {
-  background: linear-gradient(135deg, var(--accent) 0%, #ff8c42 100%);
-  color: var(--primary-dark);
-  border: none;
-  padding: 1rem 2.5rem;
-  font-size: 1.05rem;
-  font-weight: 800;
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  box-shadow: 0 8px 32px rgba(245,166,35,.45);
-  transition: var(--trans-normal);
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  animation: fadeIn .5s .4s ease both, pulse-glow 2.5s 1.5s ease infinite;
-  letter-spacing: -.2px;
-}
-
-.btn-start-main:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 14px 40px rgba(245,166,35,.6);
-}
-
-.btn-start-main:active {
-  transform: translateY(0) scale(.98);
-}
-
 /* Features section */
 .home-features {
   padding: 3.5rem 1.5rem;
@@ -167,7 +140,7 @@
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(0,0,0,.04);
+  border: 1px solid var(--borde);
   transition: var(--trans-normal);
   animation: fadeIn .5s ease both;
 }
@@ -309,36 +282,5 @@
   flex-wrap: wrap;
 }
 
-.btn-continuar {
-  background: var(--accent);
-  color: #1a1a1a;
-  border: none;
-  font-weight: 700;
-  padding: .6rem 1.2rem;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.btn-continuar:hover { background: var(--accent-dark); }
-
-.btn-descartar {
-  background: transparent;
-  color: var(--text-muted);
-  border: 1px solid var(--borde);
-  padding: .6rem 1rem;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.btn-descartar:hover { color: var(--danger); border-color: var(--danger); }
-
 /* Accesos secundarios del inicio (simulacro completo y guía) */
 .hero-secundarios { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1rem; }
-.btn-hero-secundario {
-  display: inline-flex; align-items: center; gap: .45rem; flex-wrap: wrap; justify-content: center;
-  padding: .6rem 1rem; border-radius: var(--radius-md); cursor: pointer;
-  background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.3);
-  font-weight: 700; font-size: .88rem;
-}
-.btn-hero-secundario small { font-weight: 500; opacity: .75; font-size: .75rem; }
-.btn-hero-secundario:hover { background: rgba(255,255,255,.18); }

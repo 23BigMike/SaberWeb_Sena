@@ -3,16 +3,23 @@
 import { aciertosPorPrueba, puntajeGlobal } from './puntaje.js'
 import { aciertosPorHabilidad } from '../data/habilidades.js'
 import { leer, escribir, borrar } from './almacenamiento.js'
+import { esConteo } from './validaciones.js'
 
 export const CLAVE_HISTORIAL = 'saber11.historial.v1'
 export const MAXIMO_INTENTOS = 50
 
-// Un intento guardado debe tener al menos estos datos; los dañados se descartan
+const esConteos = d => Boolean(d) && typeof d === 'object' && !Array.isArray(d) && Object.values(d).every(esConteo)
+
+// Un intento guardado debe tener al menos estos datos, dentro de sus rangos;
+// los dañados o alterados se descartan
 export const esIntentoValido = i =>
-  i && typeof i === 'object' &&
+  Boolean(i) && typeof i === 'object' &&
   typeof i.fecha === 'string' && !Number.isNaN(Date.parse(i.fecha)) &&
-  Number.isFinite(i.total) && Number.isFinite(i.correctas) && Number.isFinite(i.porcentaje) &&
-  i.porPrueba && typeof i.porPrueba === 'object'
+  esConteo(i) &&
+  Number.isFinite(i.porcentaje) && i.porcentaje >= 0 && i.porcentaje <= 100 &&
+  (i.global == null || (Number.isFinite(i.global) && i.global >= 0 && i.global <= 500)) &&
+  esConteos(i.porPrueba) &&
+  (i.porHabilidad == null || esConteos(i.porHabilidad))
 
 export function obtenerHistorial() {
   const datos = leer(CLAVE_HISTORIAL, [], Array.isArray)
@@ -35,14 +42,9 @@ export function guardarIntento(estadisticas) {
   }
 
   const historial = [intento, ...obtenerHistorial()].slice(0, MAXIMO_INTENTOS)
-  // Si el navegador no permite guardar (modo privado, sin espacio), se ignora.
+  // Si el navegador no permite guardar, almacenamiento.js avisa al estudiante
   escribir(CLAVE_HISTORIAL, historial)
   return historial
-}
-
-// Reemplaza el historial completo (se usa al importar un respaldo)
-export function guardarHistorial(historial) {
-  return escribir(CLAVE_HISTORIAL, historial.filter(esIntentoValido).slice(0, MAXIMO_INTENTOS))
 }
 
 export function borrarHistorial() {

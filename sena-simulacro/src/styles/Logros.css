@@ -24,10 +24,10 @@
   margin-left: .4rem;
   font-size: .72rem;
   font-weight: 700;
-  color: var(--accent-dark);
+  color: var(--acento-texto);
   background: rgba(245,166,35,.15);
   padding: .1rem .5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .logros-grid {
@@ -42,30 +42,25 @@
   border-radius: var(--radius-md);
   border: 1px dashed var(--borde);
   background: var(--bg-light);
-  opacity: .72;
 }
 .logro.obtenido {
-  opacity: 1;
   border-style: solid;
   border-color: rgba(34,197,94,.45);
   background: rgba(34,197,94,.07);
 }
 .logro-icono { font-size: 1.35rem; }
+.logro:not(.obtenido) .logro-icono { opacity: .72; }
 .logro-titulo { font-weight: 700; font-size: .82rem; color: var(--titulo); }
 .logro-desc { font-size: .7rem; color: var(--text-muted); line-height: 1.35; }
 .logro-barra {
   display: block; height: 5px; margin-top: .35rem;
-  border-radius: 99px; background: var(--borde); overflow: hidden;
+  border-radius: var(--radius-pill); background: var(--borde); overflow: hidden;
 }
-.logro-barra span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.logro-barra span { display: block; height: 100%; background: var(--accent); border-radius: var(--radius-pill); }
 
 /* Respaldo del progreso */
 .respaldo { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-right: auto; }
-.respaldo-mensaje { width: 100%; font-size: .78rem; font-weight: 600; margin-top: .25rem; }
-.respaldo-mensaje.ok { color: #15803d; }
-.respaldo-mensaje.error { color: var(--danger); }
-.btn-borrar:not(.confirmar):hover { border-color: var(--primary-light); color: var(--primary-light); }
-.progreso-borrar .btn-borrar:last-child:hover { border-color: var(--danger); color: var(--danger); }
+.respaldo-aviso { width: 100%; margin: .25rem 0 0; }
 
 @media (max-width: 576px) {
   .racha-num { font-size: 1.1rem; }

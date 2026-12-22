@@ -11,7 +11,7 @@
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-md);
   padding: 1.5rem;
-  border: 1px solid rgba(0,0,0,.04);
+  border: 1px solid var(--borde);
 }
 
 .progreso-stats {
@@ -124,13 +124,13 @@
   flex: 1;
   height: 7px;
   background: var(--borde);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
 .progreso-prueba-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .progreso-prueba-pct {
@@ -153,19 +153,6 @@
   font-size: .8rem;
   color: var(--text-muted);
 }
-
-.btn-borrar {
-  background: none;
-  border: 1px solid var(--borde);
-  border-radius: 8px;
-  padding: .35rem .75rem;
-  font-size: .78rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-.btn-borrar:hover { border-color: var(--danger); color: var(--danger); }
-.btn-borrar.confirmar { background: var(--danger); border-color: var(--danger); color: #fff; }
 
 @media (max-width: 700px) {
   .progreso-columnas { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -190,10 +177,3 @@
 
 /* Accesos rápidos de "Tu progreso" */
 .progreso-acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
-.progreso-accion {
-  padding: .55rem .95rem; border-radius: var(--radius-md); font-weight: 700; font-size: .82rem; cursor: pointer;
-  border: 2px solid var(--borde); background: var(--bg-card); color: var(--text-main);
-}
-.progreso-accion:hover:not(:disabled) { border-color: var(--primary-light); }
-.progreso-accion.principal { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border-color: transparent; }
-.progreso-accion:disabled { opacity: .5; cursor: default; }

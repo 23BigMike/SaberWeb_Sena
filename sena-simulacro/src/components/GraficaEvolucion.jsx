@@ -64,7 +64,7 @@ export default function GraficaEvolucion({ intentos, metaPorcentaje }) {
         {puntos.map(([px], i) => (
           <rect key={i} x={px - anchoZona / 2} y={M.arriba} width={anchoZona} height={alto}
             fill="transparent" onMouseEnter={() => setActivo(i)} onFocus={() => setActivo(i)}
-            onBlur={() => setActivo(null)} tabIndex={0}
+            onBlur={() => setActivo(null)} tabIndex={0} role="img"
             aria-label={`${formatoCompleto.format(new Date(intentos[i].fecha))}: ${intentos[i].porcentaje} %`} />
         ))}
       </svg>

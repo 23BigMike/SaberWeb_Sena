@@ -29,8 +29,12 @@ export default defineConfig({
   },
   // Pruebas automáticas (npm test)
   test: {
-    environment: 'jsdom',
-    setupFiles: ['./src/test/setup.js'],
+    projects: [
+      // La aplicación, en un navegador simulado
+      { extends: true, test: { name: 'app', environment: 'jsdom', include: ['src/**/*.test.{js,jsx}'], setupFiles: ['./src/test/setup.js'] } },
+      // La base de datos (PostgreSQL real con PGlite) y los scripts
+      { extends: true, test: { name: 'backend', environment: 'node', include: ['supabase/**/*.test.js', 'scripts/**/*.test.js'] } },
+    ],
     // Cobertura de pruebas (npm run cobertura): informe en consola y en coverage/index.html
     coverage: {
       provider: 'v8',

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Boton from './Boton.jsx'
 
 // Cuando se publica una versión nueva, el service worker la descarga en segundo
 // plano. Este aviso le ofrece al estudiante recargar para usarla de una vez.
@@ -18,8 +19,8 @@ export default function AvisoActualizacion() {
   return (
     <div className="aviso-actualizacion" role="status">
       <span>✨ Hay una versión nueva de SaberWeb SENA.</span>
-      <button onClick={() => window.location.reload()}>Actualizar</button>
-      <button className="cerrar" onClick={() => setHayNueva(false)} aria-label="Cerrar aviso">✕</button>
+      <Boton variante="acento" tamano="pequeno" onClick={() => window.location.reload()}>Actualizar</Boton>
+      <Boton variante="claro" tamano="pequeno" onClick={() => setHayNueva(false)} aria-label="Cerrar aviso">✕</Boton>
     </div>
   )
 }

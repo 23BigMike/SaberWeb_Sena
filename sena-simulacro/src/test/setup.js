@@ -1,6 +1,9 @@
 import '@testing-library/jest-dom/vitest'
 import { afterEach, beforeEach } from 'vitest'
-import { cleanup } from '@testing-library/react'
+import { cleanup, configure } from '@testing-library/react'
+
+// Las páginas se cargan bajo demanda: en un equipo ocupado pueden tardar más de 1 s
+configure({ asyncUtilTimeout: 4000 })
 
 // jsdom no implementa el desplazamiento de la ventana
 window.scrollTo = () => {}

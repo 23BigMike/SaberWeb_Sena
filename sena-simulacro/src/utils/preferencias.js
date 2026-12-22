@@ -12,12 +12,14 @@ const POR_DEFECTO = { meta: META_POR_DEFECTO, texto: 'normal', contraste: false,
 export function obtenerPreferencias() {
   const p = leer(CLAVE_PREFERENCIAS, {}, d => d && typeof d === 'object')
   return {
-    meta: Number.isInteger(p.meta) && p.meta >= 0 && p.meta <= 500 ? p.meta : POR_DEFECTO.meta,
+    meta: esMeta(p.meta) ? p.meta : POR_DEFECTO.meta,
     texto: TAMANOS_TEXTO.includes(p.texto) ? p.texto : POR_DEFECTO.texto,
     contraste: typeof p.contraste === 'boolean' ? p.contraste : POR_DEFECTO.contraste,
     voz: typeof p.voz === 'boolean' ? p.voz : POR_DEFECTO.voz,
   }
 }
+
+export const esMeta = m => Number.isInteger(m) && m >= 0 && m <= 500
 
 export function guardarPreferencias(cambios) {
   const nuevas = { ...obtenerPreferencias(), ...cambios }

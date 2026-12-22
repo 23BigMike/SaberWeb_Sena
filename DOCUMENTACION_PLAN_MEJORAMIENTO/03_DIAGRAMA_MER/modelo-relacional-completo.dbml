@@ -1,0 +1,287 @@
+// SaberWeb SENA 6.0.0 - Modelo relacional completo
+// Autor: MIGUEL ANGEL NARVAEZ MONTUFAR
+// Azul: PostgreSQL | Morado: columnas jsonb | Verde: archivos | Naranja: navegador
+
+Table auth_users [headercolor: #1d4ed8] {
+  id uuid [pk]
+  email text
+  raw_user_meta_data jsonb
+}
+
+Table perfiles [headercolor: #1d4ed8] {
+  id uuid [pk]
+  nombre text
+  rol text
+  activo boolean
+  creado_en timestamptz
+}
+
+Table grupos [headercolor: #1d4ed8] {
+  id uuid [pk]
+  docente_id uuid
+  nombre text
+  codigo text [unique]
+  creado_en timestamptz
+}
+
+Table resultados [headercolor: #1d4ed8] {
+  id uuid [pk]
+  grupo_id uuid
+  estudiante text
+  total integer
+  correctas integer
+  porcentaje integer
+  puntaje_global integer
+  modo text
+  creado_en timestamptz
+  clave_envio uuid [unique]
+}
+
+Table resultado_pruebas [headercolor: #6d28d9] {
+  resultado_id uuid
+  prueba text
+  correctas integer
+  total integer
+  indexes {
+    (resultado_id, prueba) [pk]
+  }
+}
+
+Table resultado_habilidades [headercolor: #6d28d9] {
+  resultado_id uuid
+  habilidad text
+  correctas integer
+  total integer
+  indexes {
+    (resultado_id, habilidad) [pk]
+  }
+}
+
+Table pruebas [headercolor: #15803d] {
+  nombre text [pk]
+  icono text
+  color text
+  bg text
+  peso integer
+}
+
+Table habilidades [headercolor: #15803d] {
+  clave text [pk]
+  prueba text
+  nombre text
+  consejo text
+}
+
+Table preguntas [headercolor: #15803d] {
+  id integer [pk]
+  prueba text
+  habilidad text
+  dificultad text
+  contexto text
+  fuente text
+  enunciado text
+  respuestaCorrecta text
+  explicacion text
+  evalua text
+}
+
+Table opciones [headercolor: #15803d] {
+  pregunta_id integer
+  letra text
+  texto text
+  explicacion text
+  indexes {
+    (pregunta_id, letra) [pk]
+  }
+}
+
+Table tablas_pregunta [headercolor: #15803d] {
+  pregunta_id integer [pk]
+  titulo text
+  encabezados lista
+  filas matriz
+}
+
+Table graficas_pregunta [headercolor: #15803d] {
+  pregunta_id integer [pk]
+  tipo text
+  titulo text
+  etiquetas lista
+  ejeY text
+  unidad text
+}
+
+Table series_grafica [headercolor: #15803d] {
+  pregunta_id integer
+  nombre text
+  valores lista
+  indexes {
+    (pregunta_id, nombre) [pk]
+  }
+}
+
+Table modos [headercolor: #15803d] {
+  clave text [pk]
+  nombre text
+  icono text
+  descripcion text
+}
+
+Table logros [headercolor: #15803d] {
+  clave text [pk]
+  icono text
+  titulo text
+  desc text
+  meta integer
+}
+
+Table intentos [headercolor: #c2410c] {
+  fecha datetime [pk]
+  total integer
+  correctas integer
+  porcentaje integer
+  global integer
+  modo text
+  segundos integer
+}
+
+Table intento_pruebas [headercolor: #c2410c] {
+  intento_fecha datetime
+  prueba text
+  correctas integer
+  total integer
+  indexes {
+    (intento_fecha, prueba) [pk]
+  }
+}
+
+Table intento_habilidades [headercolor: #c2410c] {
+  intento_fecha datetime
+  habilidad text
+  correctas integer
+  total integer
+  indexes {
+    (intento_fecha, habilidad) [pk]
+  }
+}
+
+Table simulacro_en_curso [headercolor: #c2410c] {
+  fecha datetime [pk]
+  modo text
+  config objeto
+  esRepaso boolean
+  indice integer
+  seleccion text
+  restante integer
+}
+
+Table simulacro_preguntas [headercolor: #c2410c] {
+  simulacro_fecha datetime
+  orden integer
+  pregunta_id integer
+  opciones lista
+  indexes {
+    (simulacro_fecha, orden) [pk]
+  }
+}
+
+Table respuestas [headercolor: #c2410c] {
+  simulacro_fecha datetime
+  orden integer
+  pregunta_id integer
+  seleccionada text
+  respuestaCorrecta text
+  correcta boolean
+  segundos integer
+  indexes {
+    (simulacro_fecha, orden) [pk]
+  }
+}
+
+Table seguimiento [headercolor: #c2410c] {
+  pregunta_id integer [pk]
+  v integer
+  a integer
+  f integer
+  u datetime
+  c boolean
+}
+
+Table marcadas [headercolor: #c2410c] {
+  pregunta_id integer [pk]
+}
+
+Table notas [headercolor: #c2410c] {
+  pregunta_id integer [pk]
+  texto text
+}
+
+Table retos [headercolor: #c2410c] {
+  dia date [pk]
+  correctas integer
+  total integer
+}
+
+Table preferencias [headercolor: #c2410c] {
+  meta integer
+  texto text
+  contraste boolean
+  voz boolean
+}
+
+Table membresia_grupo [headercolor: #c2410c] {
+  codigo text [pk]
+  grupo text
+  estudiante text
+}
+
+Table envios_pendientes [headercolor: #c2410c] {
+  p_clave uuid [pk]
+  p_codigo text
+  p_estudiante text
+  p_total integer
+  p_correctas integer
+  p_porcentaje integer
+  p_global integer
+  p_modo text
+  p_por_prueba objeto
+  p_por_habilidad objeto
+}
+
+Table estado_local [headercolor: #c2410c] {
+  tema text
+  bienvenida text
+  actividadDocente integer
+}
+
+Ref: perfiles.id - auth_users.id
+Ref: grupos.docente_id > auth_users.id
+Ref: resultados.grupo_id > grupos.id
+Ref: resultado_pruebas.resultado_id > resultados.id
+Ref: resultado_habilidades.resultado_id > resultados.id
+Ref: resultado_pruebas.prueba > pruebas.nombre
+Ref: resultado_habilidades.habilidad > habilidades.clave
+Ref: habilidades.prueba > pruebas.nombre
+Ref: preguntas.prueba > pruebas.nombre
+Ref: preguntas.habilidad > habilidades.clave
+Ref: opciones.pregunta_id > preguntas.id
+Ref: tablas_pregunta.pregunta_id - preguntas.id
+Ref: graficas_pregunta.pregunta_id - preguntas.id
+Ref: series_grafica.pregunta_id > graficas_pregunta.pregunta_id
+Ref: resultados.modo > modos.clave
+Ref: intentos.modo > modos.clave
+Ref: simulacro_en_curso.modo > modos.clave
+Ref: envios_pendientes.p_modo > modos.clave
+Ref: intento_pruebas.intento_fecha > intentos.fecha
+Ref: intento_habilidades.intento_fecha > intentos.fecha
+Ref: intento_pruebas.prueba > pruebas.nombre
+Ref: intento_habilidades.habilidad > habilidades.clave
+Ref: simulacro_preguntas.simulacro_fecha > simulacro_en_curso.fecha
+Ref: simulacro_preguntas.pregunta_id > preguntas.id
+Ref: respuestas.(simulacro_fecha, orden) - simulacro_preguntas.(simulacro_fecha, orden)
+Ref: respuestas.pregunta_id > preguntas.id
+Ref: seguimiento.pregunta_id - preguntas.id
+Ref: marcadas.pregunta_id - preguntas.id
+Ref: notas.pregunta_id - preguntas.id
+Ref: membresia_grupo.codigo > grupos.codigo
+Ref: envios_pendientes.p_codigo > grupos.codigo

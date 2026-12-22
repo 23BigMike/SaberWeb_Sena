@@ -25,13 +25,13 @@
 /* Progress bar custom */
 .progress-custom {
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--borde);
   overflow: hidden;
 }
 .progress-custom .progress-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: linear-gradient(90deg, var(--primary-light), var(--accent));
   transition: width .5s cubic-bezier(.4,0,.2,1);
 }
@@ -46,13 +46,13 @@
 .question-badges-fin { margin-left: auto; }
 .btn-marcar {
   display: inline-flex; align-items: center; gap: .3rem;
-  padding: .28rem .7rem; border-radius: 999px;
+  padding: .28rem .7rem; border-radius: var(--radius-pill);
   border: 1px solid var(--borde); background: var(--bg-card);
   color: var(--text-muted); font-size: .75rem; font-weight: 700; cursor: pointer;
   transition: var(--trans-fast);
 }
-.btn-marcar:hover { border-color: var(--accent); color: var(--accent-dark); }
-.btn-marcar.marcada { background: rgba(245,166,35,.15); border-color: var(--accent); color: var(--accent-dark); }
+.btn-marcar:hover { border-color: var(--accent); color: var(--acento-texto); }
+.btn-marcar.marcada { background: rgba(245,166,35,.15); border-color: var(--accent); color: var(--acento-texto); }
 :root[data-tema="oscuro"] .btn-marcar.marcada { color: #ffd166; }
 .btn-marcar.compacto { padding: .2rem .45rem; }
 .revision-acciones { display: flex; justify-content: flex-end; margin-top: .6rem; }
@@ -87,7 +87,6 @@
 .bienvenida-puntos span { width: 8px; height: 8px; border-radius: 50%; background: var(--borde); }
 .bienvenida-puntos span.activo { background: var(--accent); width: 22px; border-radius: 4px; }
 .bienvenida-acciones { display: flex; justify-content: center; align-items: center; gap: .75rem; }
-.bienvenida-siguiente { margin: 0; padding: .7rem 1.4rem; font-size: .95rem; }
 .bienvenida .bienvenida-autor { margin-top: 1rem; font-size: .72rem; }
 
 /* Panel de ajustes */
@@ -102,7 +101,7 @@
 .ajustes-grupo legend { font-size: .75rem; font-weight: 700; color: var(--text-muted); margin-bottom: .35rem; }
 .ajustes-opciones { display: flex; gap: .4rem; }
 .ajustes-opcion {
-  flex: 1; padding: .35rem; border-radius: 8px; border: 2px solid var(--borde);
+  flex: 1; padding: .35rem; border-radius: var(--radius-sm); border: 2px solid var(--borde);
   background: var(--bg-light); color: var(--text-main); font-weight: 800; cursor: pointer;
 }
 .ajustes-opcion.activo { border-color: var(--primary-light); background: rgba(38,87,168,.12); }
@@ -116,11 +115,8 @@
 
 /* Notas personales */
 .nota-pregunta { width: 100%; margin-top: .4rem; }
+.nota-pregunta .campo-control { min-height: 0; }
 .nota-etiqueta { display: block; font-size: .78rem; font-weight: 800; color: var(--titulo); margin-bottom: .3rem; }
-.nota-pregunta textarea {
-  width: 100%; border: 1px solid var(--borde); border-radius: var(--radius-sm); padding: .55rem .7rem;
-  background: var(--bg-light); color: var(--text-main); resize: vertical; font-size: .86rem;
-}
 .nota-acciones { display: flex; justify-content: flex-end; align-items: center; gap: .4rem; margin-top: .4rem; }
 .nota-contador { margin-right: auto; font-size: .72rem; color: var(--text-muted); }
 .nota-guardada {
@@ -130,24 +126,22 @@
 .revision-acciones { flex-wrap: wrap; gap: .4rem; align-items: flex-start; }
 
 /* Sin conexión */
-.estado-conexion {
-  background: #fef3c7; color: #78350f; text-align: center; font-size: .82rem; font-weight: 600;
-  padding: .45rem 1rem; border-bottom: 1px solid #fcd34d;
-}
 
 /* ============================
    ALTO CONTRASTE (preferencia del estudiante)
    ============================ */
 :root[data-contraste="alto"] {
   --text-main: #000; --text-muted: #1a1a1a; --text-light: #222; --titulo: #000;
-  --borde: #000; --borde-suave: #444; --bg-main: #fff; --bg-card: #fff; --bg-light: #f2f2f2;
-  --primary-light: #0033a0;
+  --borde: #000; --borde-control: #000; --borde-suave: #444; --bg-main: #fff; --bg-card: #fff; --bg-light: #f2f2f2;
+  --primary-light: #0033a0; --acento-texto: #5c3500;
 }
 :root[data-contraste="alto"][data-tema="oscuro"] {
   --text-main: #fff; --text-muted: #f0f0f0; --text-light: #e0e0e0; --titulo: #fff;
-  --borde: #fff; --borde-suave: #bbb; --bg-main: #000; --bg-card: #000; --bg-light: #111;
-  --primary-light: #9cc2ff;
+  --borde: #fff; --borde-control: #fff; --borde-suave: #bbb; --bg-main: #000; --bg-card: #000; --bg-light: #111;
+  --primary-light: #9cc2ff; --enlace: #9cc2ff; --acento-texto: #ffd166;
 }
+/* Con el tema oscuro el azul se aclara: el texto encima debe ser negro */
+:root[data-contraste="alto"][data-tema="oscuro"] .btn-primario { background: var(--primary-light); color: #000; }
 :root[data-contraste="alto"] button,
 :root[data-contraste="alto"] .question-card,
 :root[data-contraste="alto"] .est-card,

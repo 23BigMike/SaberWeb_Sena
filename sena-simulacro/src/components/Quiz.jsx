@@ -5,6 +5,8 @@ import { TIEMPO_POR_PREGUNTA, CONFIG_ESTANDAR } from '../data/pruebas.js'
 import { habilidadDe } from '../data/habilidades.js'
 import { mezclar, seleccionarPreguntas, mezclarOpciones } from '../utils/seleccion.js'
 import { guardarEnCurso, borrarEnCurso } from '../utils/enCurso.js'
+import Aviso from './Aviso.jsx'
+import Boton from './Boton.jsx'
 import '../styles/Quiz.css'
 
 function prepararPreguntas(config, preguntasFijas) {
@@ -162,8 +164,8 @@ export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFi
     return (
       <div className="quiz-page">
         <div className="container-simulacro">
-          <div className="aviso-tiempo" role="alert">No hay preguntas con esa configuración. Prueba con otras opciones.</div>
-          <button className="btn-salir" onClick={onSalir}>← Volver al inicio</button>
+          <Aviso tipo="error">No hay preguntas con esa configuración. Prueba con otras opciones.</Aviso>
+          <Boton variante="peligro-suave" tamano="pequeno" onClick={onSalir}>← Volver al inicio</Boton>
         </div>
       </div>
     )
@@ -223,31 +225,29 @@ export default function Quiz({ config: configProp = CONFIG_ESTANDAR, preguntasFi
             </div>
           )}
 
-          <button
-            className="btn-salir"
+          <Boton
+            variante="peligro-suave" tamano="pequeno"
             onClick={onSalir}
             title="Tu avance queda guardado para continuar después"
             aria-label="Salir. Tu avance queda guardado para continuar después"
           >
             <span aria-hidden="true">✕</span> Salir
-          </button>
+          </Boton>
         </div>
 
         <div className="sr-only" aria-live="assertive">{avisoTiempo}</div>
 
         {tiempoTotal && restante <= 0 && (
-          <div className="aviso-tiempo animate-fade" role="alert">
-            <span aria-hidden="true">⏰</span> ¡Se acabó el tiempo del simulacro! Calculando tus resultados…
-          </div>
+          <Aviso tipo="error" icono="⏰" className="animate-fade">¡Se acabó el tiempo del simulacro! Calculando tus resultados…</Aviso>
         )}
         {tiempoTotal && restante > 0 && restante === 300 && <div className="sr-only" role="status">Quedan 5 minutos</div>}
 
         {/* Aviso tiempo agotado */}
         {tiempoAgotado && (
-          <div className="aviso-tiempo animate-fade">
-            <span aria-hidden="true">⏰</span> ¡Tiempo agotado!{' '}
+          <Aviso tipo="error" icono="⏰" className="animate-fade" role={undefined}>
+            ¡Tiempo agotado!{' '}
             {modoExamen && seleccion ? 'Se guarda la opción que marcaste.' : 'Pasando a la siguiente pregunta...'}
-          </div>
+          </Aviso>
         )}
 
         {/* Card de pregunta */}

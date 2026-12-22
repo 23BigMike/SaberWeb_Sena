@@ -1,0 +1,32 @@
+sequenceDiagram
+  actor E as Estudiante
+  participant A as App (navegador)
+  participant L as localStorage
+  participant S as Supabase API
+  participant B as PostgreSQL
+  actor D as Docente
+  E->>A: Código, nombre y autorización
+  A->>A: validarCodigo, validarNombre
+  A->>S: rpc grupo_por_codigo (anon)
+  S->>B: busca el código
+  B-->>A: nombre del grupo o null
+  A->>L: saber11.grupo.v1
+  E->>A: Responde el simulacro
+  A->>L: saber11.enCurso.v1 en cada respuesta
+  A->>L: saber11.historial.v1 al terminar
+  A->>S: rpc enviar_resultado con p_clave (UUID)
+  alt datos válidos
+    S->>B: INSERT con CHECK, ON CONFLICT DO NOTHING
+    B-->>A: enviado
+  else sin internet o límite de envíos
+    A->>L: saber11.pendientes.v1 (misma clave)
+    Note over A,L: Se reintenta al abrir la app o al volver el internet
+  else datos rechazados
+    B-->>A: error 22xxx o 23xxx, no se guarda
+  end
+  D->>A: Correo y contraseña
+  A->>S: Auth: token JWT
+  A->>S: select grupos y resultados
+  S->>B: RLS: solo filas del docente activo
+  B-->>A: filas en páginas de 1000
+  A-->>D: Promedios, habilidades y CSV

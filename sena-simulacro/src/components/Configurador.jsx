@@ -2,6 +2,7 @@ import { useState } from 'react'
 import questions from '../data/questions.js'
 import { PRUEBAS, CANTIDADES, DIFICULTADES, MODOS, CONFIG_ESTANDAR } from '../data/pruebas.js'
 import { filtrarBanco } from '../utils/seleccion.js'
+import Boton from './Boton.jsx'
 import '../styles/Configurador.css'
 
 // Panel para elegir cómo practicar: pruebas, dificultad, cantidad y tiempo
@@ -141,9 +142,9 @@ export default function Configurador({ onIniciar }) {
                   ? `Solo hay ${disponibles} preguntas con esa combinación; el simulacro tendrá ${cantidadReal}.`
                   : `${cantidadReal} preguntas de ${disponibles} disponibles${todas ? ', con el mismo número de cada prueba' : ''}.`}
             </p>
-            <button className="btn-config-iniciar" onClick={() => onIniciar(config)} disabled={disponibles === 0}>
+            <Boton variante="primario" onClick={() => onIniciar(config)} disabled={disponibles === 0}>
               <span aria-hidden="true">▶</span> Empezar práctica
-            </button>
+            </Boton>
           </div>
         </div>
       </div>

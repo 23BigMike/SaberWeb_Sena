@@ -5,8 +5,11 @@
 // - Valida lo que lee: si un dato no tiene la forma esperada, se descarta.
 // - Avisa a la interfaz cuando algo cambia (evento "saberweb:datos"), para que
 //   todas las pantallas que muestran ese dato se actualicen solas.
+// - Avisa si no se pudo guardar (evento "saberweb:almacenamiento-fallo"), para que
+//   el estudiante sepa que su progreso no está quedando en el equipo.
 
 export const EVENTO_DATOS = 'saberweb:datos'
+export const EVENTO_FALLO = 'saberweb:almacenamiento-fallo'
 
 export function leer(clave, porDefecto, validar = () => true) {
   try {
@@ -19,13 +22,14 @@ export function leer(clave, porDefecto, validar = () => true) {
   }
 }
 
-function avisar(clave) {
+function emitir(evento, detail) {
   try {
-    window.dispatchEvent(new CustomEvent(EVENTO_DATOS, { detail: { clave } }))
+    window.dispatchEvent(new CustomEvent(evento, { detail }))
   } catch {
     // sin ventana (por ejemplo, en scripts de Node)
   }
 }
+const avisar = (clave) => emitir(EVENTO_DATOS, { clave })
 
 export function escribir(clave, valor) {
   try {
@@ -33,8 +37,34 @@ export function escribir(clave, valor) {
     avisar(clave)
     return true
   } catch {
+    emitir(EVENTO_FALLO, { clave })
     return false
   }
+}
+
+// Guarda varios datos como una sola operación: o quedan todos o no cambia ninguno.
+// datos: { clave: valor }
+export function escribirVarios(datos) {
+  const claves = Object.keys(datos)
+  let anteriores
+  try {
+    anteriores = claves.map(c => localStorage.getItem(c))
+    for (const c of claves) localStorage.setItem(c, JSON.stringify(datos[c]))
+  } catch {
+    try {
+      // Primero se libera el espacio y luego se devuelve lo que había
+      if (anteriores) {
+        claves.forEach(c => localStorage.removeItem(c))
+        claves.forEach((c, i) => { if (anteriores[i] !== null) localStorage.setItem(c, anteriores[i]) })
+      }
+    } catch {
+      // almacenamiento no disponible
+    }
+    emitir(EVENTO_FALLO, { clave: claves[0] })
+    return false
+  }
+  claves.forEach(avisar)
+  return true
 }
 
 export function borrar(clave) {

@@ -4,7 +4,7 @@
 
 ![MER](03_DIAGRAMA_MER/mer.png)
 
-Fuente editable: [`mer.mmd`](03_DIAGRAMA_MER/mer.mmd) (Mermaid; se edita en https://mermaid.live o en VS Code). Exportado: [`mer.svg`](03_DIAGRAMA_MER/mer.svg) y [`mer.png`](03_DIAGRAMA_MER/mer.png).
+Fuente editable: [`mer.mmd`](03_DIAGRAMA_MER/mer.mmd) (Mermaid; se edita en https://mermaid.live o en VS Code). También en draw.io: [`mer.drawio`](03_DIAGRAMA_MER/mer.drawio). Exportado: [`mer.svg`](03_DIAGRAMA_MER/mer.svg) y [`mer.png`](03_DIAGRAMA_MER/mer.png).
 
 Este es el modelo físico de la base de datos. El de **todo el proyecto**, con archivos y datos del navegador, está en [02B_MODELO_RELACIONAL_COMPLETO.md](02B_MODELO_RELACIONAL_COMPLETO.md).
 

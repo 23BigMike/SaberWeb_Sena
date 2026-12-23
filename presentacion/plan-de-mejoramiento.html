@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plan de mejoramiento · SaberWeb SENA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1440px 810px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #1a3c6e; --primary-light: #2657a8; --primary-dark: #0f2447;
+    --accent: #f5a623; --accent-dark: #d4891a;
+    --bg: #f0f4f9; --text: #1e293b; --muted: #5b6b80; --line: #dbe4f0;
+    --lc: #e74c3c; --mat: #8e44ad; --soc: #16a085; --cn: #27ae60; --ing: #2980b9;
+  }
+  body { font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @media screen { body { background: #6b7686; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px; } }
+  .slide { width: 1440px; height: 810px; position: relative; overflow: hidden; break-after: page; }
+  .slide:last-child { break-after: auto; }
+  h1, h2, h3, .sora { font-family: 'Sora', sans-serif; }
+
+  /* ---------- Diapositivas claras ---------- */
+  .claro { background: var(--bg); padding: 52px 80px 0; }
+  .claro::after { content: ''; position: absolute; right: -160px; top: -160px; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(38,87,168,.10), transparent 70%); pointer-events: none; }
+  .top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .marca { display: flex; align-items: center; gap: 12px; font-family: 'Sora'; font-weight: 700; color: var(--primary-dark); font-size: 18px; }
+  .marca small { display: block; font-family: 'Space Grotesk'; font-weight: 500; font-size: 11px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #f5a623, #ff8c42);
+    display: grid; place-items: center; font-size: 22px; box-shadow: 0 6px 16px rgba(245,166,35,.35); flex: none; }
+  .seccion { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--primary-light); font-weight: 700;
+    background: #fff; border: 1px solid var(--line); padding: 8px 18px; border-radius: 999px; }
+  .titulo { font-weight: 800; font-size: 46px; color: var(--primary-dark); margin-top: 26px; line-height: 1.1; letter-spacing: -.01em; }
+  .titulo em { font-style: normal; color: var(--accent); }
+  .lead { font-size: 19px; color: var(--muted); margin-top: 10px; max-width: 1080px; line-height: 1.5; }
+  .pie { position: absolute; left: 80px; right: 80px; bottom: 24px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: #8a97a8; border-top: 1px solid var(--line); padding-top: 12px; }
+  .pie .num { font-family: 'Sora'; font-weight: 700; color: var(--primary); }
+  .card { background: #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(15,36,71,.07); border: 1px solid #e3eaf3; padding: 28px; position: relative; }
+  .numero { font-family: 'Sora'; font-weight: 800; font-size: 15px; color: var(--accent-dark); letter-spacing: .1em; }
+  .icono { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; flex: none; }
+  .card h3 { font-size: 22px; color: var(--primary-dark); margin: 14px 0 10px; line-height: 1.25; }
+  .card p { font-size: 17px; line-height: 1.55; color: #475569; }
+
+  /* ---------- Diapositivas oscuras ---------- */
+  .oscuro { color: #fff; background:
+      radial-gradient(circle at 88% 12%, rgba(245,166,35,.20), transparent 38%),
+      radial-gradient(circle at 5% 100%, rgba(38,87,168,.55), transparent 45%),
+      linear-gradient(135deg, #0f2447 0%, #1a3c6e 55%, #2657a8 100%); }
+  .oscuro::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 2px, transparent 2px 24px); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 9px 20px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    letter-spacing: .12em; text-transform: uppercase; color: #ffc861; background: rgba(245,166,35,.14); border: 1px solid rgba(245,166,35,.45); }
+
+  /* ---------- Marcos de capturas ---------- */
+  .navegador { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(8,20,45,.35); border: 1px solid rgba(15,36,71,.12); }
+  .navegador .barra { height: 30px; background: #e8edf4; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+  .navegador .barra i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .navegador .barra i:nth-child(1) { background: #ff5f57; } .navegador .barra i:nth-child(2) { background: #febc2e; } .navegador .barra i:nth-child(3) { background: #28c840; }
+  .navegador .barra span { margin-left: 10px; flex: 1; height: 18px; border-radius: 9px; background: #fff; font-size: 11px; color: #64748b; display: flex; align-items: center; padding-left: 10px; }
+  .navegador img { display: block; width: 100%; }
+  .alto img { height: 446px; object-fit: cover; object-position: top center; }
+  .medio img { height: 328px; object-fit: cover; object-position: top center; }
+  .celular { border-radius: 34px; border: 9px solid #0b1a33; overflow: hidden; background: #0b1a33; box-shadow: 0 24px 60px rgba(8,20,45,.45); }
+  .celular img { display: block; width: 100%; }
+  .pie-foto { margin-top: 12px; font-size: 15px; color: var(--muted); text-align: center; }
+  .pie-foto b { color: var(--primary-dark); font-family: 'Sora'; }
+  /* ---------- Plan de mejoramiento ---------- */
+  .fila-req { display: grid; grid-template-columns: 58px 230px 1fr 1fr; gap: 22px; align-items: center; background: #fff; border: 1px solid #e3eaf3; border-radius: 16px; padding: 13px 22px; font-size: 17px; line-height: 1.4; color: #475569; }
+  .fila-req.cab { background: none; border: 0; padding: 0 22px; font: 700 13px 'Sora'; letter-spacing: .1em; color: var(--muted); }
+  .fila-req .n { font: 800 30px 'Sora'; color: var(--accent); } .fila-req h3 { font-size: 19px; color: var(--primary-dark); }
+  .tabla-bd { background: #fff; border: 2px solid var(--primary-light); border-radius: 14px; overflow: hidden; font-size: 15px; }
+  .tabla-bd h3 { background: var(--primary-light); color: #fff; font-size: 17px; padding: 9px 16px; }
+  .tabla-bd div { display: flex; justify-content: space-between; gap: 14px; padding: 5.5px 16px; border-top: 1px solid #edf2f8; }
+  .tabla-bd div span { color: var(--muted); } .tabla-bd b { color: var(--accent-dark); font-size: 12.5px; }
+  .caja { background: #fff; border: 1px solid #d5e0ee; border-top: 5px solid var(--primary-light); border-radius: 16px; padding: 16px 20px; }
+  .caja h3 { font-size: 19px; color: var(--primary-dark); } .caja p, .caja li { font-size: 16px; line-height: 1.45; color: #475569; } .caja ul { margin: 8px 0 0 18px; } .caja li { margin-top: 5px; }
+  .nota-f { background: linear-gradient(135deg,#0f2447,#1a3c6e); color: #fff; border-radius: 16px; padding: 16px 26px; font-size: 18px; line-height: 1.45; } .nota-f b { color: #ffc861; }
+  .datos { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; font-size: 17px; } .datos th { background: var(--primary); color: #fff; text-align: left; font: 700 14px 'Sora'; padding: 11px 18px; } .datos td { padding: 10px 18px; border-top: 1px solid #e8eef6; color: #475569; } .datos td:first-child { color: var(--primary-dark); font-weight: 700; }
+  .dos { display: grid; grid-template-columns: 1fr 1.12fr; gap: 26px; margin-top: 24px; }
+  .col { background: #fff; border: 1px solid #e3eaf3; border-radius: 20px; padding: 22px 28px; box-shadow: 0 10px 30px rgba(15,36,71,.07); }
+  .col > h3 { font-size: 15px; letter-spacing: .1em; color: var(--muted); } .col.hecho { border: 2px solid var(--cn); } .col.hecho > h3 { color: #15803d; }
+  .col ul { list-style: none; margin-top: 14px; display: grid; gap: 13px; } .col li { display: grid; grid-template-columns: 28px 1fr; font-size: 17.5px; line-height: 1.42; color: #334155; }
+  .etapa { background: #fff; border-radius: 18px; border: 1px solid #e3eaf3; padding: 20px 24px; } .etapa .n { font: 800 32px 'Sora'; color: var(--accent); } .etapa h3 { font-size: 20px; color: var(--primary-dark); margin: 4px 0 6px; } .etapa p { font-size: 16.5px; line-height: 1.45; color: #475569; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1 ============ -->
+<section class="slide oscuro">
+  <div style="position:absolute; left:84px; top:104px; width:600px;">
+    <div style="display:flex; align-items:center; gap:14px;"><span class="logo" style="width:56px;height:56px;font-size:30px;border-radius:16px;">🎓</span><span class="chip">SaberWeb SENA · versión 6.1.0</span></div>
+    <h1 style="font-size:74px; font-weight:800; line-height:1.05; margin-top:38px; letter-spacing:-.02em;">Plan de<br><span style="color:var(--accent)">mejoramiento</span></h1>
+    <div style="height:4px; width:120px; background:var(--accent); border-radius:4px; margin:32px 0 26px;"></div>
+    <p style="font-size:23px; line-height:1.5; color:#dbe6f5;">Qué se pidió, qué se hizo y cómo se comprobó en cada uno de los cinco requerimientos.</p>
+  </div>
+  <div style="position:absolute; left:84px; bottom:56px; font-size:15px; color:#c9d6ea; line-height:1.7;"><div style="font-family:'Sora'; font-weight:700; font-size:20px; color:#fff;">Miguel Angel Narvaez Montúfar</div>Tecnología en Análisis y Desarrollo de Software<br>ADSO 32 · Ficha 3186698 · Diciembre 2026</div>
+  <div class="navegador" style="position:absolute; right:64px; top:150px; width:620px;"><div class="barra"><i></i><i></i><i></i><span>saber-web-sena.vercel.app</span></div><img src="img/panel.jpg" alt=""></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Lo solicitado</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Los cinco <em>requerimientos</em></h2>
+  <p class="lead" style="font-size:18px;">Mejorar la aplicación existente, sin rehacerla y sin perder funciones ni datos.</p>
+  <div style="display:grid; gap:12px; margin-top:22px;">
+    <div class="fila-req" style="grid-template-columns:58px 330px 1fr; padding:17px 24px; font-size:18px;"><span class="n">1</span><h3>Modelo entidad-relación</h3><span>Actualizar el modelo y comprobar que coincida con la base de datos.</span></div>
+    <div class="fila-req" style="grid-template-columns:58px 330px 1fr; padding:17px 24px; font-size:18px;"><span class="n">2</span><h3>Arquitectura y persistencia</h3><span>Documentar cómo funciona el sistema, dónde se guarda cada dato y por qué.</span></div>
+    <div class="fila-req" style="grid-template-columns:58px 330px 1fr; padding:17px 24px; font-size:18px;"><span class="n">3</span><h3>Interfaz de usuario</h3><span>Unificar la apariencia y el comportamiento de los controles.</span></div>
+    <div class="fila-req" style="grid-template-columns:58px 330px 1fr; padding:17px 24px; font-size:18px;"><span class="n">4</span><h3>Validaciones</h3><span>Impedir datos inválidos en los formularios y en el servidor.</span></div>
+    <div class="fila-req" style="grid-template-columns:58px 330px 1fr; padding:17px 24px; font-size:18px;"><span class="n">5</span><h3>Usuario y perfiles</h3><span>Mostrar quién inició sesión y limitar lo que cada rol puede hacer.</span></div>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">02</span></footer>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Metodología</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Cómo se <em>trabajó</em></h2>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:28px;">
+    <div class="etapa"><div class="n">1</div><h3>Auditoría</h3><p>Revisión completa de la versión 5, sin modificarla.</p></div>
+    <div class="etapa"><div class="n">2</div><h3>Planificación</h3><p>Qué archivos y estructuras cambiar, y en qué orden.</p></div>
+    <div class="etapa"><div class="n">3</div><h3>Implementación</h3><p>Cambios en la aplicación y en la base de datos.</p></div>
+    <div class="etapa"><div class="n">4</div><h3>Verificación</h3><p>Pruebas automáticas, en el navegador y en producción.</p></div>
+    <div class="etapa"><div class="n">5</div><h3>Documentación</h3><p>Documentos técnicos y diagramas editables.</p></div>
+    <div class="etapa"><div class="n">6</div><h3>Sustentación</h3><p>Evidencias, guía y presentación.</p></div>
+  </div>
+  <div class="nota-f" style="margin-top:28px;">Se conservaron la tecnología, las funciones y los datos. La base se actualizó con un <b>script controlado que no borra filas</b>.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">03</span></footer>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Auditoría</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Qué se <em>encontró</em></h2>
+  <table class="datos" style="margin-top:22px;"><tr><th style="width:290px;">Área</th><th style="width:170px;">Estado inicial</th><th>Hallazgo</th></tr>
+    <tr><td>Aislamiento entre docentes</td><td>✅ Correcto</td><td>Un docente no podía ver lo de otro</td></tr>
+    <tr><td>Modelo de datos</td><td>🟡 Parcial</td><td>Diagrama sin restricciones ni forma de comprobarlo</td></tr>
+    <tr><td>Arquitectura</td><td>🟡 Parcial</td><td>Sin justificar la persistencia y sin matriz de riesgos</td></tr>
+    <tr><td>Interfaz</td><td>🟡 Parcial</td><td>Más de 20 estilos de botón y textos con poco contraste</td></tr>
+    <tr><td>Validaciones</td><td>🟡 Parcial</td><td>La base aceptaba 2 aciertos de 10 con 100 %, y envíos repetidos</td></tr>
+    <tr><td>Identidad</td><td>🟡 Parcial</td><td>Solo se veía el correo, y solo dentro del panel</td></tr>
+    <tr><td>Roles</td><td>🔴 No existía</td><td>Ninguna tabla decía el rol de una cuenta</td></tr>
+    <tr><td>Copia de la base</td><td>🔴 No existía</td><td>No había forma de recuperar los datos</td></tr>
+  </table>
+  <p class="lead" style="font-size:17px; margin-top:18px;">Las fallas de la base se midieron ejecutando la versión 5 en PostgreSQL local, no en producción.</p>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">04</span></footer>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 1</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Modelo <em>entidad-relación</em></h2>
+  <p class="lead" style="font-size:18px;">Representar fielmente los datos y verificar que el diagrama coincida con lo implementado.</p>
+  <div class="dos"><div class="col"><h3>📋 QUÉ SE PIDIÓ</h3><ul><li><span>▸</span><span>Identificar todas las entidades, atributos y claves</span></li><li><span>▸</span><span>Elaborar el MER con relaciones y cardinalidades</span></li><li><span>▸</span><span>Verificar que coincida con la base real</span></li><li><span>▸</span><span>Entregar el diagrama editable y exportado</span></li><li><span>▸</span><span>Diccionario de datos y restricciones</span></li></ul></div><div class="col hecho"><h3>✅ QUÉ SE HIZO</h3><ul><li><span>✓</span><span>Tabla nueva <b>perfiles</b>, con rol y estado de la cuenta</span></li><li><span>✓</span><span>MER con 4 tablas, más un modelo de 29 entidades con toda la información</span></li><li><span>✓</span><span>Una prueba automática falla si el diagrama y la base difieren</span></li><li><span>✓</span><span>Diagramas en Mermaid, DBML, SVG y PNG</span></li><li><span>✓</span><span>Diccionario de cada campo y de cada restricción</span></li></ul></div></div>
+  <div class="nota-f" style="margin-top:20px; padding:13px 26px; font-size:17px;"><b>Evidencia:</b> la base publicada se comparó con el modelo y su estructura es idéntica.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">05</span></footer>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 1 · MER</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Modelo <em>entidad-relación</em></h2>
+  <div style="display:grid; grid-template-columns:300px 1fr 350px; gap:0 70px; margin-top:22px; align-items:start; position:relative;">
+    <div style="display:grid; gap:34px;"><div class="tabla-bd"><h3>auth.users</h3><div><strong style="font-weight:600">id <b>PK</b></strong><span>uuid</span></div><div><strong style="font-weight:600">email </strong><span>text</span></div><div><strong style="font-weight:600">raw_user_meta_data </strong><span>jsonb</span></div></div><div class="tabla-bd"><h3>perfiles</h3><div><strong style="font-weight:600">id <b>PK FK</b></strong><span>uuid</span></div><div><strong style="font-weight:600">nombre </strong><span>text</span></div><div><strong style="font-weight:600">rol </strong><span>text</span></div><div><strong style="font-weight:600">activo </strong><span>boolean</span></div><div><strong style="font-weight:600">creado_en </strong><span>fecha</span></div></div></div>
+    <div style="display:grid; gap:24px;"><div class="tabla-bd"><h3>grupos</h3><div><strong style="font-weight:600">id <b>PK</b></strong><span>uuid</span></div><div><strong style="font-weight:600">docente_id <b>FK</b></strong><span>uuid</span></div><div><strong style="font-weight:600">nombre </strong><span>text</span></div><div><strong style="font-weight:600">codigo <b>UK</b></strong><span>text</span></div><div><strong style="font-weight:600">creado_en </strong><span>fecha</span></div></div>
+      <div class="caja"><h3>Relaciones</h3><ul><li><b>auth.users 1 — 0..1 perfiles</b></li><li><b>auth.users 1 — N grupos</b></li><li><b>grupos 1 — N resultados</b></li></ul><p style="margin-top:8px;">Al borrar un registro se borran los que dependen de él.</p></div></div>
+    <div class="tabla-bd"><h3>resultados</h3><div><strong style="font-weight:600">id <b>PK</b></strong><span>uuid</span></div><div><strong style="font-weight:600">grupo_id <b>FK</b></strong><span>uuid</span></div><div><strong style="font-weight:600">estudiante </strong><span>text</span></div><div><strong style="font-weight:600">total </strong><span>integer</span></div><div><strong style="font-weight:600">correctas </strong><span>integer</span></div><div><strong style="font-weight:600">porcentaje </strong><span>integer</span></div><div><strong style="font-weight:600">puntaje_global </strong><span>integer</span></div><div><strong style="font-weight:600">modo </strong><span>text</span></div><div><strong style="font-weight:600">por_prueba </strong><span>jsonb</span></div><div><strong style="font-weight:600">por_habilidad </strong><span>jsonb</span></div><div><strong style="font-weight:600">creado_en </strong><span>fecha</span></div><div><strong style="font-weight:600">clave_envio <b>UK</b></strong><span>uuid</span></div></div>
+    <svg style="position:absolute; left:300px; top:0; width:70px; height:300px; overflow:visible;" fill="none" stroke="#f5a623" stroke-width="3"><path d="M0 57 H70"/><path d="M-150 135 V169"/></svg>
+    <svg style="position:absolute; right:350px; top:0; width:70px; height:120px; overflow:visible;" fill="none" stroke="#f5a623" stroke-width="3"><path d="M0 57 H70"/></svg>
+  </div>
+  <div class="nota-f" style="margin-top:22px;">La base publicada se comparó con este modelo: <b>24 restricciones y 8 políticas, idénticas</b>. PK: clave primaria · FK: foránea · UK: única</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">06</span></footer>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 1 · MER</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Modelo relacional de <em>toda la información</em></h2>
+  <div class="card" style="margin-top:18px; padding:10px 14px;"><img src="../DOCUMENTACION_PLAN_MEJORAMIENTO/03_DIAGRAMA_MER/modelo-relacional-completo.svg" alt="Modelo relacional completo" style="display:block; width:100%; height:462px; object-fit:contain;"></div>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:14px;">
+    <div class="caja" style="border-top-color:#1d4ed8; padding:9px 18px; display:flex; align-items:center; gap:14px;"><b class="sora" style="font-size:28px; color:#1d4ed8;">4</b><p>tablas en PostgreSQL</p></div>
+    <div class="caja" style="border-top-color:#6d28d9; padding:9px 18px; display:flex; align-items:center; gap:14px;"><b class="sora" style="font-size:28px; color:#6d28d9;">2</b><p>dentro de columnas jsonb</p></div>
+    <div class="caja" style="border-top-color:#15803d; padding:9px 18px; display:flex; align-items:center; gap:14px;"><b class="sora" style="font-size:28px; color:#15803d;">9</b><p>en archivos de la app</p></div>
+    <div class="caja" style="border-top-color:#c2410c; padding:9px 18px; display:flex; align-items:center; gap:14px;"><b class="sora" style="font-size:28px; color:#c2410c;">14</b><p>en el navegador</p></div>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">07</span></footer>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 2</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Arquitectura y <em>persistencia</em></h2>
+  <p class="lead" style="font-size:18px;">Explicar cómo se organiza el sistema y cómo se guarda y recupera la información.</p>
+  <div class="dos"><div class="col"><h3>📋 QUÉ SE PIDIÓ</h3><ul><li><span>▸</span><span>Documentar componentes y comunicación</span></li><li><span>▸</span><span>Explicar qué va en tablas y qué va en archivos</span></li><li><span>▸</span><span>Justificar cada mecanismo</span></li><li><span>▸</span><span>Controlar operaciones simultáneas</span></li><li><span>▸</span><span>Respaldar y recuperar la información</span></li><li><span>▸</span><span>Matriz de riesgos</span></li></ul></div><div class="col hecho"><h3>✅ QUÉ SE HIZO</h3><ul><li><span>✓</span><span>Documento y diagramas de arquitectura y de flujo</span></li><li><span>✓</span><span>Cada dato con su formato, ubicación y operaciones</span></li><li><span>✓</span><span>Razones por integridad, concurrencia y uso sin internet</span></li><li><span>✓</span><span>Transacciones y una clave única por envío</span></li><li><span>✓</span><span>Script que copia, verifica y restaura, probado en local</span></li><li><span>✓</span><span>12 riesgos con probabilidad, impacto y mitigación</span></li></ul></div></div>
+  <div class="nota-f" style="margin-top:20px; padding:13px 26px; font-size:17px;"><b>Evidencia:</b> pruebas de envíos simultáneos, de copia y de restauración con filas idénticas.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">08</span></footer>
+</section>
+
+<!-- ============ 9 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 2 · Arquitectura</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Arquitectura del <em>sistema</em></h2>
+  <div style="display:grid; grid-template-columns:210px 90px 1fr 130px 1fr; gap:14px; align-items:center; margin-top:34px;">
+    <div style="display:grid; gap:18px;"><div class="caja" style="text-align:center;"><div style="font-size:36px;">🎒</div><h3>Estudiante</h3><p>Sin cuenta</p></div><div class="caja" style="text-align:center; border-top-color:var(--accent);"><div style="font-size:36px;">👩‍🏫</div><h3>Docente</h3><p>Con cuenta y perfil</p></div></div>
+    <div style="text-align:center; font-size:15px; color:var(--muted);">usan<div style="color:var(--accent); font-size:30px; line-height:1;">⟶</div></div>
+    <div class="caja" style="padding:22px 24px;"><h3>🌐 Aplicación · React en Vercel</h3><ul><li><b>Vistas:</b> páginas y formularios</li><li><b>Lógica:</b> selección, puntaje, historial</li><li><b>Servicios:</b> consultas a Supabase</li><li><b>Archivos:</b> 600 preguntas</li></ul><div style="margin-top:14px; background:#ffedd5; border-radius:12px; padding:10px 16px; font-size:16px; color:#7c2d12;"><b>localStorage:</b> progreso del estudiante. Funciona sin internet.</div></div>
+    <div style="text-align:center; font-size:15px; color:var(--muted);">HTTPS + token<div style="color:var(--accent); font-size:30px; line-height:1;">⟶</div></div>
+    <div class="caja" style="padding:22px 24px; border-top-color:var(--cn);"><h3>🛡️ Backend · Supabase</h3><ul><li><b>Auth:</b> cuentas y sesiones</li><li><b>API REST:</b> valida el token y asigna el rol</li><li><b>Funciones:</b> unirse y enviar resultados</li><li><b>RLS:</b> cada docente ve solo lo suyo</li></ul><div style="margin-top:14px; background:#dbeafe; border-radius:12px; padding:10px 16px; font-size:16px; color:#1e3a8a;"><b>PostgreSQL:</b> tablas y restricciones.</div></div>
+  </div>
+  <div class="nota-f" style="margin-top:36px;">No hay un servidor propio: <b>las reglas del servidor están en PostgreSQL</b>. Si alguien modifica el JavaScript, solo cambia lo que ve; la base vuelve a validar y autorizar.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">09</span></footer>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 2 · Persistencia</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Dónde se guarda <em>cada dato</em> y por qué</h2>
+  <table class="datos" style="margin-top:22px;">
+    <tr><th>Dato</th><th>Dónde</th><th>Por qué</th></tr>
+    <tr><td>Cuentas, perfiles, grupos y resultados</td><td>Tablas en PostgreSQL</td><td>Se comparten: necesitan integridad, permisos y transacciones</td></tr>
+    <tr><td>Progreso del estudiante</td><td>JSON en el navegador</td><td>Es personal, no exige cuenta y funciona sin internet</td></tr>
+    <tr><td>Banco de 600 preguntas</td><td>Archivos de la app</td><td>No cambia mientras se usa y se revisa con cada versión</td></tr>
+    <tr><td>Copias de seguridad</td><td>Archivos .json</td><td>Se verifican antes de restaurar</td></tr>
+  </table>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px;">
+    <div class="caja"><h3>🔁 Concurrencia</h3><p style="margin-top:6px;">Cada envío es una transacción. Una clave única impide guardar dos veces el mismo resultado.</p></div>
+    <div class="caja" style="border-top-color:var(--cn);"><h3>📶 Sin internet</h3><p style="margin-top:6px;">El resultado queda en espera y se envía al volver la conexión.</p></div>
+    <div class="caja" style="border-top-color:var(--accent);"><h3>💾 Respaldo</h3><p style="margin-top:6px;">Script probado en local: copia, detecta alteraciones y restaura. Falta programarlo en producción.</p></div>
+  </div>
+  <div class="nota-f" style="margin-top:20px;">Matriz de riesgos: <b>12 identificados</b>; ninguno queda en nivel alto y 3 siguen abiertos.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">10</span></footer>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 3</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Estandarización de la <em>interfaz</em></h2>
+  <p class="lead" style="font-size:18px;">Una apariencia uniforme y profesional, sin perder la identidad de la aplicación.</p>
+  <div class="dos"><div class="col"><h3>📋 QUÉ SE PIDIÓ</h3><ul><li><span>▸</span><span>Auditar todas las pantallas</span></li><li><span>▸</span><span>Definir colores, tipografía y espaciado</span></li><li><span>▸</span><span>Unificar botones, campos, tablas y alertas</span></li><li><span>▸</span><span>Estados: foco, deshabilitado, cargando y error</span></li><li><span>▸</span><span>Adaptarse a computador, tableta y celular</span></li><li><span>▸</span><span>Accesibilidad básica</span></li></ul></div><div class="col hecho"><h3>✅ QUÉ SE HIZO</h3><ul><li><span>✓</span><span>Inventario de estilos: más de 20 de botón y 2 de tabla</span></li><li><span>✓</span><span>Variables centralizadas para los tres temas</span></li><li><span>✓</span><span>Componentes <b>Boton</b>, <b>Campo</b> y <b>Aviso</b></span></li><li><span>✓</span><span>Mismos estados en todos los controles comunes</span></li><li><span>✓</span><span>Revisión en tres anchos de pantalla, sin desbordes</span></li><li><span>✓</span><span>Contraste corregido y alto contraste</span></li></ul></div></div>
+  <div class="nota-f" style="margin-top:20px; padding:13px 26px; font-size:17px;"><b>Evidencia:</b> 54 vistas revisadas en Chrome y ningún incumplimiento en la revisión automática de accesibilidad.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">11</span></footer>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 3 · Interfaz</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Una sola <em>identidad visual</em></h2>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:22px;">
+    <div><div class="navegador"><div class="barra"><i></i><i></i><i></i><span>Tema claro</span></div><img src="img/tema-claro.jpg" alt="" style="height:310px; object-fit:cover; object-position:top;"></div><p class="pie-foto"><b>Tema claro</b></p></div>
+    <div><div class="navegador"><div class="barra"><i></i><i></i><i></i><span>Tema oscuro</span></div><img src="img/tema-oscuro.jpg" alt="" style="height:310px; object-fit:cover; object-position:top;"></div><p class="pie-foto"><b>Tema oscuro</b></p></div>
+    <div><div class="navegador"><div class="barra"><i></i><i></i><i></i><span>Alto contraste</span></div><img src="img/tema-contraste.jpg" alt="" style="height:310px; object-fit:cover; object-position:top;"></div><p class="pie-foto"><b>Alto contraste</b></p></div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:16px;">
+    <div class="caja"><h3>Componentes únicos</h3><p style="margin-top:6px;"><b>Boton</b>, <b>Campo</b> y <b>Aviso</b> reemplazan más de 20 estilos de botón.</p></div>
+    <div class="caja" style="border-top-color:var(--accent);"><h3>Colores centralizados</h3><p style="margin-top:6px;">Variables en un solo archivo, con valores para los tres temas.</p></div>
+    <div class="caja" style="border-top-color:var(--cn);"><h3>Verificada</h3><p style="margin-top:6px;">Celular, tableta y computador. Revisión automática de accesibilidad sin incumplimientos.</p></div>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">12</span></footer>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 4</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Validaciones y <em>controles</em></h2>
+  <p class="lead" style="font-size:18px;">Impedir que entre información inválida, desde la pantalla o directamente al servidor.</p>
+  <div class="dos"><div class="col"><h3>📋 QUÉ SE PIDIÓ</h3><ul><li><span>▸</span><span>Campos obligatorios, sin vacíos ni solo espacios</span></li><li><span>▸</span><span>Formatos, longitudes y rangos</span></li><li><span>▸</span><span>Evitar duplicados</span></li><li><span>▸</span><span>Validar en frontend <b>y</b> en backend</span></li><li><span>▸</span><span>Prevenir la inyección SQL</span></li><li><span>▸</span><span>Mensajes claros, sin errores internos</span></li></ul></div><div class="col hecho"><h3>✅ QUÉ SE HIZO</h3><ul><li><span>✓</span><span>Todos los errores se muestran junto a cada campo</span></li><li><span>✓</span><span>Reglas para nombre, correo, código y contraseña</span></li><li><span>✓</span><span>Envíos y grupos repetidos bloqueados</span></li><li><span>✓</span><span>PostgreSQL repite las reglas con restricciones</span></li><li><span>✓</span><span>Parámetros tipados; la inyección no se ejecuta</span></li><li><span>✓</span><span>Errores del servidor traducidos por código</span></li></ul></div></div>
+  <div class="nota-f" style="margin-top:20px; padding:13px 26px; font-size:17px;"><b>Evidencia:</b> pruebas con datos vacíos, fuera de rango, duplicados y solicitudes manipuladas.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">13</span></footer>
+</section>
+
+<!-- ============ 14 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 4 · Validaciones</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Se valida <em>dos veces</em></h2>
+  <div style="display:grid; grid-template-columns:600px 1fr; gap:34px; margin-top:24px;">
+    <div><div class="navegador"><div class="barra"><i></i><i></i><i></i><span>Unirse a un grupo</span></div><img src="img/validacion-unirse.jpg" alt="" style="height:390px; object-fit:cover; object-position:top;"></div><p class="pie-foto"><b>En la app:</b> un mensaje en cada campo, antes de enviar</p></div>
+    <div>
+      <h3 style="font-size:21px; color:var(--primary-dark);">En PostgreSQL, aunque se salten la app</h3>
+      <table class="datos" style="margin-top:12px;"><tr><th>Intento</th><th>Respuesta de la base</th></tr>
+        <tr><td>2 aciertos de 10 con 100 %</td><td>Rechazado: no coincide</td></tr>
+        <tr><td>Nombre con HTML o solo números</td><td>Rechazado</td></tr>
+        <tr><td>El mismo envío dos veces</td><td>Se guarda una vez</td></tr>
+        <tr><td>Grupo repetido</td><td>Rechazado</td></tr>
+        <tr><td>Más de 30 envíos por minuto</td><td>Bloqueado un momento</td></tr>
+        <tr><td>Inyección SQL en el nombre</td><td>No se ejecuta</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="nota-f" style="margin-top:26px;">El usuario recibe mensajes claros. <b>Nunca se muestran errores internos</b> del servidor.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">14</span></footer>
+</section>
+
+<!-- ============ 15 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 5</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Usuario autenticado y <em>perfiles</em></h2>
+  <p class="lead" style="font-size:18px;">Saber siempre quién está usando el sistema y permitir solo lo que corresponde a su rol.</p>
+  <div class="dos"><div class="col"><h3>📋 QUÉ SE PIDIÓ</h3><ul><li><span>▸</span><span>Mostrar nombre y rol durante toda la sesión</span></li><li><span>▸</span><span>Acceso a la cuenta y cierre de sesión</span></li><li><span>▸</span><span>Documentar los roles y sus permisos</span></li><li><span>▸</span><span>Controlar permisos en frontend <b>y</b> backend</span></li><li><span>▸</span><span>Sesiones, contraseñas y rutas protegidas</span></li><li><span>▸</span><span>Pruebas con diferentes perfiles</span></li></ul></div><div class="col hecho"><h3>✅ QUÉ SE HIZO</h3><ul><li><span>✓</span><span>Nombre y rol en la barra, en todas las páginas</span></li><li><span>✓</span><span><b>Mi cuenta</b>: cambiar nombre y contraseña</span></li><li><span>✓</span><span>Estudiante y Docente, según el negocio real</span></li><li><span>✓</span><span>Permisos y RLS en PostgreSQL; cuentas suspendibles</span></li><li><span>✓</span><span>Cierre a los 30 minutos y recuperación por correo</span></li><li><span>✓</span><span>Las 10 pruebas de perfiles solicitadas</span></li></ul></div></div>
+  <div class="nota-f" style="margin-top:20px; padding:13px 26px; font-size:17px;"><b>Evidencia:</b> pruebas automáticas con cada rol y prueba manual de la cuenta docente en el sitio publicado.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">15</span></footer>
+</section>
+
+<!-- ============ 16 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 5 · Perfiles</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Quién es y <em>qué puede hacer</em></h2>
+  <div style="display:grid; grid-template-columns:600px 1fr; gap:34px; margin-top:24px;">
+    <div><div class="navegador"><div class="barra"><i></i><i></i><i></i><span>Banco de preguntas</span></div><img src="img/identidad.jpg" alt="" style="height:355px; object-fit:cover; object-position:top;"></div><p class="pie-foto"><b>Nombre y rol visibles</b> en todas las páginas</p></div>
+    <table class="datos" style="align-self:start;"><tr><th></th><th>Estudiante</th><th>Docente</th></tr>
+      <tr><td>Cuenta</td><td>No necesita</td><td>Correo y contraseña</td></tr>
+      <tr><td>Puede</td><td>Practicar y enviar sus resultados</td><td>Crear grupos y ver sus resultados</td></tr>
+      <tr><td>No puede</td><td>Leer ninguna tabla</td><td>Ver grupos de otros ni cambiar su rol</td></tr>
+      <tr><td>Lo impide</td><td colspan="2">Permisos y seguridad por fila (RLS) en PostgreSQL</td></tr>
+    </table>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:20px;">
+    <div class="caja"><h3>🔒 Contraseñas</h3><p style="margin-top:4px;">Las cifra Supabase; la app no las guarda</p></div>
+    <div class="caja"><h3>✉️ Recuperación</h3><p style="margin-top:4px;">Con un enlace de un solo uso</p></div>
+    <div class="caja"><h3>⏱️ Inactividad</h3><p style="margin-top:4px;">La sesión se cierra a los 30 minutos</p></div>
+    <div class="caja"><h3>🚫 Suspensión</h3><p style="margin-top:4px;">Una cuenta suspendida pierde el acceso</p></div>
+  </div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">16</span></footer>
+</section>
+
+<!-- ============ 17 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Pruebas y resultados</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Cómo se <em>comprobó</em></h2>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:26px;">
+    <div class="card" style="padding:20px; text-align:center;"><div class="sora" style="font-size:46px; font-weight:800; color:var(--accent);">274</div><div style="font-size:17px; font-weight:700; color:var(--primary-dark);">pruebas automáticas</div><div style="font-size:15px; color:var(--muted); margin-top:4px;">eran 173 antes del plan</div></div>
+    <div class="card" style="padding:20px; text-align:center;"><div class="sora" style="font-size:46px; font-weight:800; color:var(--accent);">83</div><div style="font-size:17px; font-weight:700; color:var(--primary-dark);">comprobaciones en Chrome</div><div style="font-size:15px; color:var(--muted); margin-top:4px;">con Supabase simulado</div></div>
+    <div class="card" style="padding:20px; text-align:center;"><div class="sora" style="font-size:46px; font-weight:800; color:var(--accent);">24</div><div style="font-size:17px; font-weight:700; color:var(--primary-dark);">restricciones validadas</div><div style="font-size:15px; color:var(--muted); margin-top:4px;">en la base publicada</div></div>
+    <div class="card" style="padding:20px; text-align:center;"><div class="sora" style="font-size:46px; font-weight:800; color:var(--accent);">0</div><div style="font-size:17px; font-weight:700; color:var(--primary-dark);">incumplimientos</div><div style="font-size:15px; color:var(--muted); margin-top:4px;">en la revisión de accesibilidad</div></div>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:26px;">
+    <div class="caja" style="border-top-color:var(--primary-light); padding:22px 26px;"><h3>🗄️ Base de datos</h3><p style="margin-top:8px; font-size:17px;">Se probó en PostgreSQL real con cada rol. La estructura publicada es igual al modelo.</p></div>
+    <div class="caja" style="border-top-color:var(--cn); padding:22px 26px;"><h3>👩‍🏫 Cuenta docente</h3><p style="margin-top:8px; font-size:17px;">Probada en el sitio publicado: entrar, ver nombre, rol y grupos, cambiar el nombre y salir.</p></div>
+    <div class="caja" style="border-top-color:var(--accent); padding:22px 26px;"><h3>🔁 Cada cambio</h3><p style="margin-top:8px; font-size:17px;">GitHub repite las pruebas, la revisión del código y la compilación antes de darlo por bueno.</p></div>
+  </div>
+  <div class="nota-f" style="margin-top:26px;">Ninguna prueba anterior se eliminó: <b>de 173 pasaron a 274</b>, y todas se superan.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">17</span></footer>
+</section>
+
+<!-- ============ 18 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Entregables</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Documentación <em>entregada</em></h2>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:28px;">
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">01</b><h3 style="font-size:18px;">Auditoría técnica</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">02</b><h3 style="font-size:18px;">Modelo entidad-relación</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">03</b><h3 style="font-size:18px;">Diagrama MER editable y exportado</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">04</b><h3 style="font-size:18px;">Arquitectura del sistema</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">05</b><h3 style="font-size:18px;">Persistencia de la información</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">06</b><h3 style="font-size:18px;">Matriz de riesgos</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">07</b><h3 style="font-size:18px;">Estandarización de la interfaz</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">08</b><h3 style="font-size:18px;">Validaciones y controles</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">09</b><h3 style="font-size:18px;">Autenticación y permisos</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">10</b><h3 style="font-size:18px;">Plan de pruebas</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">11</b><h3 style="font-size:18px;">Manual técnico</h3></div>
+    <div class="caja" style="display:flex; gap:18px; align-items:center; padding:18px 22px;"><b class="sora" style="font-size:28px; color:var(--accent);">12</b><h3 style="font-size:18px;">Guía de sustentación</h3></div>
+  </div>
+  <div class="nota-f" style="margin-top:28px;">En la carpeta <b>DOCUMENTACION_PLAN_MEJORAMIENTO</b>, junto con el informe de cumplimiento, los diagramas y las evidencias.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">18</span></footer>
+</section>
+
+<!-- ============ 19 ============ -->
+<section class="slide claro">
+  <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Resultado</span></header>
+  <h2 class="titulo" style="font-size:40px; margin-top:18px;">Matriz de <em>cumplimiento</em></h2>
+  <table class="datos" style="margin-top:24px;"><tr><th>Requerimiento</th><th style="width:150px;">Estado</th><th>Evidencia</th></tr>
+    <tr><td style="padding:17px 18px;">1. Modelo entidad-relación</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Diagramas, diccionario y comparación con la base publicada</td></tr>
+    <tr><td style="padding:17px 18px;">2. Arquitectura y persistencia</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Documentos, diagramas, matriz de riesgos y pruebas de respaldo en local</td></tr>
+    <tr><td style="padding:17px 18px;">3. Interfaz de usuario</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Aplicación publicada, capturas y revisión de accesibilidad</td></tr>
+    <tr><td style="padding:17px 18px;">4. Validaciones</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Pruebas en la aplicación y en PostgreSQL</td></tr>
+    <tr><td style="padding:17px 18px;">5. Usuario y perfiles</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Pruebas de acceso y cuenta docente en producción</td></tr>
+  </table>
+  <div class="nota-f" style="margin-top:30px;">La versión 6.1.0 está publicada en <b>saber-web-sena.vercel.app</b>, con 274 pruebas automáticas superadas.</div>
+  <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">19</span></footer>
+</section>
+
+<!-- ============ 20 ============ -->
+<section class="slide oscuro">
+  <div style="position:absolute; left:110px; top:0; bottom:0; width:760px; display:flex; flex-direction:column; justify-content:center;">
+    <span class="logo" style="width:64px;height:64px;font-size:34px;border-radius:18px;">🎓</span>
+    <h2 style="font-size:96px; font-weight:800; line-height:1; margin-top:34px; letter-spacing:-.02em;">¡Muchas<br><span style="color:var(--accent)">gracias!</span></h2>
+    <div style="height:4px; width:120px; background:var(--accent); border-radius:4px; margin:34px 0 26px;"></div>
+    <p class="sora" style="font-size:24px; line-height:1.45; color:#dbe6f5; font-weight:600;">Plan de mejoramiento · los cinco requerimientos, implementados y comprobados.</p>
+    <p style="margin-top:34px; font-size:16px; color:#c9d6ea; line-height:1.7;"><b style="color:#fff; font-family:'Sora'; font-size:19px;">Miguel Angel Narvaez Montúfar</b><br>Tecnología en Análisis y Desarrollo de Software · ADSO 32 · Ficha 3186698</p>
+  </div>
+  <div style="position:absolute; right:120px; top:50%; transform:translateY(-50%); width:340px; background:#fff; border-radius:28px; padding:30px; text-align:center; box-shadow:0 30px 70px rgba(0,0,0,.35);">
+    <img src="img/qr.svg" alt="" style="width:100%; display:block;">
+    <div class="sora" style="margin-top:20px; font-weight:800; color:var(--primary-dark); font-size:19px;">Escanea y compruébalo</div>
+    <div style="margin-top:6px; color:var(--primary-light); font-weight:600; font-size:16px;">saber-web-sena.vercel.app</div>
+    <div style="margin-top:12px; color:var(--muted); font-size:13px;">Código: github.com/23BigMike/SaberWeb_Sena</div>
+  </div>
+</section>
+
+</body>
+</html>

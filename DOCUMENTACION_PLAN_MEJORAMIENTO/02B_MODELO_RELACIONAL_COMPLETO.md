@@ -4,7 +4,7 @@
 
 ![Modelo relacional completo](03_DIAGRAMA_MER/modelo-relacional-completo.svg)
 
-Archivos: [DBML para mover las tablas en dbdiagram.io](03_DIAGRAMA_MER/modelo-relacional-completo.dbml) · [editable (Mermaid)](03_DIAGRAMA_MER/modelo-relacional-completo.mmd) · [SVG](03_DIAGRAMA_MER/modelo-relacional-completo.svg) · [PNG](03_DIAGRAMA_MER/modelo-relacional-completo.png)
+Archivos: [editable en draw.io](03_DIAGRAMA_MER/modelo-relacional-completo.drawio) · [DBML para mover las tablas en dbdiagram.io](03_DIAGRAMA_MER/modelo-relacional-completo.dbml) · [editable (Mermaid)](03_DIAGRAMA_MER/modelo-relacional-completo.mmd) · [SVG](03_DIAGRAMA_MER/modelo-relacional-completo.svg) · [PNG](03_DIAGRAMA_MER/modelo-relacional-completo.png)
 
 ## Cómo leerlo
 Reúne **toda** la información del proyecto: 29 entidades, 141 campos y 31 relaciones.

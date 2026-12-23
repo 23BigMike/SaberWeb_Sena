@@ -2,7 +2,7 @@
 
 **Proyecto:** SaberWeb SENA · **Autor:** MIGUEL ANGEL NARVAEZ MONTUFAR · ADSO 32 · Ficha 3186698 · **Versión:** 6.1.0
 
-Fecha: 22 de diciembre de 2026.
+Fecha: 23 de diciembre de 2026.
 
 ## Matriz
 "Verificado" significa probado en el código y en PostgreSQL local. La versión 6 se publicó el 22 de diciembre de 2026: base de datos migrada y aplicación en línea.
@@ -58,10 +58,9 @@ Fecha: 22 de diciembre de 2026.
 274 automáticas y 83 comprobaciones en Chrome (71 de la versión 6.0.0 y 12 de la recuperación de contraseña), todas superadas. Lo que no se pudo ejecutar está en [10.4](10_PLAN_DE_PRUEBAS.md).
 
 ## Pendientes
-1. Exigir contraseñas de 8 caracteres en Supabase.
-2. Guardar las copias de la base también fuera del equipo del responsable.
-3. Configurar un servidor de correo propio (SMTP) en Supabase para que el registro y la recuperación lleguen a cualquier docente, y probar el correo real.
-4. Probar en celulares reales, Firefox y Safari.
+1. Guardar las copias de la base también fuera del equipo del responsable.
+2. Configurar un servidor de correo propio (SMTP) en Supabase para que el registro y la recuperación lleguen a cualquier docente, y probar el correo real.
+3. Probar en celulares reales, Firefox y Safari.
 
 ## Ejecutar
 ```bash

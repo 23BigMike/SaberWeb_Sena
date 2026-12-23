@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen, fireEvent, within } from '@testing-library/react'
+import { render, screen, fireEvent, within, waitFor } from '@testing-library/react'
 import { crearSupabaseFalso, SESION, PERFIL } from '../test/supabaseFalso.js'
 import { resumirGrupo, resultadosACsv } from '../utils/resumenGrupo.js'
 
@@ -243,7 +243,7 @@ describe('Permisos y sesión', () => {
     render(<PanelDocente onVolver={() => {}} />)
     expect(await screen.findByText(/pasaron 30 minutos sin actividad/)).toBeInTheDocument()
     expect(cliente.auth.signOut).toHaveBeenCalledWith({ scope: 'local' })
-    expect(localStorage.getItem(CLAVE_ACTIVIDAD)).toBeNull() // la próxima sesión no nace vencida
+    await waitFor(() => expect(localStorage.getItem(CLAVE_ACTIVIDAD)).toBeNull()) // la próxima sesión no nace vencida
   })
 
   it('pide todos los resultados por páginas de 1000', async () => {

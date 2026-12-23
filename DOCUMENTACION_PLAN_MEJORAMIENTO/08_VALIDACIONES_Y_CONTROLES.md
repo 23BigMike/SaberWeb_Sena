@@ -11,7 +11,7 @@ La app valida para avisar pronto (`utils/validaciones.js`, `utils/useFormulario.
 | | Contraseña | Obligatoria | Supabase Auth |
 | Crear cuenta | Nombre | 2 a 60, empieza por letra, sin símbolos | `perfiles_nombre_valido`; si no es válido se usa el correo |
 | | Correo | Obligatorio, formato, máximo 254 | Supabase Auth; no permite repetirlo |
-| | Contraseña | Mínimo 8, con letras y números | Mínimo configurado en Supabase |
+| | Contraseña | Mínimo 8, con letras y números | La misma regla, configurada en Supabase |
 | | Confirmación | Igual a la contraseña | |
 | Recuperar contraseña | Correo | Obligatorio, formato | Supabase Auth; responde igual si el correo no tiene cuenta |
 | | Contraseña nueva | Mínimo 8, con letras y números; confirmación igual | Supabase Auth; exige el enlace del correo y que sea distinta |

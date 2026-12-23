@@ -63,7 +63,7 @@ SaberWeb SENA ayuda a practicar las Pruebas Saber 11°. El estudiante practica s
 | ¿Por qué no hay administrador? | El negocio no lo tiene; suspender una cuenta es ocasional y se hace en Supabase |
 | ¿Qué pasa si dos personas envían a la vez? | Cada envío es una transacción; la clave única evita duplicados |
 | ¿Puede un estudiante hacer trampa? | Puede enviar un resultado coherente pero falso, porque no tiene cuenta. Es un riesgo aceptado (R2) |
-| ¿Qué falta? | Lo que indica la [matriz de riesgos](06_MATRIZ_RIESGOS.md): un servidor de correo propio y programar las copias, entre otros |
+| ¿Qué falta? | Lo que indica la [matriz de riesgos](06_MATRIZ_RIESGOS.md): un servidor de correo propio y guardar las copias también fuera del equipo, entre otros |
 | ¿Y si el docente olvida su contraseña? | Pide un enlace con **¿Olvidaste tu contraseña?**. La app no dice si el correo tiene cuenta, el enlace sirve una vez y al guardar se cierran las otras sesiones |
 
 ## 12.5 Demostración corta (8 minutos)

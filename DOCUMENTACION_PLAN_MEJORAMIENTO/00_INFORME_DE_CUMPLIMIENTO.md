@@ -13,7 +13,8 @@ Fecha: 22 de diciembre de 2026.
 | | Correspondencia con producción | Verificado | Columnas, restricciones, índices, políticas y permisos iguales a los del esquema: [resultado](evidencias/verificacion-produccion.json) |
 | 2. Arquitectura | Documentos, diagramas, justificación y riesgos | Verificado | [04](04_ARQUITECTURA_SISTEMA.md), [05](05_PERSISTENCIA_INFORMACION.md), [06](06_MATRIZ_RIESGOS.md) |
 | | Concurrencia y recuperación | Verificado | `esquema.test.js`, `grupo.test.js`, `respaldo-bd.test.js` |
-| | Copia programada de producción | **Pendiente** | Requiere la clave secreta |
+| | Copia de producción | Verificado | El 23 de diciembre de 2026 se creó a mano, se verificó su huella y se comparó con la base: no faltaba ninguna fila |
+| | Copia programada de producción | Verificado | Tarea diaria de Windows a las 12:00; se ejecutó una vez y la copia quedó completa |
 | 3. UI | Sistema de diseño y revisión de pantallas | Verificado | [07](07_ESTANDARIZACION_UI.md), capturas |
 | 4. Validaciones | Aplicación y base de datos | Verificado | [08](08_VALIDACIONES_Y_CONTROLES.md) |
 | | Rigen en producción | Verificado | Las restricciones existen y están validadas: [resultado](evidencias/verificacion-produccion.json). El rechazo de datos inválidos se probó en local |
@@ -58,7 +59,7 @@ Fecha: 22 de diciembre de 2026.
 
 ## Pendientes
 1. Exigir contraseñas de 8 caracteres en Supabase.
-2. Configurar y programar la copia de la base.
+2. Guardar las copias de la base también fuera del equipo del responsable.
 3. Configurar un servidor de correo propio (SMTP) en Supabase para que el registro y la recuperación lleguen a cualquier docente, y probar el correo real.
 4. Probar en celulares reales, Firefox y Safari.
 

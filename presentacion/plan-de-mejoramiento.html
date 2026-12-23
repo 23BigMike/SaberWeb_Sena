@@ -194,7 +194,7 @@
   <header class="top"><div class="marca"><span class="logo">🎓</span><div>SaberWeb SENA<small>Plan de mejoramiento</small></div></div><span class="seccion">Requerimiento 2</span></header>
   <h2 class="titulo" style="font-size:40px; margin-top:18px;">Arquitectura y <em>persistencia</em></h2>
   <p class="lead" style="font-size:18px;">Explicar cómo se organiza el sistema y cómo se guarda y recupera la información.</p>
-  <div class="dos"><div class="col"><h3>📋 QUÉ SE PIDIÓ</h3><ul><li><span>▸</span><span>Documentar componentes y comunicación</span></li><li><span>▸</span><span>Explicar qué va en tablas y qué va en archivos</span></li><li><span>▸</span><span>Justificar cada mecanismo</span></li><li><span>▸</span><span>Controlar operaciones simultáneas</span></li><li><span>▸</span><span>Respaldar y recuperar la información</span></li><li><span>▸</span><span>Matriz de riesgos</span></li></ul></div><div class="col hecho"><h3>✅ QUÉ SE HIZO</h3><ul><li><span>✓</span><span>Documento y diagramas de arquitectura y de flujo</span></li><li><span>✓</span><span>Cada dato con su formato, ubicación y operaciones</span></li><li><span>✓</span><span>Razones por integridad, concurrencia y uso sin internet</span></li><li><span>✓</span><span>Transacciones y una clave única por envío</span></li><li><span>✓</span><span>Script que copia, verifica y restaura, probado en local</span></li><li><span>✓</span><span>12 riesgos con probabilidad, impacto y mitigación</span></li></ul></div></div>
+  <div class="dos"><div class="col"><h3>📋 QUÉ SE PIDIÓ</h3><ul><li><span>▸</span><span>Documentar componentes y comunicación</span></li><li><span>▸</span><span>Explicar qué va en tablas y qué va en archivos</span></li><li><span>▸</span><span>Justificar cada mecanismo</span></li><li><span>▸</span><span>Controlar operaciones simultáneas</span></li><li><span>▸</span><span>Respaldar y recuperar la información</span></li><li><span>▸</span><span>Matriz de riesgos</span></li></ul></div><div class="col hecho"><h3>✅ QUÉ SE HIZO</h3><ul><li><span>✓</span><span>Documento y diagramas de arquitectura y de flujo</span></li><li><span>✓</span><span>Cada dato con su formato, ubicación y operaciones</span></li><li><span>✓</span><span>Razones por integridad, concurrencia y uso sin internet</span></li><li><span>✓</span><span>Transacciones y una clave única por envío</span></li><li><span>✓</span><span>Copia diaria de producción; restauración probada en local</span></li><li><span>✓</span><span>12 riesgos con probabilidad, impacto y mitigación</span></li></ul></div></div>
   <div class="nota-f" style="margin-top:20px; padding:13px 26px; font-size:17px;"><b>Evidencia:</b> pruebas de envíos simultáneos, de copia y de restauración con filas idénticas.</div>
   <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">08</span></footer>
 </section>
@@ -228,9 +228,9 @@
   <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px;">
     <div class="caja"><h3>🔁 Concurrencia</h3><p style="margin-top:6px;">Cada envío es una transacción. Una clave única impide guardar dos veces el mismo resultado.</p></div>
     <div class="caja" style="border-top-color:var(--cn);"><h3>📶 Sin internet</h3><p style="margin-top:6px;">El resultado queda en espera y se envía al volver la conexión.</p></div>
-    <div class="caja" style="border-top-color:var(--accent);"><h3>💾 Respaldo</h3><p style="margin-top:6px;">Script probado en local: copia, detecta alteraciones y restaura. Falta programarlo en producción.</p></div>
+    <div class="caja" style="border-top-color:var(--accent);"><h3>💾 Respaldo</h3><p style="margin-top:6px;">Copia diaria de producción, verificada al crearse. La restauración se probó en local.</p></div>
   </div>
-  <div class="nota-f" style="margin-top:20px;">Matriz de riesgos: <b>12 identificados</b>; ninguno queda en nivel alto y 3 siguen abiertos.</div>
+  <div class="nota-f" style="margin-top:20px;">Matriz de riesgos: <b>12 identificados</b>; ninguno queda en nivel alto y 2 siguen abiertos.</div>
   <footer class="pie"><span>Miguel Angel Narvaez Montúfar · ADSO 32 · Ficha 3186698</span><span class="num">10</span></footer>
 </section>
 
@@ -372,7 +372,7 @@
   <h2 class="titulo" style="font-size:40px; margin-top:18px;">Matriz de <em>cumplimiento</em></h2>
   <table class="datos" style="margin-top:24px;"><tr><th>Requerimiento</th><th style="width:150px;">Estado</th><th>Evidencia</th></tr>
     <tr><td style="padding:17px 18px;">1. Modelo entidad-relación</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Diagramas, diccionario y comparación con la base publicada</td></tr>
-    <tr><td style="padding:17px 18px;">2. Arquitectura y persistencia</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Documentos, diagramas, matriz de riesgos y pruebas de respaldo en local</td></tr>
+    <tr><td style="padding:17px 18px;">2. Arquitectura y persistencia</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Documentos, diagramas, matriz de riesgos y copia diaria de producción</td></tr>
     <tr><td style="padding:17px 18px;">3. Interfaz de usuario</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Aplicación publicada, capturas y revisión de accesibilidad</td></tr>
     <tr><td style="padding:17px 18px;">4. Validaciones</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Pruebas en la aplicación y en PostgreSQL</td></tr>
     <tr><td style="padding:17px 18px;">5. Usuario y perfiles</td><td><b style="color:#15803d;">✅ Verificado</b></td><td>Pruebas de acceso y cuenta docente en producción</td></tr>

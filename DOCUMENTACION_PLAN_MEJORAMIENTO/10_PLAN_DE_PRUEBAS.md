@@ -60,9 +60,9 @@ No se eliminó ninguna prueba. Se adaptaron las de `PanelDocente.test.jsx` porqu
 ## 10.4 No ejecutado
 | Prueba | Motivo |
 |---|---|
-| Cuenta suspendida y dos docentes en producción | Requieren crear o cambiar cuentas reales; se probaron en local. La cuenta del responsable sí se probó a mano en producción |
+| Cuenta suspendida y acceso directo por la API a datos de otro docente, en producción | Se probaron en local. En producción, el responsable probó a mano dos cuentas de docente: la que no tiene grupos no vio el de la otra |
 | Correos de confirmación y recuperación, y Supabase Auth real | Se simularon para no crear cuentas en producción |
-| Respaldo contra producción | Requiere la clave secreta |
+| Restauración con `--aplicar` en producción | Solo se probó en local, para no escribir en la base real. La copia de producción sí se creó y se verificó |
 | Firefox, Safari y celulares físicos | No disponibles |
 | Lector de pantalla con personas | No disponible |
 

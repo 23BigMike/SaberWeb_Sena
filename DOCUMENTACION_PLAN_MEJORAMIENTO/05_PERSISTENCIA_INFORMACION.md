@@ -82,11 +82,11 @@ SUPABASE_SECRET_KEY=sb_secret_...
 | `npm run respaldo:bd -- restaurar ARCHIVO` | Muestra qué falta, sin escribir |
 | `npm run respaldo:bd -- restaurar ARCHIVO --aplicar` | Inserta solo lo que falta; no cambia ni borra lo existente |
 
-**Automatizar en Windows:** Programador de tareas → Crear tarea básica → Diaria → Programa `npm.cmd`, argumentos `run respaldo:bd`, iniciar en la carpeta `sena-simulacro`.
+**Copia automática:** en el equipo del responsable, la tarea de Windows "SaberWeb SENA - copia de la base" corre cada día a las 12:00 con la sesión iniciada; si el equipo estaba apagado, corre cuando vuelve a estar disponible. Para crearla en otro equipo: Programador de tareas → Crear tarea básica → Diaria → Programa `node.exe`, argumentos `--env-file=.env.respaldo.local scripts/respaldo-bd.js`, iniciar en la carpeta `sena-simulacro`. Las copias quedan en ese equipo y no se borran solas: conviene guardar otra fuera de él.
 
 La clave secreta se salta los permisos: solo va en ese archivo, nunca con prefijo `VITE_` ni en Vercel. La copia contiene nombres de estudiantes y debe guardarse protegida. No incluye correos ni contraseñas; para una copia total se usa `pg_dump` con la cadena de conexión de Supabase.
 
 ## 5.6 Evidencia
 - Recuperación: `scripts/respaldo-bd.test.js` copia 2300 resultados, borra el grupo, restaura y comprueba que las filas son idénticas.
+- Producción: el 23 de diciembre de 2026 se creó la primera copia (5 perfiles, 2 grupos y 1 resultado), se verificó su huella y la comparación con la base no encontró filas faltantes. Ese día también se ejecutó la tarea programada y su copia se verificó. La restauración con `--aplicar` solo se probó en local.
 - Almacenamiento: [captura del envío](evidencias/04-resultado-enviado.png) y [del mismo resultado en el panel](evidencias/05-panel-docente-resultado-recuperado.png).
-- El script no se ha ejecutado contra producción porque requiere la clave secreta del proyecto.

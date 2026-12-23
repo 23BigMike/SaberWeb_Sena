@@ -8,7 +8,7 @@ Nivel = probabilidad × impacto (1 bajo, 2 medio, 3 alto): 1–2 bajo, 3–4 med
 |---|---|---|---|---|---|---|---|---|
 | R1 | La base publicada difiere del esquema documentado | Un cambio hecho a mano | Los controles del servidor no rigen | 1 | 3 | 3 medio | Comparada el 22 de diciembre de 2026: idéntica. Repetir con `verificacion.sql` tras cada cambio | Mitigado |
 | R2 | Un estudiante inventa un resultado coherente o usa otro nombre | No tiene cuenta | Dato falso para el docente | 2 | 2 | 4 medio | Coherencia y límite de envíos; el docente contrasta | Aceptado |
-| R3 | Pérdida de la base de datos | Borrado o falla del servicio | Se pierden grupos y resultados | 1 | 3 | 3 medio | Script de copia; falta programarlo | **Abierto** |
+| R3 | Pérdida de la base de datos | Borrado o falla del servicio | Se pierden grupos y resultados | 1 | 3 | 3 medio | Copia diaria programada y probada en producción el 23 de diciembre de 2026; conviene guardar otra fuera del equipo | Mitigado |
 | R4 | El correo de confirmación o de recuperación no llega | El correo incluido en Supabase solo escribe a los miembros del equipo del proyecto y envía 2 mensajes por hora | El docente no puede entrar | 2 | 2 | 4 medio | Recuperación implementada en la app; falta configurar un SMTP propio | **Abierto** |
 | R5 | Contraseña débil creada por fuera de la app | Esa regla se configura en Supabase | Cuenta fácil de adivinar | 1 | 2 | 2 bajo | Auth → Providers → Email: mínimo 8, letras y números | **Abierto** |
 | R6 | Se borran los datos del navegador | Limpieza o cambio de equipo | Se pierde el progreso | 2 | 2 | 4 medio | Archivo de respaldo y aviso si no se puede guardar | Mitigado |
